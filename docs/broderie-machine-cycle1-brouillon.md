@@ -1,5 +1,5 @@
 # Cycle I — Broderie machine
-Projet en cours d’écriture. Brouillon éditorial non intégré à la navigation publique. Aucun essai physique réalisé.
+Projet en cours d’écriture. Brouillon éditorial consultable dans la rubrique Broderie machine sur autorisation de l’utilisatrice. Aucun cours validé. Aucun essai physique réalisé.
 
 ## 0. Découvrir la b79
 Objectif : identifier les commandes et préparer la machine sans broder.
