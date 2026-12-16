@@ -20,3 +20,28 @@ Reprise : phase 6, intégrer consommables, cadres, entretien, favoris et carnet 
 Phase 6 — 16/12/2026 : assets/broderie-machine-atelier.js modèle versionné et validation ; index.html ajoute l'atelier depuis l'accueil et la broderie machine. Six registres CRUD (fils, aiguilles, stabilisateurs, cadres, essais/réglages, entretien), favoris par motif et raccourci vers projets personnels/galeries existants. Stockage local dans fil52.progress.v1, données séparées m/f ; export JSON avec champ optionnel embroideryMachine, restauration contrôlée, ancien fichier sans ce champ conserve les données du profil, autre profil conservé. Pas d'API ni synchronisation automatique Drive. Photos non dupliquées et non filtrées spécialement : convention de nommage proposée.
 Tests JS exécutés sur fonctions du modèle : aller-retour JSON, ancien fichier conservé, fichier vide remplace explicitement, isolation du second profil, 4 entrées invalides rejetées (version, ID dupliqué, favori invalide, nom vide). 10 contrôles statiques de liaison réussis après relecture GitHub (historique, route, accueil, initialisation, export, import, restauration, albums, deux scripts). Correction de la liste des routes autorisées par le bouton Retour : embroideryMachine manquait à la phase 1. Tests navigateur, IndexedDB, restauration complète avec anciennes photos et cache hors connexion non exécutés. L'interface de saisie est générique pour les six registres ; pas de rappels automatiques d'entretien, pas de suivi quantitatif automatique de consommation. Les brouillons de cours restent dans docs, pas intégrés à la navigation.
 Reprise phase 7 : tester la syntaxe JS et le fonctionnement en navigateur, les formulaires CRUD et sauvegardes réelles, vérifier le service worker/cache des deux scripts, créer icône distincte, corriger la navigation mobile si nécessaire, préparer numéro de version et journal de nouveautés sans déployer. Vérifier les liens/sources de la fiche b79. Valider les fichiers EXP avec un lecteur tiers puis sur machine (phase 5 encore expérimentale), soumettre le texte complet des cours 0–5 pour correction avant publication. Ne pas fusionner main sans accord explicite. Aucun frais.
+
+Phase 7 — 16/12/2026, candidate 1.3.85 : icône SVG originale spécifique, navigation mobile défilante et libellés sur deux lignes, barre latérale défilante sur ordinateur ; cache versionné 1.3.85 incluant les trois nouvelles ressources (icône et deux scripts), notes de secours PWA et annonce dans editions.json. Changelog : 72 entrées, 71 antérieures strictement identiques à main ; cours/approbations antérieurs non modifiés. Liens constructeur, tutoriel 8/11 (3 min 55), chaîne officielle, Ink/Stitch et AK Broderie et guide UNIGE recoupés ; ajout du simulateur officiel b79 accessible dans la rubrique Autre de https://www.bernette.com/fr-FR/soutien/bernette-79 . Formats et caractéristiques revérifiés sur https://www.bernette.com/fr-FR/modeles/bernette-79 .
+Tests exécutés sur code lu dans GitHub après dernier changement : 20/20 réussis. Script reproductible : node tests/broderie-machine.mjs depuis un clone. Résultats :
+- OK Syntaxe JavaScript des six scripts
+- OK Rubrique et trois téléchargements EXP générés
+- OK Huit onglets de l’atelier
+- OK Filtre vide : 11 motifs
+- OK Petit cadre : 7 motifs
+- OK Filtres combinés : étoile uniquement
+- OK Aucun résultat : message
+- OK Ajout d'une fiche par le formulaire
+- OK Échappement HTML dans les fiches
+- OK Modification sans duplication
+- OK Favori enregistré
+- OK Échec du stockage sans altération
+- OK Suppression d'une fiche
+- OK Sauvegarde schéma 6 + champ broderie relu avec le vrai module
+- OK Ancienne sauvegarde : atelier actuel conservé
+- OK Restauration autre profil refusée
+- OK Version cohérente sur cinq fichiers
+- OK 72 versions conservées
+- OK Trois nouvelles ressources et script PWA en cache
+- OK Icône distincte reliée
+Limites : environnement JavaScript simulé, pas de test réel du navigateur ni d’IndexedDB ; Chromium est présent localement mais le clone GitHub a échoué (DNS indisponible). Pas de contrôle effectif de la mise en cache par service worker, de l’affichage mobile, du téléchargement EXP ou de l’installation 1.3.85 depuis 1.3.84. Mécanisme de proposition de mise à jour existant conservé, pas de validation de bout en bout. Les fichiers EXP demeurent expérimentaux, non validés par un logiciel tiers ou une machine. Les six cours sont des brouillons à relire dans le chat avant publication ; les fiches techniques restent à développer. La branche main est toujours à 1.3.84. Aucun frais engagé.
+Point de reprise précis : 1) cloner la branche broderie-machine dans un environnement réseau autorisé, lancer node tests/broderie-machine.mjs ; 2) démarrer un serveur local HTTPS ou localhost, vérifier desktop et mobile (320/390/768 px), navigation Retour, CRUD réel, sauvegarde/restauration d’un profil avec photos, ancienne sauvegarde et refus d’un fichier invalide ; 3) vérifier mise à jour depuis 1.3.84, refus/acceptation, journal une seule fois, cache hors connexion et téléchargement ; 4) faire relire les EXP par Ink/Stitch ou Pyembroidery, optimiser les angles/sauts et tester sur chutes après réception de la b79 ; 5) présenter les six cours à l’utilisatrice et corriger ; 6) demander validation explicite de la fusion et déploiement. Candidate préparée, non publiable sans réception des tests critiques.
