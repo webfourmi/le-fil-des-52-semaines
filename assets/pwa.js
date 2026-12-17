@@ -3,7 +3,7 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.3.86';
+const APP_BUILD='1.3.87';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
 const updateUI=()=>{
@@ -12,7 +12,7 @@ const updateUI=()=>{
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={version:APP_BUILD,title:'Premiers pas avec la Bernette b79',changes:["Cours 0 de broderie machine enrichi : accessoires, installation, écran, précautions, tutoriels et simulateurs officiels b79 classique et Harry Potter.","Schéma interactif des déplacements du cadre et liste de huit compétences avec progression personnelle enregistrée et sauvegardée.","Le cours reste en cours d’écriture jusqu’à validation pratique ; photographies personnelles à ajouter. Les autres cours et motifs sont inchangés."]};
+const FALLBACK_RELEASE={version:APP_BUILD,title:'Les consommables de broderie',changes:["Cours 1 enrichi : fils, aiguilles, canettes, stabilisateurs, carnet d’échantillons et diagnostic des défauts.","Guide interactif par textile, liste de 11 fournitures avec copie des manquants, palette de 12 couleurs et quiz de 5 questions.","Suivi personnel du cours 1 inclus dans les sauvegardes ; anciennes sauvegardes compatibles. Cours et motifs restent en cours d’écriture."]};
 let latestNotes=FALLBACK_RELEASE;
 async function loadReleaseNotes(){
  try{
