@@ -16,6 +16,7 @@ function bmValidate(value){
     fields[f]=item[f];
    }
    if(!fields.name.trim()|| (fields.date&&!/^\d{4}-\d{2}-\d{2}$/.test(fields.date)))throw Error("Nom ou date invalide.");
+   if(key==='threads'){const hex=item.hex??'';if(typeof hex!=='string'||(hex&&!/^#[0-9a-f]{6}$/i.test(hex)))throw Error('Teinte de fil invalide.');fields.hex=hex.toLowerCase()}
    return fields;
   })
  }
