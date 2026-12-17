@@ -3,7 +3,7 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.3.85';
+const APP_BUILD='1.3.86';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
 const updateUI=()=>{
@@ -12,7 +12,7 @@ const updateUI=()=>{
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={version:APP_BUILD,title:'L’atelier de broderie machine',changes:["Nouvelle rubrique Broderie machine, séparée de la broderie à la main : accès depuis le menu, icône spécifique et navigation mobile défilante.","Fiche Bernette b79 et vidéothèque : ressources constructeur, tutoriels francophones et création de motifs avec Ink/Stitch.","Bibliothèque de 11 projets de motifs dans six collections, avec filtres par cadre, difficulté, technique et collection.","Trois prototypes EXP monochromes avec aperçu des trajectoires : fleur, étoile et écu. Fichiers expérimentaux non validés sur machine ; ne pas utiliser sur un ouvrage définitif.","Mon atelier de broderie : fils, aiguilles, stabilisateurs, cadres, favoris, essais, réglages et entretien ; accès aux albums des projets personnels.","Sauvegarde JSON enrichie des données de broderie, sans changement du schéma général ; une ancienne sauvegarde conserve les données de broderie actuelles.","Les cours 0 à 5 sont consultables avec la mention « Projet en cours d’écriture » et restent non validés. Les ressources vidéo externes nécessitent une connexion."]};
+const FALLBACK_RELEASE={version:APP_BUILD,title:'Premiers pas avec la Bernette b79',changes:["Cours 0 de broderie machine enrichi : accessoires, installation, écran, précautions, tutoriels et simulateurs officiels b79 classique et Harry Potter.","Schéma interactif des déplacements du cadre et liste de huit compétences avec progression personnelle enregistrée et sauvegardée.","Le cours reste en cours d’écriture jusqu’à validation pratique ; photographies personnelles à ajouter. Les autres cours et motifs sont inchangés."]};
 let latestNotes=FALLBACK_RELEASE;
 async function loadReleaseNotes(){
  try{
