@@ -3,7 +3,7 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.3.89';
+const APP_BUILD='1.3.90';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
 const updateUI=()=>{
@@ -12,7 +12,7 @@ const updateUI=()=>{
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={version:APP_BUILD,title:'Mes bobines dans le simulateur',changes:["Dans Ma mercerie et Mon atelier de broderie, les fiches de fils peuvent inclure marque, référence et teinte écran approximative.","Le simulateur propose les bobines personnelles dont la teinte est renseignée, pour chacune des trois zones. Les couleurs libres et ambiances restent disponibles.","Les palettes mémorisent la couleur et les références choisies, même après suppression d’une bobine. Les anciennes fiches et sauvegardes restent compatibles. Aucun nuancier commercial ni couleur inventée."]};
+const FALLBACK_RELEASE={version:APP_BUILD,title:'Ma première broderie',changes:["Cours 2 enrichi : première fleur monochrome, fournitures, cadre et neuf étapes de réalisation, avec deux schémas pédagogiques.","Simulateur interactif de positionnement dans le cadre S : déplacement, rotation, taille et alerte lorsque le motif dépasse la zone de broderie.","Liste de neuf fournitures, quiz de cinq questions et fiche d’essai enregistrable dans Mon atelier → Mes essais et réglages. Suivi inclus dans les sauvegardes ; anciennes archives compatibles.","Cours et motifs restent en cours d’écriture jusqu’à validation pratique. Photos personnelles à venir."]};
 let latestNotes=FALLBACK_RELEASE;
 async function loadReleaseNotes(){
  try{
