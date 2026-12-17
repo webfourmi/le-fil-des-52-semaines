@@ -3,7 +3,7 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.3.88';
+const APP_BUILD='1.3.89';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
 const updateUI=()=>{
@@ -12,7 +12,7 @@ const updateUI=()=>{
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={version:APP_BUILD,title:'Simulateur de couleurs de broderie',changes:["Nouveau simulateur de couleurs de broderie : six motifs vectoriels originaux, couleur du tissu et trois zones personnalisables.","Cinq ambiances de couleurs, aperçu immédiat, copie des codes et jusqu’à 40 palettes nommées par profil.","Palettes et composition en cours incluses dans les sauvegardes. Anciennes sauvegardes compatibles ; aucun fichier de points modifié. Outil en cours d’écriture."]};
+const FALLBACK_RELEASE={version:APP_BUILD,title:'Mes bobines dans le simulateur',changes:["Dans Ma mercerie et Mon atelier de broderie, les fiches de fils peuvent inclure marque, référence et teinte écran approximative.","Le simulateur propose les bobines personnelles dont la teinte est renseignée, pour chacune des trois zones. Les couleurs libres et ambiances restent disponibles.","Les palettes mémorisent la couleur et les références choisies, même après suppression d’une bobine. Les anciennes fiches et sauvegardes restent compatibles. Aucun nuancier commercial ni couleur inventée."]};
 let latestNotes=FALLBACK_RELEASE;
 async function loadReleaseNotes(){
  try{
