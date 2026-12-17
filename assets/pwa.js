@@ -3,7 +3,7 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.3.87';
+const APP_BUILD='1.3.88';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
 const updateUI=()=>{
@@ -12,7 +12,7 @@ const updateUI=()=>{
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={version:APP_BUILD,title:'Les consommables de broderie',changes:["Cours 1 enrichi : fils, aiguilles, canettes, stabilisateurs, carnet d’échantillons et diagnostic des défauts.","Guide interactif par textile, liste de 11 fournitures avec copie des manquants, palette de 12 couleurs et quiz de 5 questions.","Suivi personnel du cours 1 inclus dans les sauvegardes ; anciennes sauvegardes compatibles. Cours et motifs restent en cours d’écriture."]};
+const FALLBACK_RELEASE={version:APP_BUILD,title:'Simulateur de couleurs de broderie',changes:["Nouveau simulateur de couleurs de broderie : six motifs vectoriels originaux, couleur du tissu et trois zones personnalisables.","Cinq ambiances de couleurs, aperçu immédiat, copie des codes et jusqu’à 40 palettes nommées par profil.","Palettes et composition en cours incluses dans les sauvegardes. Anciennes sauvegardes compatibles ; aucun fichier de points modifié. Outil en cours d’écriture."]};
 let latestNotes=FALLBACK_RELEASE;
 async function loadReleaseNotes(){
  try{
