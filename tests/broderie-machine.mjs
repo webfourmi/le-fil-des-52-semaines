@@ -1,16 +1,16 @@
 import { readFileSync } from 'node:fs';
-const paths=["index.html","assets/broderie-machine-atelier.js","assets/broderie-machine-prototypes.js","assets/backup.js","sw.js","assets/pwa.js","data/changelog.json","data/editions.json","assets/nav-embroidery-machine.svg"];
+const paths=["index.html","assets/broderie-machine-atelier.js","assets/broderie-machine-prototypes.js","assets/backup.js","sw.js","assets/pwa.js","data/changelog.json","data/editions.json","assets/nav-embroidery-machine.svg","assets/broderie-machine-cours0.js"];
 const files=Object.fromEntries(paths.map(p=>[p,readFileSync(new URL('../'+p,import.meta.url),'utf8')]));
 function tests(files){
 const out=[];const test=(name,condition)=>{if(!condition)throw Error(name);out.push(name)};
-const html=files["index.html"], model=files["assets/broderie-machine-atelier.js"], proto=files["assets/broderie-machine-prototypes.js"];
-for(const s of [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]).filter(x=>x.trim()).concat([model,proto,files["assets/backup.js"],files["sw.js"],files["assets/pwa.js"]]))new Function(s);
-test("Syntaxe JavaScript des six scripts",true);
+const html=files["index.html"], model=files["assets/broderie-machine-atelier.js"], proto=files["assets/broderie-machine-prototypes.js"],course0=files["assets/broderie-machine-cours0.js"];
+for(const s of [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]).filter(x=>x.trim()).concat([model,proto,course0,files["assets/backup.js"],files["sw.js"],files["assets/pwa.js"]]))new Function(s);
+test("Syntaxe JavaScript des sept scripts",true);
 const section=html.slice(html.indexOf("const bmMotifs="),html.indexOf("function embroideryPage(){",html.indexOf("const bmMotifs=")));
 const eventHandlers={};let filterValues={collection:"",frame:"",level:"",tech:""};let results={innerHTML:""},count={textContent:""};const root={querySelector(q){if(q==="#bm-results")return results;if(q==="#bm-count")return count;return {value:filterValues[q.match(/"([^"]+)"/)[1]]}}};
 const doc={addEventListener(type,fn){(eventHandlers[type]??=[]).push(fn)},getElementById(id){return id==="bm-library"?root:null}};
 const env={state:{profile:"m",page:"bmAtelier",names:{m:"Test",f:"Autre"}},document:doc,storage:{value:null,fail:false,setItem(k,v){if(this.fail)throw Error("quota");this.value=v}},safe:s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"),render:()=>{},toast:()=>{},el:()=>null,page:()=>{},confirm:()=>true,FormData:class{constructor(form){this.form=form}get(k){return this.form.values[k]}}};
-const api=new Function("env",`let {state,document,safe,render,toast,el,page,confirm,FormData}=env;const localStorage=env.storage;let journalKind="",journalView="";${model}\n${proto}\nstate.bmAtelier={m:bmEmpty(),f:bmEmpty()};\n${section}\nreturn {bmEmpty,bmValidate,bmRestore,bmAtelierPage,bmFilter,bmPersist,embroideryMachinePage,bmMotifs,bmExperimentalMotifs};`)(env);
+const api=new Function("env",`let {state,document,safe,render,toast,el,page,confirm,FormData}=env;const localStorage=env.storage;let journalKind="",journalView="";${model}\n${proto}\n${course0}\nstate.bmAtelier={m:bmEmpty(),f:bmEmpty()};\n${section}\nreturn {bmEmpty,bmValidate,bmRestore,bmAtelierPage,bmFilter,bmPersist,embroideryMachinePage,bmMotifs,bmExperimentalMotifs,bm0Validate,bm0Empty,bm0Restore,bm0Draw,bm0Mount};`)(env);
 const page=api.embroideryMachinePage();test("Rubrique et trois téléchargements EXP générés",page.includes("bm-library")&&(page.match(/download="[^"]+\.exp"/g)||[]).length===3);
 test("Huit onglets de l’atelier",(api.bmAtelierPage().match(/data-bm-tab=/g)||[]).length===8);
 api.bmFilter();test("Filtre vide : 11 motifs",count.textContent.startsWith("11 "));
@@ -37,11 +37,19 @@ test("Sauvegarde schéma 6 + champ broderie relu avec le vrai module",next.bmAte
 delete archive.embroideryMachine;const older=B.parseBackup(JSON.stringify(archive));const oldNext=B.applyBackup(state,older,"m");oldNext.bmAtelier=api.bmRestore(state.bmAtelier,"m",null);test("Ancienne sauvegarde : atelier actuel conservé",JSON.stringify(oldNext.bmAtelier)===JSON.stringify(state.bmAtelier));
 let blocked=false;try{B.applyBackup(state,parsed,"f")}catch{blocked=true}test("Restauration autre profil refusée",blocked);
 const changelog=JSON.parse(files["data/changelog.json"]),editions=JSON.parse(files["data/editions.json"]),sw=files["sw.js"],pwa=files["assets/pwa.js"];
-test("Version cohérente sur cinq fichiers",changelog.current==="1.3.85"&&editions.appRelease==="1.3.85"&&sw.includes("fil52-shell-v1.3.85")&&pwa.includes("APP_BUILD='1.3.85'")&&html.includes("pwa.js?v=1.3.85"));
-test("72 versions conservées",changelog.releases.length===72&&changelog.releases[1].version==="1.3.84");
+test("Version cohérente sur cinq fichiers",changelog.current==="1.3.86"&&editions.appRelease==="1.3.86"&&sw.includes("fil52-shell-v1.3.86")&&pwa.includes("APP_BUILD='1.3.86'")&&html.includes("pwa.js?v=1.3.86"));
+test("73 versions conservées",changelog.releases.length===73&&changelog.releases[1].version==="1.3.85");
 const core=new Function(sw.slice(0,sw.indexOf("const base ="))+";return CORE;")();
-test("Trois nouvelles ressources et script PWA en cache",["./assets/nav-embroidery-machine.svg","./assets/broderie-machine-prototypes.js","./assets/broderie-machine-atelier.js","./assets/pwa.js?v=1.3.85"].every(x=>core.includes(x)));
+test("Trois nouvelles ressources et script PWA en cache",["./assets/nav-embroidery-machine.svg","./assets/broderie-machine-prototypes.js","./assets/broderie-machine-atelier.js","./assets/pwa.js?v=1.3.86","./assets/broderie-machine-cours0.js"].every(x=>core.includes(x)));
 test("Icône distincte reliée",html.includes("embroideryMachine:'./assets/nav-embroidery-machine.svg'")&&files["assets/nav-embroidery-machine.svg"].startsWith("<svg"));
+test("Cours 0 : onze sections et huit compétences",page.includes('id="bm-course0"')&&(page.match(/data-bm0-task="/g)||[]).length===8&&page.includes('11. Les photographies'));
+const progress=api.bm0Empty();progress[0]=true;const other=api.bm0Empty();other[7]=true;const courseState={m:progress,f:other};const imported=api.bm0Restore(courseState,"m",api.bm0Empty());
+test("Suivi du cours 0 : restauration et isolation",imported.m.every(v=>!v)&&imported.f[7]&&api.bm0Restore(courseState,"m",null).m[0]);
+let rejected=false;try{api.bm0Validate([true])}catch{rejected=true}test("Suivi invalide refusé",rejected);
+const svgParts={};const svgRoot={querySelector(q){return svgParts[q]??=( {setAttribute(k,v){this[k]=v},textContent:""} )}};
+api.bm0Draw(svgRoot,100);test("Simulation complète à 100 %",svgParts["#bm0-percent"].textContent==="100 %"&&svgParts["[data-bm0-trace]"].d===svgParts["[data-bm0-outline]"].d);
+api.bm0Draw(svgRoot,0);test("Simulation réinitialisée",svgParts["#bm0-percent"].textContent==="0 %"&&!svgParts["[data-bm0-trace]"].d.includes("L"));
+test("Suivi intégré au cycle de sauvegarde",html.includes("archive.embroideryCourse0=bm0Validate")&&html.includes("next.bmCourse0=bm0Restore")&&html.includes("parsed.embroideryCourse0=Object.hasOwn"));
 return out;
 }
 const results=tests(files); console.log(results.length+' contrôles réussis'); for(const name of results) console.log('OK '+name);
