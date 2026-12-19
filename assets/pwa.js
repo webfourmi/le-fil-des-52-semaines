@@ -3,7 +3,7 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.3.92';
+const APP_BUILD='1.3.93';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
 const updateUI=()=>{
@@ -12,7 +12,7 @@ const updateUI=()=>{
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={version:APP_BUILD,title:'Importer des motifs USB',changes:["Cours 4 enrichi : formats compatibles b79, préparation de clé USB, téléchargement, importation pas à pas et dépannage.", "Vérificateur interactif des dimensions : trois cadres, orientation normale ou après rotation et avertissement de dépassement.", "Mes motifs importés : registre personnel des fichiers, sources, liens, conditions d’utilisation, dimensions, cadres, fils et observations. Ajout, modification et suppression des fiches ; aucun fichier de points téléversé.", "Huit fournitures et cinq questions, suivi et registre sauvegardés par profil. Anciennes archives compatibles. Statut en cours d’écriture et photos personnelles à venir."]};
+const FALLBACK_RELEASE={version:APP_BUILD,title:'Le pochon aux cerises',changes:["Cours 5 complet : broderie multicolore et réalisation d’un pochon à double cordon de 16 × 20 cm, avec fournitures, patron A4 à taille réelle, montage couture illustré et variante mini pochon.", "Simulateur progressif de cerises : choix des couleurs de tissu et de fils, bobines personnelles, aperçu des trois séquences fictives.", "Carnet de préparation de 1 à 30 séquences : noms, couleurs, références de bobines, ordre modifiable et cases de suivi. Choix de la palette ou couleurs libres.", "Quiz de cinq questions, suivi et carnet sauvegardés par profil, anciennes archives compatibles. Projet en cours d’écriture et photos personnelles à venir."]};
 let latestNotes=FALLBACK_RELEASE;
 async function loadReleaseNotes(){
  try{
