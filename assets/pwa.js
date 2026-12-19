@@ -3,7 +3,7 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.3.90';
+const APP_BUILD='1.3.91';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
 const updateUI=()=>{
@@ -12,7 +12,7 @@ const updateUI=()=>{
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={version:APP_BUILD,title:'Ma première broderie',changes:["Cours 2 enrichi : première fleur monochrome, fournitures, cadre et neuf étapes de réalisation, avec deux schémas pédagogiques.","Simulateur interactif de positionnement dans le cadre S : déplacement, rotation, taille et alerte lorsque le motif dépasse la zone de broderie.","Liste de neuf fournitures, quiz de cinq questions et fiche d’essai enregistrable dans Mon atelier → Mes essais et réglages. Suivi inclus dans les sauvegardes ; anciennes archives compatibles.","Cours et motifs restent en cours d’écriture jusqu’à validation pratique. Photos personnelles à venir."]};
+const FALLBACK_RELEASE={version:APP_BUILD,title:'Lettres et monogrammes',changes:["Cours 3 enrichi : alphabets intégrés, personnalisation du linge, neuf étapes, variantes et liste de photos à réaliser.", "Gabarit A4 à l’échelle réelle pour positionner le monogramme à 5 cm des bords, avec étalon de 50 mm.", "Simulateur de monogrammes : inscription, style, taille indicative, couleurs du tissu et du fil, sélection des bobines personnelles et alerte de largeur approximative.", "Liste de huit fournitures, quiz de cinq questions et sauvegarde par profil, compatible avec les anciennes archives. Projet en cours d’écriture jusqu’à validation pratique."]};
 let latestNotes=FALLBACK_RELEASE;
 async function loadReleaseNotes(){
  try{
@@ -210,3 +210,4 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkEdition();worker?.update().catch(()=>{})}});
 });
 })();
+
