@@ -1,6 +1,17 @@
 {
-  "current": "1.3.91",
+  "current": "1.3.92",
   "releases": [
+    {
+      "version": "1.3.92",
+      "date": "2026-12-19",
+      "title": "Importer des motifs USB",
+      "changes": [
+        "Cours 4 enrichi : formats compatibles b79, préparation de clé USB, téléchargement, importation pas à pas et dépannage.",
+        "Vérificateur interactif des dimensions : trois cadres, orientation normale ou après rotation et avertissement de dépassement.",
+        "Mes motifs importés : registre personnel des fichiers, sources, liens, conditions d’utilisation, dimensions, cadres, fils et observations. Ajout, modification et suppression des fiches ; aucun fichier de points téléversé.",
+        "Huit fournitures et cinq questions, suivi et registre sauvegardés par profil. Anciennes archives compatibles. Statut en cours d’écriture et photos personnelles à venir."
+      ]
+    },
     {
       "version": "1.3.91",
       "date": "2026-12-19",

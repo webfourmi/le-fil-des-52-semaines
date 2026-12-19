@@ -3,7 +3,7 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.3.91';
+const APP_BUILD='1.3.92';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
 const updateUI=()=>{
@@ -12,7 +12,7 @@ const updateUI=()=>{
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={version:APP_BUILD,title:'Lettres et monogrammes',changes:["Cours 3 enrichi : alphabets intégrés, personnalisation du linge, neuf étapes, variantes et liste de photos à réaliser.", "Gabarit A4 à l’échelle réelle pour positionner le monogramme à 5 cm des bords, avec étalon de 50 mm.", "Simulateur de monogrammes : inscription, style, taille indicative, couleurs du tissu et du fil, sélection des bobines personnelles et alerte de largeur approximative.", "Liste de huit fournitures, quiz de cinq questions et sauvegarde par profil, compatible avec les anciennes archives. Projet en cours d’écriture jusqu’à validation pratique."]};
+const FALLBACK_RELEASE={version:APP_BUILD,title:'Importer des motifs USB',changes:["Cours 4 enrichi : formats compatibles b79, préparation de clé USB, téléchargement, importation pas à pas et dépannage.", "Vérificateur interactif des dimensions : trois cadres, orientation normale ou après rotation et avertissement de dépassement.", "Mes motifs importés : registre personnel des fichiers, sources, liens, conditions d’utilisation, dimensions, cadres, fils et observations. Ajout, modification et suppression des fiches ; aucun fichier de points téléversé.", "Huit fournitures et cinq questions, suivi et registre sauvegardés par profil. Anciennes archives compatibles. Statut en cours d’écriture et photos personnelles à venir."]};
 let latestNotes=FALLBACK_RELEASE;
 async function loadReleaseNotes(){
  try{
