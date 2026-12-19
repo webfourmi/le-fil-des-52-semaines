@@ -3,7 +3,7 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.3.94';
+const APP_BUILD='1.3.95';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
 const updateUI=()=>{
@@ -12,7 +12,7 @@ const updateUI=()=>{
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={version:APP_BUILD,title:'Des ouvrages complets dès les premiers cours',changes:["Cinq ouvrages complets ajoutés aux cours 0 à 4 : porte-aiguilles en feutrine, carnet textile d’échantillons, marque-page fleuri, serviette monogrammée et sous-verre étoilé.", "Quatre nouveaux patrons ou fiches A4 à l’échelle réelle, lien vers le gabarit du cours 3, fournitures, schémas, montage, variantes et photos à réaliser pour chaque ouvrage.", "Technique des petites pièces : broder sur un grand coupon avant découpe ; méthode avec stabilisateur autocollant quand la pièce est déjà petite, selon le manuel b79.", "Les exercices, quiz, carnets et données existants sont conservés. Les ouvrages restent en cours d’écriture jusqu’aux essais physiques."]};
+const FALLBACK_RELEASE={version:APP_BUILD,title:"Mon premier tee-shirt brodé",changes:["Cours 6 complet : broder sur jersey, choisir une maille stable, une aiguille adaptée et un renfort permanent à découper ; personnaliser un tee-shirt et vérifier sa tenue au lavage.", "Guide interactif des stabilisateurs selon le tissu et la densité du motif, avec précautions pour les mailles fines et les tissus de sport.", "Gabarit A4 à l’échelle réelle (35, 40 et 45 mm), zone brodable du cadre S et étalon 50 mm ; schémas de positionnement et de mise en cadre.", "Checklist du matériel, suivi des essais et quiz de 5 questions sauvegardés par profil, anciennes archives compatibles ; projet en cours d’écriture et photos personnelles à venir."]};
 let latestNotes=FALLBACK_RELEASE;
 async function loadReleaseNotes(){
  try{
