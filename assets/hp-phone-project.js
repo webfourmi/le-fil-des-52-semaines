@@ -1,0 +1,33 @@
+(() => {
+  'use strict';
+  const project = {
+    id:'hpTelephone', title:'Pochette téléphone · La chouette postière', icon:'🦉',
+    description:'Une pochette Harry Potter doublée, avec rabat aimanté, cordon amovible et chouette brodée à la b79.',
+    keywords:'harry potter chouette hedwige lettre enveloppe téléphone telephone cordon bandoulière rabat pression magnétique broderie b79'
+  };
+  const catalog = 'https://www.bernette.com/assets/uploads/general/Downloads/Others/Embroidery-Designs/embroidery-designs-overview_v4.pdf#page=2';
+  const guide = 'https://www.bernette.com/assets/uploads/general/Downloads/Quick-Start-Guide/7-Series/b79-Harry-Potter/5027900.0.04_00A_04_web_qsg_b79SE_2025-06_EN.pdf#page=20';
+  const steps = [
+    ['Faire une toile rapide','Mesure le téléphone dans sa coque. Trace le corps et le rabat sur papier, puis bâtis deux chutes tissu contre tissu aux dimensions prévues. Le téléphone doit glisser sans que tu forces. Ajoute de l’aisance si tu utilises un molleton épais ou une coque avec poignée.'],
+    ['Broder le rabat à plat','Trace le futur rabat, ligne de couture comprise, sur un coupon plus grand que le cadre. Centre la chouette horizontalement, environ 4 cm sous le bord haut fini. Monte le coupon sur un renfort de broderie et utilise le cadre M. Vérifie le contour à l’écran, brode, puis découpe le rabat. Ne mets aucun aimant dans le cadre.'],
+    ['Essayer la bordure enveloppe','Sur une chute stabilisée, teste le point décoratif 901 avec le pied zigzag et la plaque à ouverture large, pas la plaque à trou rond de broderie. Sur le rabat encore à plat, fais une courte frise le long du bas, côté endroit, à environ 1 cm du futur bord fini. Si elle touche les ailes dans ton placement, fais-la sur un seul côté ou laisse le rabat sans frise.'],
+    ['Installer le bouton magnétique','Maintiens d’abord le rabat sur le dos et replie-le sur le devant, sur les futures lignes finies. Repère les deux emplacements qui tombent exactement l’un sur l’autre, avec le téléphone en place, puis enlève le téléphone. Pose une moitié sur l’envers visible du rabat (sa doublure) et l’autre sur le devant extérieur selon la notice du bouton. Renforce les deux zones côté envers ; recouvre les pattes métalliques côté intérieur avant de fermer les doublures.'],
+    ['Monter le corps et le rabat','Assemble les deux pièces du rabat endroit contre endroit sur trois côtés ; laisse son bord haut ouvert. Dégarnis les angles, retourne et repasse sans toucher le bouton magnétique avec le fer. Assemble séparément le corps extérieur et la doublure sur les côtés et le fond à 1 cm. Laisse 7 cm ouverts au fond de la doublure. Place les deux pattes d’anneaux dans les coutures latérales de l’extérieur, à 2 cm sous le bord haut fini, et renforce leur piqûre.'],
+    ['Assembler et régler le cordon','Bâtis le bord ouvert du rabat au haut du dos, chouette contre l’endroit du dos. Glisse l’extérieur à l’endroit dans la doublure à l’envers, rabat rentré et anneaux éloignés de l’aiguille. Pique tout le haut à 1 cm. Retourne par la doublure, ferme son ouverture, puis clipse le cordon aux anneaux. Vérifie que le rabat ferme sans appuyer sur le téléphone.']
+  ];
+  function render(badge) {
+    return `<button class="ghost" type="button" data-page="bonus">← Projets bonus</button>
+    <section class="lessonhead section"><div><span class="eyebrow">Collection Harry Potter · Projet 01</span>${badge}<h1>🦉 ${project.title}</h1><p>${project.description}</p></div></section>
+    <section class="card section"><h2>Matériel</h2><ul><li>Toile de coton ferme ou sergé pour l’extérieur, coton uni pour la doublure, renfort de broderie et chutes d’entoilage pour la pression.</li><li>Une pression magnétique plate de 12 à 14 mm ; ou une pression non magnétique si tu veux éviter un aimant près de ton téléphone ou de tes cartes.</li><li>Deux anneaux D, deux pattes de sangle de 5 cm (largeur à adapter aux anneaux), et un cordon ou une sangle bandoulière réglable avec deux mousquetons. Essaie la longueur portée avant de fixer les embouts.</li><li>Fil de couture polyester et aiguille universelle 90/14 pour une toile ferme ; en cas de surépaisseur, teste une aiguille Jeans 90/14 sur une chute. Pour la chouette : fil de broderie, aiguille de broderie 75/11 et cadre M.</li></ul></section>
+    <section class="card section"><h2>Plan de coupe adapté à ton téléphone</h2>
+    <p>Mesure la largeur <strong>L</strong>, la hauteur <strong>H</strong> et l’épaisseur <strong>E</strong> en centimètres, <strong>coque comprise</strong>. Pour une toile et une doublure fines, pars d’un corps fini de largeur <strong>L + E + 1,5 cm</strong> et de hauteur <strong>H + E/2 + 1,5 cm</strong>. Ajoute 1 cm de marge sur chaque bord. Ajuste après la toile d’essai.</p>
+    <p><strong>Exemple :</strong> téléphone de 8 × 16 × 1,2 cm → corps fini d’environ 11 × 18,5 cm après arrondi au demi-centimètre supérieur. Coupe 2 rectangles de <strong>13 × 20,5 cm</strong> en toile et 2 en doublure.</p>
+    <p><strong>Rabat :</strong> vise 0,5 cm de moins que la largeur finie de la pochette et 9,5 cm de hauteur finie. Pour l’exemple, coupe <strong>12,5 × 11,5 cm</strong> en toile et en doublure, marges de 1 cm incluses. Tu peux arrondir légèrement les deux angles du bas. Brode avant la découpe finale.</p></section>
+    <section class="card section"><h2>Deux motifs exacts de ta b79 Harry Potter</h2>
+    <p><strong>Broderie WB10012-02</strong> : la chouette qui porte une lettre, <strong>53 × 52 mm</strong>. Elle ne tient pas à taille d’origine dans le petit cadre de 50 × 70 mm. Prends le <strong>cadre M (120 × 180 mm)</strong> et travaille sur un coupon plus grand que le cadre.</p>
+    <p><strong>Point décoratif 901</strong> : la petite enveloppe avec sceau, en <strong>mode Couture</strong>. Je le ferais en bordeaux sur une toile bleu nuit, avec la chouette en ivoire ou or mat. <a href="${catalog}" target="_blank" rel="noopener noreferrer">Dimensions officielles des motifs</a> · <a href="${guide}" target="_blank" rel="noopener noreferrer">Planche Bernette des motifs et points</a>.</p></section>
+    <section class="card section"><h2>Montage pas à pas</h2><ol>${steps.map(([title,text])=>`<li class="section"><strong>${title}</strong><p>${text}</p></li>`).join('')}</ol></section>
+    <section class="card section"><h2>Avant de la porter</h2><p>Vérifie que la doublure reste bien à l’intérieur, que les mousquetons se ferment et que les attaches supportent une traction douce. Ouvre et ferme plusieurs fois le rabat, d’abord à vide puis avec le téléphone. Ne place pas de carte à bande magnétique contre la fermeture.</p></section>`;
+  }
+  window.Fil52HarryPotter = Object.freeze({project,render});
+})();

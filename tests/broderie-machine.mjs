@@ -37,10 +37,10 @@ test("Sauvegarde schéma 6 + champ broderie relu avec le vrai module",next.bmAte
 delete archive.embroideryMachine;const older=B.parseBackup(JSON.stringify(archive));const oldNext=B.applyBackup(state,older,"m");oldNext.bmAtelier=api.bmRestore(state.bmAtelier,"m",null);test("Ancienne sauvegarde : atelier actuel conservé",JSON.stringify(oldNext.bmAtelier)===JSON.stringify(state.bmAtelier));
 let blocked=false;try{B.applyBackup(state,parsed,"f")}catch{blocked=true}test("Restauration autre profil refusée",blocked);
 const changelog=JSON.parse(files["data/changelog.json"]),editions=JSON.parse(files["data/editions.json"]),sw=files["sw.js"],pwa=files["assets/pwa.js"];
-test("Version cohérente sur cinq fichiers",changelog.current==="1.3.95"&&editions.appRelease==="1.3.95"&&sw.includes("fil52-shell-v1.3.95")&&pwa.includes("APP_BUILD='1.3.95'")&&html.includes("pwa.js?v=1.3.95"));
-test("82 versions conservées",changelog.releases.length===82&&changelog.releases[1].version==="1.3.94");
+test("Version cohérente sur cinq fichiers",changelog.current==="1.3.96"&&editions.appRelease==="1.3.96"&&sw.includes("fil52-shell-v1.3.96")&&pwa.includes("APP_BUILD='1.3.96'")&&html.includes("pwa.js?v=1.3.96"));
+test("83 versions conservées",changelog.releases.length===83&&changelog.releases[1].version==="1.3.95");
 const core=new Function(sw.slice(0,sw.indexOf("const base ="))+";return CORE;")();
-test("Trois nouvelles ressources et script PWA en cache",["./assets/nav-embroidery-machine.svg","./assets/broderie-machine-prototypes.js","./assets/broderie-machine-atelier.js","./assets/pwa.js?v=1.3.95","./assets/broderie-machine-cours0.js","./assets/broderie-machine-cours1.js","./assets/broderie-machine-couleurs.js","./assets/mercerie.js?v=1.3.89","./assets/broderie-machine-cours2.js"].every(x=>core.includes(x)));
+test("Trois nouvelles ressources et script PWA en cache",["./assets/nav-embroidery-machine.svg","./assets/broderie-machine-prototypes.js","./assets/broderie-machine-atelier.js","./assets/pwa.js?v=1.3.96","./assets/broderie-machine-cours0.js","./assets/broderie-machine-cours1.js","./assets/broderie-machine-couleurs.js","./assets/mercerie.js?v=1.3.89","./assets/broderie-machine-cours2.js"].every(x=>core.includes(x)));
 test("Icône distincte reliée",html.includes("embroideryMachine:'./assets/nav-embroidery-machine.svg'")&&files["assets/nav-embroidery-machine.svg"].startsWith("<svg"));
 test("Cours 0 : onze sections et huit compétences",page.includes('id="bm-course0"')&&(page.match(/data-bm0-task="/g)||[]).length===8&&page.includes('11. Les photographies'));
 const progress=api.bm0Empty();progress[0]=true;const other=api.bm0Empty();other[7]=true;const courseState={m:progress,f:other};const imported=api.bm0Restore(courseState,"m",api.bm0Empty());
