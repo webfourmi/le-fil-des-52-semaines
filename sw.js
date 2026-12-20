@@ -10,7 +10,7 @@ const CORE = [
   './assets/broderie-machine-couleurs.js',
   './assets/broderie-machine-cours1.js',
   './assets/broderie-machine-cours0.js',
-  './assets/nav-embroidery-machine.svg','./assets/kyoto-projects.js','./assets/broderie-machine-prototypes.js','./assets/broderie-machine-atelier.js',
+  './assets/nav-embroidery-machine.svg','./assets/kyoto-projects.js','./assets/hp-phone-project.js','./assets/broderie-machine-prototypes.js','./assets/broderie-machine-atelier.js',
   './assets/herisson-pique-epingles.js?v=1.3.72', './assets/herisson/apercu.png',
   './assets/herisson/flanc.png', './assets/herisson/ventre.png', './assets/herisson/gabarits.svg', './assets/herisson/patron-a4.pdf',
   './assets/thanksgiving/01-pieces-decoupees.webp', './assets/thanksgiving/02-eventail.webp',

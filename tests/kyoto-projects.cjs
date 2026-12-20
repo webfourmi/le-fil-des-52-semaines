@@ -34,8 +34,15 @@ const { chromium } = require('playwright');
       await page.getByRole('heading',{name:/Trousse zippée Kyoto/}).waitFor();
       await page.getByRole('button',{name:/Projets bonus/}).click();
       assert.equal(await page.locator('[data-bonus-project^="kyoto"]').count(),3);
+      await page.locator('[data-bonus-project="hpTelephone"] [data-page]').click();
+      await page.getByRole('heading',{name:/La chouette postière/}).waitFor();
+      const hp = await page.locator('#app').innerText();
+      for (const label of [/WB10012-02/,/53 × 52 mm/,/901/,/13 × 20,5 cm/,/12,5 × 11,5 cm/,/pression magnétique/,/cordon/]) assert.match(hp,label);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1));
+      await page.reload({waitUntil:'domcontentloaded'});
+      await page.getByRole('heading',{name:/La chouette postière/}).waitFor();
       assert.deepEqual(errors,[]);
-      console.log('OK : navigation, note conservée, affichage et hors-ligne à '+width+' px');
+      console.log('OK : Kyoto et Harry Potter, note conservée, affichage et hors-ligne à '+width+' px');
       await context.close();
     }
   } finally {await browser.close();}
