@@ -3,7 +3,7 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.3.96';
+const APP_BUILD='1.3.97';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
 const updateUI=()=>{
@@ -12,7 +12,7 @@ const updateUI=()=>{
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={version:APP_BUILD,title:"Mon premier tee-shirt brodé",changes:["Cours 6 complet : broder sur jersey, choisir une maille stable, une aiguille adaptée et un renfort permanent à découper ; personnaliser un tee-shirt et vérifier sa tenue au lavage.", "Guide interactif des stabilisateurs selon le tissu et la densité du motif, avec précautions pour les mailles fines et les tissus de sport.", "Gabarit A4 à l’échelle réelle (35, 40 et 45 mm), zone brodable du cadre S et étalon 50 mm ; schémas de positionnement et de mise en cadre.", "Checklist du matériel, suivi des essais et quiz de 5 questions sauvegardés par profil, anciennes archives compatibles ; projet en cours d’écriture et photos personnelles à venir."]};
+const FALLBACK_RELEASE={version:APP_BUILD,title:"La chouette postière · Version Anya de Majam",changes:["Couture → Projets bonus → Pochette téléphone. La version Anya avec patte aimantée et cordon cousu rejoint la version sur mesure à grand rabat.","Préparation du devant brodé avec un coupon et un stabilisateur de 25 × 30 cm chacun. Vérification du cadre M, placement de la chouette sous la patte et découpe après broderie.","Montage avec marges de 7 mm incluses, lien vers le tutoriel Majam et liste des photos à prendre. Projet en cours d’écriture."]};
 let latestNotes=FALLBACK_RELEASE;
 async function loadReleaseNotes(){
  try{
