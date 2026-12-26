@@ -79,3 +79,12 @@ SUCCÈS (toutes les étapes de la CI dédiée).
   vérifier les éventuels autres contrôles GitHub, fusionner uniquement
   avec autorisation, puis contrôler la publication Pages et réaliser un
   essai utilisateur (sauvegarde préalable recommandée).
+
+## Contrôles généraux du dépôt hors périmètre
+Sur le commit validé par la CI dédiée, plusieurs anciens workflows sont
+encore rouges. Les logs des jobs 160783789866 (article médiéval),
+160783789967 (apparence) et 160783788927 (navigation) confirment
+l'attente obsolète du bouton « Viera », remplacé sur main avant ce
+correctif. Les autres échecs n'ont pas tous été audités. Ne pas les
+ignorer : examiner les contrôles requis et obtenir l'accord de
+l'utilisatrice sur le traitement de cette dette de tests avant fusion.
