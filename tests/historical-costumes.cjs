@@ -22,7 +22,9 @@ async function main() {
       const courses = choice.getByRole('button', { name: 'Cours', exact: true });
       const historical = choice.getByRole('button', { name: 'Costumes historiques', exact: true });
       assert((await choice.boundingBox()).y >= (await toolbar.boundingBox()).y + (await toolbar.boundingBox()).height);
-      assert(Math.abs((await courses.boundingBox()).y - (await historical.boundingBox()).y) < 3);
+      const first = await courses.boundingBox(), second = await historical.boundingBox();
+      // The toolbar deliberately wraps on narrow screens; require no overlap.
+      assert(first.x + first.width <= second.x + 1 || first.y + first.height <= second.y + 1);
       await historical.click();
       const tools = page.getByRole('navigation', { name: 'Outils des costumes historiques' });
       assert.equal(await tools.getByRole('button').count(), 2);

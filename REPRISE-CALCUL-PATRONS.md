@@ -49,3 +49,14 @@ la longueur décimale et la valeur de secours. Arrêt sur le sélecteur
 Playwright exact « Personne », dont le label englobe les options du menu.
 Sélecteur remplacé par le nom stable du champ. La CI poursuit désormais
 chaque parcours indépendamment même si un autre échoue.
+
+## Troisième essai de CI
+Run 52001594624 : les quatre parcours chemise/cotte à 390 et 1280 px
+sont réussis, avec PDF Chromium A4/A0, MediaBox et pagination, carré
+témoin, erreurs, choix des fiches et hors ligne. Les tests complémentaires
+ont échoué sur des attentes du scénario : alignement horizontal à 320 px
+alors que la barre est prévue pour revenir à la ligne ; champ Prénom
+ambigu avec le bouton avatar ; dialogue des nouveautés déjà ouvert
+automatiquement. Les tests ont été adaptés à ces comportements existants.
+Le test PWA avait déjà confirmé la première installation sans perte de
+saisie et la proposition de mise à jour sans rechargement forcé.

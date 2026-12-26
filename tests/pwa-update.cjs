@@ -64,11 +64,13 @@ async function main(){
   const waiting=await page.evaluate(async()=>!!(await navigator.serviceWorker.ready).waiting);
   assert.equal(waiting,true,'Mise à jour en attente de confirmation utilisateur');
   console.log('OK : nouvelle version annoncée, pas de rechargement forcé');
-  await page.getByRole('button',{name:'Voir les nouveautés',exact:true}).click();
-  await page.getByRole('button',{name:'Installer la mise à jour',exact:true}).click();
+  const dialog = page.getByRole('dialog',{name:/nouveautés de De fil en aiguille/});
+  await dialog.waitFor();
+  await dialog.getByRole('button',{name:'Installer la mise à jour',exact:true}).click();
   await page.waitForFunction(()=>!window.__notReloadedMarker,{timeout:15000});
   await page.locator('#bottomnav [data-page="journal"]').click();
   assert.equal(await page.locator('[data-note="1"]').inputValue(),'Une note à garder même après mise à jour.');
+  assert.equal(await page.locator('#pwa-changelog-overlay').count(),0);
   const active=await page.evaluate(async()=>(await navigator.serviceWorker.ready).active?.scriptURL||'');
   assert.ok(active.endsWith('/sw.js'));
   assert.deepEqual(errors,[],'Aucune erreur JavaScript dans le navigateur');

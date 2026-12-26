@@ -107,7 +107,7 @@ async function main() {
     await target.reload();
     await openMeasurements(target);
     await target.locator('#measurement-person').selectOption(camille);
-    assert.equal(await target.getByLabel('Prénom').inputValue(), 'Camille R.');
+    assert.equal(await target.locator('#measurement-form').getByLabel('Prénom').inputValue(), 'Camille R.');
     assert.equal(await target.getByLabel('Tour de taille (cm)').inputValue(), '74.5');
     await target.waitForFunction(() => !!navigator.serviceWorker.controller);
     await target.context().setOffline(true);
