@@ -34,3 +34,10 @@ les références réelles et la gradation devront être validées séparément.
    ne rien installer sur le site en production pour l'instant.
 5. Après fusion autorisée, vérifier le cache fil52-shell-v1.3.99 et l'affichage
    des nouveautés une seule fois après acceptation de la mise à jour.
+
+## Premier essai de CI
+Run 52000902482 : tests unitaires et syntaxe OK ; Chromium a démarré mais
+le scénario historique s'est arrêté sur l'ancien bouton d'identité « Viera ».
+Les quatre scénarios navigateur ont été actualisés pour le formulaire de prénom,
+le parcours historique et la confirmation de mise à jour existants.
+Relancer la CI et vérifier les résultats complets avant toute fusion.

@@ -12,11 +12,16 @@ async function main() {
       const page = await context.newPage();
       page.setDefaultTimeout(10000);
       await page.goto(url);
-      await page.getByRole('button', { name: identity, exact: true }).click();
+      await page.getByLabel('Prénom ou pseudonyme').fill(identity);
+      await page.locator('[data-identity="' + (identity==='Mathilde'?'f':'m') + '"]').click();
       await openMeasurements(page);
       return page;
     };
-    const openMeasurements = page => page.getByRole('button', { name: 'Mes mensurations', exact: true }).click();
+    const openMeasurements = async page => {
+      const button = page.getByRole('button', { name: 'Mes mensurations', exact: true });
+      if(!await button.isVisible()) await page.locator('#bottomnav [data-page="home"]').click();
+      await button.click();
+    };
     const source = await start('Viera');
     const form = source.locator('#measurement-form');
     await form.getByLabel('Prénom').fill('Camille');
@@ -77,7 +82,11 @@ async function main() {
     assert.equal(single.people.length, 1);
     const all = await download(source, source.getByRole('button', { name: 'Exporter toutes les fiches' }));
     assert.equal(all.people.length, 5);
-    const openBackup = page => page.getByRole('button', { name: 'Sauvegardes de l’atelier' }).click();
+    const openBackup = async page => {
+      await page.locator('#bottomnav [data-page="home"]').click();
+      await page.locator('.pwa-panel summary').click();
+      await page.getByRole('button',{name:'Sauvegarder mon carnet',exact:true}).click();
+    };
     await openBackup(source);
     const backup = await download(source, source.locator('#backup-export'));
     assert.equal(backup.measurements.people.length, 5);

@@ -38,7 +38,8 @@ async function main(){
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(origin,{waitUntil:'domcontentloaded'});
-  await page.getByRole('button',{name:'Viera',exact:true}).click();
+  await page.getByLabel('Prénom ou pseudonyme').fill('Viera');
+    await page.locator('[data-identity="m"]').click();
   await page.locator('#bottomnav [data-page="journal"]').click();
   await page.locator('[data-note="1"]').fill('Écriture pendant la première installation.');
   await page.evaluate(()=>{window.__initialMarker='premier atelier';});
@@ -63,7 +64,8 @@ async function main(){
   const waiting=await page.evaluate(async()=>!!(await navigator.serviceWorker.ready).waiting);
   assert.equal(waiting,true,'Mise à jour en attente de confirmation utilisateur');
   console.log('OK : nouvelle version annoncée, pas de rechargement forcé');
-  await page.getByRole('button',{name:'Mettre à jour',exact:true}).click();
+  await page.getByRole('button',{name:'Voir les nouveautés',exact:true}).click();
+  await page.getByRole('button',{name:'Installer la mise à jour',exact:true}).click();
   await page.waitForFunction(()=>!window.__notReloadedMarker,{timeout:15000});
   await page.locator('#bottomnav [data-page="journal"]').click();
   assert.equal(await page.locator('[data-note="1"]').inputValue(),'Une note à garder même après mise à jour.');

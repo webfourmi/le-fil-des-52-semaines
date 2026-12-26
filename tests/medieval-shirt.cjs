@@ -7,7 +7,7 @@ const { calculate } = globalThis.Fil52MedievalShirt;
 const typical = { chest: 94, hips: 101, shoulders: 39, arm: 59, biceps: 30, wrist: 17, neck: 36, finishedLength: 88 };
 const options = { ease: 22, margin: 1, slit: 14 };
 const cotteMode = process.argv.includes('--cotte');
-const navigation = cotteMode ? 'Patron de la cotte médiévale' : 'Patron de la chemise médiévale';
+const navigation = cotteMode ? 'cotte-medievale' : 'chemise-medievale';
 const cotte = calculate({ ...typical, finishedLength: 110 }, { ...options, ease: 30, fullness: 40 }, 'cotte');
 assert.equal(cotte.body * 2, 1310);
 assert.equal(cotte.positions.gore.count, 2);
@@ -46,13 +46,19 @@ async function main() {
     const page = await browser.newPage({ viewport: { width, height: 844 }, isMobile: width <= 390, hasTouch: width <= 390 });
     page.setDefaultTimeout(10000);
     await page.goto(process.env.TEST_BASE_URL || 'http://127.0.0.1:8765/');
-    await page.getByRole('button', { name: 'Viera', exact: true }).click();
+    await page.getByLabel('Prénom ou pseudonyme').fill('Viera');
+    await page.locator('[data-identity="m"]').click();
+    const openPattern = async () => {
+      await page.locator((width <= 850 ? '#bottomnav' : '#nav') + ' [data-page="learn"]').click();
+      await page.getByRole('button',{name:'Costumes historiques',exact:true}).click();
+      await page.locator('[data-medieval-model="'+navigation+'"]').click();
+    };
     await page.getByRole('button', { name: 'Mes mensurations', exact: true }).click();
     const form = page.locator('#measurement-form');
     await form.getByLabel('Prénom').fill('Fiche pilote');
     await form.getByRole('button', { name: 'Enregistrer la fiche' }).click();
     await form.getByRole('status').getByText('Fiche enregistrée').waitFor();
-    await page.getByRole('button', { name: navigation }).click();
+    await openPattern();
     await page.getByText(/Mesures manquantes/).waitFor();
     assert.equal(await page.locator('[data-shirt-print]').count(), 0);
     await page.evaluate(values => Fil52Measurements.list('m').then(([person]) =>
@@ -60,7 +66,7 @@ async function main() {
     ), typical);
     await page.locator('#medieval-shirt-content').getByRole('status').waitFor();
     await page.getByRole('button', { name: 'Mes mensurations', exact: true }).click();
-    await page.getByRole('button', { name: navigation }).click();
+    await openPattern();
     await page.getByRole('heading', { name: 'Aperçu avant impression' }).waitFor();
     assert.equal(await page.locator('.shirt-pieces figure').count(), cotteMode ? 5 : 4);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
@@ -91,7 +97,7 @@ async function main() {
       await Fil52Measurements.replace('m', [...rows, { ...rows[0], id:'test-second', name:'Deuxième fiche', values:{...rows[0].values, finishedLength:112} }]);
     });
     await page.getByRole('button', { name: 'Mes mensurations', exact: true }).click();
-    await page.getByRole('button', { name: navigation }).click();
+    await openPattern();
     await page.getByLabel('Personne', {exact:true}).selectOption('test-second');
     await status.getByText(/112 cm/).waitFor();
     await page.getByLabel('Personne', {exact:true}).selectOption(saved[0].id);
@@ -133,8 +139,6 @@ async function main() {
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
     await page.context().setOffline(true);
     await page.reload();
-    await page.getByRole('button', { name: 'Mes mensurations', exact: true }).click();
-    await page.getByRole('button', { name: navigation }).click();
     await page.getByRole('heading', { name: 'Aperçu avant impression' }).waitFor();
     console.log((cotteMode ? 'Cotte' : 'Chemise') + ' : trois gabarits, marges, fiche incomplète, impression A4/A0, échelle, pagination et parcours hors connexion.');
   } finally {
