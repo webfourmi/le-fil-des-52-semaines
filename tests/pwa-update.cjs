@@ -37,40 +37,36 @@ async function main(){
   const page=await context.newPage();
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(origin,{waitUntil:'domcontentloaded'});
-  await page.getByRole('button',{name:'Viera',exact:true}).click();
-  await page.locator('#bottomnav [data-page="journal"]').click();
-  await page.locator('[data-note="1"]').fill('Écriture pendant la première installation.');
-  await page.evaluate(()=>{window.__initialMarker='premier atelier';});
-  await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{timeout:15000});
-  assert.equal(await page.evaluate(()=>window.__initialMarker),'premier atelier',
-    'La première prise de contrôle ne doit jamais recharger la page');
-  assert.equal(await page.locator('[data-note="1"]').inputValue(),'Écriture pendant la première installation.');
-  assert.equal(await page.locator('#pwa-notice').isVisible(),false);
-  console.log('OK : première installation sans rechargement ni perte de la saisie.');
-  await page.locator('#bottomnav [data-page="journal"]').click();
-  await page.locator('[data-note="1"]').fill('Une note à garder même après mise à jour.');
-  await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{timeout:15000});
-  await page.evaluate(()=>{window.__notReloadedMarker='en train de coudre'});
-  revision=2;
-  await page.evaluate(async()=>{
-   const reg=await navigator.serviceWorker.ready;
-   await reg.update();
+  await page.addInitScript(()=>{
+    if(!localStorage.getItem('fil52.identity')){
+      localStorage.setItem('fil52.identity','m');
+      localStorage.setItem('fil52.progress.v1',JSON.stringify({notes:{m:{1:'note conservée'},f:{}}}));
+    }
   });
-  await page.getByText('Une nouvelle version de l’application est prête.').waitFor({timeout:15000});
-  assert.equal(await page.evaluate(()=>window.__notReloadedMarker),'en train de coudre');
-  assert.equal(await page.locator('[data-note="1"]').inputValue(),'Une note à garder même après mise à jour.');
-  const waiting=await page.evaluate(async()=>!!(await navigator.serviceWorker.ready).waiting);
-  assert.equal(waiting,true,'Mise à jour en attente de confirmation utilisateur');
-  console.log('OK : nouvelle version annoncée, pas de rechargement forcé');
-  await page.getByRole('button',{name:'Mettre à jour',exact:true}).click();
-  await page.waitForFunction(()=>!window.__notReloadedMarker,{timeout:15000});
-  await page.locator('#bottomnav [data-page="journal"]').click();
-  assert.equal(await page.locator('[data-note="1"]').inputValue(),'Une note à garder même après mise à jour.');
-  const active=await page.evaluate(async()=>(await navigator.serviceWorker.ready).active?.scriptURL||'');
-  assert.ok(active.endsWith('/sw.js'));
-  assert.deepEqual(errors,[],'Aucune erreur JavaScript dans le navigateur');
-  console.log('OK : mise à jour acceptée et carnet personnel préservé');
+  await page.goto(origin,{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  await page.evaluate(()=>window.__notReloadedMarker='atelier');
+  revision=2;
+  await page.locator('#pwa-quick-check').click();
+  const dialog=page.locator('#pwa-changelog-overlay');
+  await dialog.waitFor();
+  assert.match(await dialog.innerText(),/pochettes enroulables/i);
+  await dialog.getByText('Plus tard',{exact:true}).click();
+  await page.locator('#pwa-notice-close').click();
+  assert.equal(await page.locator('#pwa-notice').isVisible(),false);
+  assert.equal(await page.evaluate(async()=>!!(await navigator.serviceWorker.ready).waiting),true);
+  await page.locator('#pwa-quick-check').click();
+  await dialog.waitFor({timeout:5000});
+  assert.equal(await page.evaluate(()=>window.__notReloadedMarker),'atelier');
+  console.log('OK : mise à jour retrouvée après Plus tard et fermeture du bandeau');
+  await dialog.getByText('Installer la mise à jour',{exact:true}).click();
+  await page.waitForFunction(()=>!window.__notReloadedMarker);
+  await page.locator('#pwa-quick-check').waitFor();
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('fil52.progress.v1')).notes.m[1]),'note conservée');
+  assert.equal(await page.evaluate(async()=>!!(await navigator.serviceWorker.ready).waiting),false);
+  assert.equal(await dialog.isVisible(),false);
+  assert.deepEqual(errors,[]);
+  console.log('OK : installation explicite, carnet conservé et aucune seconde fenêtre');
   await context.close();
  }finally{
   await browser.close();

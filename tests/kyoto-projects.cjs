@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
           localStorage.setItem('fil52.identity','m');
           localStorage.setItem('fil52.progress.v1', JSON.stringify({notes:{m:{1:'note conservée'},f:{}}}));
         }
-        localStorage.setItem('fil52.changelog.seenVersion','1.3.98');
+        localStorage.setItem('fil52.changelog.seenVersion','1.3.99');
       });
       await page.goto('http://127.0.0.1:8765/');
       await page.locator((width<850?'#bottomnav':'#nav')+' [data-page="learn"]').click();
@@ -57,4 +57,5 @@ const { chromium } = require('playwright');
       await context.close();
     }
   } finally {await browser.close();}
+  require('node:child_process').execFileSync(process.execPath,[require.resolve('./pwa-update.cjs')],{stdio:'inherit'});
 })().catch(err=>{console.error(err);process.exitCode=1;});

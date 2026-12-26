@@ -1,0 +1,4 @@
+# Correctif 1.3.99
+Le contrôle manuel ne rouvrait pas une mise à jour déjà détectée après fermeture du bandeau. Le correctif distingue l’action explicite et l’alerte automatique, surveille un téléchargement déjà commencé et demande un journal frais.
+Test Chromium dans tests/pwa-update.cjs via le contrôle Projets Kyoto. Vérifier la réouverture après report et fermeture, l’absence de rechargement avant accord et la conservation du carnet. Résultats dans la demande de fusion.
+Prochaine vérification sur Android : relever le numéro affiché dans L’atelier dans votre poche, puis contrôler la mise à jour depuis une ancienne installation, sans effacer le stockage.
