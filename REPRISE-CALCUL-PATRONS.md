@@ -1,0 +1,36 @@
+# Reprise — correctif 1.3.99 (26 décembre 2026)
+
+## Diagnostic
+Version source 1.3.98, commit a79f56a58865a8cc7ae99c506dadc92ae413a7ed.
+Les deux modèles intégrés (chemise et cotte) partagent assets/medieval-shirt.js.
+Le formulaire utilisait la validation native d'un input number avant le submit :
+une valeur invalide peut supprimer l'événement submit, sans message applicatif au clic.
+Une modification non encore validée laissait l'ancien aperçu imprimable.
+Ce sont des défauts de code identifiés, pas une reproduction sur l'appareil réel.
+
+## Correctif et périmètre
+Validation explicite, point/virgule décimale, retour d'erreur près du bouton,
+suppression immédiate de l'ancien aperçu, choix de fiche protégé, longueur vide
+reprenant celle de la fiche. Aucune écriture de mensurations par ce calculateur ;
+aucune migration IndexedDB. Géométrie des patrons inchangée. Aucun ajout de tailles
+M/L/XL : les modèles actuellement publiés utilisent des fiches de mensurations ;
+les références réelles et la gradation devront être validées séparément.
+
+## Tests réalisés localement
+- node --check assets/medieval-shirt.js assets/pwa.js sw.js (individuellement) : OK.
+- node tests/pattern-calculator-unit.cjs : OK, 48 combinaisons de planches HTML
+  A4/A0 pour 2 vêtements, 3 morphologies fictives et 4 longueurs, erreurs et
+  non-mutation des fiches.
+- Tests navigateur : non exécutés localement ; Chromium/Playwright ne dispose
+  pas de binaire exécutable. Les PDF réels, la navigation mobile et le cycle PWA
+  restent à confirmer par la CI dédiée, avec le dépôt complet.
+
+## Prochain point de reprise
+1. Consulter le workflow « Calculateurs historiques - validation » de la PR brouillon.
+2. Corriger toute régression, notamment les exports A4/A0 (MediaBox, carré 50 mm),
+   les profils, les largeurs 390 et 1280 px, le hors-ligne et la mise à jour sans perte.
+3. Vérifier les résultats sur le téléphone de l'utilisatrice si possible.
+4. Attendre l'accord explicite avant fusion et publication GitHub Pages ;
+   ne rien installer sur le site en production pour l'instant.
+5. Après fusion autorisée, vérifier le cache fil52-shell-v1.3.99 et l'affichage
+   des nouveautés une seule fois après acceptation de la mise à jour.

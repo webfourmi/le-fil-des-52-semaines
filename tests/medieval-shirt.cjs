@@ -42,7 +42,8 @@ for (const row of [
 async function main() {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const width = Number(process.env.PATTERN_VIEWPORT || 390);
+    const page = await browser.newPage({ viewport: { width, height: 844 }, isMobile: width <= 390, hasTouch: width <= 390 });
     page.setDefaultTimeout(10000);
     await page.goto(process.env.TEST_BASE_URL || 'http://127.0.0.1:8765/');
     await page.getByRole('button', { name: 'Viera', exact: true }).click();
@@ -68,6 +69,34 @@ async function main() {
       await page.getByText(/tour au bas 241 cm/).waitFor();
       await page.locator('figcaption').getByText(/Godet de côté.*couper 2/).waitFor();
     }
+    const saved = await page.evaluate(() => Fil52Measurements.list('m'));
+    const field = page.getByLabel('Longueur finie souhaitée (cm)', { exact: true });
+    const calculateButton = page.getByRole('button', { name: 'Calculer le patron' });
+    const status = page.locator('#shirt-status');
+    for (const invalid of ['abc', '151', '0']) {
+      await field.fill(invalid);
+      assert.equal(await page.locator('[data-shirt-print]').count(), 0, 'Un ancien patron ne doit plus être imprimable');
+      await calculateButton.click();
+      await status.getByText(/invalide|hors plage/).waitFor();
+      assert.equal(await page.locator('[data-shirt-print]').count(), 0);
+    }
+    await field.fill('105,5');
+    await calculateButton.click();
+    await status.getByText(/105,5 cm/).waitFor();
+    await field.fill('');
+    await calculateButton.click();
+    await status.getByText(/88 cm/).waitFor();
+    await page.evaluate(async () => {
+      const rows = await Fil52Measurements.list('m');
+      await Fil52Measurements.replace('m', [...rows, { ...rows[0], id:'test-second', name:'Deuxième fiche', values:{...rows[0].values, finishedLength:112} }]);
+    });
+    await page.getByRole('button', { name: 'Mes mensurations', exact: true }).click();
+    await page.getByRole('button', { name: navigation }).click();
+    await page.getByLabel('Personne', {exact:true}).selectOption('test-second');
+    await status.getByText(/112 cm/).waitFor();
+    await page.getByLabel('Personne', {exact:true}).selectOption(saved[0].id);
+    await status.getByText(/88 cm/).waitFor();
+    assert.deepEqual((await page.evaluate(() => Fil52Measurements.list('m')))[0],saved[0]);
     const length = cotteMode ? '108' : '96';
     await page.getByLabel('Longueur finie souhaitée (cm)', { exact: true }).fill(length);
     await page.getByRole('button', { name: 'Calculer le patron' }).click();

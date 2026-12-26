@@ -27,6 +27,18 @@
   const round = value => Math.round(value * 10) / 10;
   const cm = value => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(value / 10) + ' cm';
 
+  // A blank override keeps the saved length. Accept decimal commas on French keyboards.
+  function resolveMeasures(person, rawLength) {
+    if (!person || !person.values) throw Error('Sélectionne une fiche de mensurations.');
+    const measures = { ...person.values };
+    const value = String(rawLength ?? '').trim();
+    if (value) {
+      if (!/^[0-9]+(?:[.,][0-9]+)?$/.test(value)) throw Error('Longueur invalide : saisis un nombre en cm (par exemple 98,5).');
+      measures.finishedLength = Number(value.replace(',', '.'));
+    }
+    return measures;
+  }
+
   function calculate(measures, options, garment = 'shirt') {
     const isCotte = garment === 'cotte';
     const model = models[garment];
@@ -201,37 +213,38 @@
     try { people = await root.Fil52Measurements.list(profile); }
     catch { container.textContent = 'Impossible de lire les fiches sur cet appareil.'; return; }
     if (!container.isConnected) return;
-    if (!people.length) { container.textContent = 'Crée d’abord une fiche dans Mes mensurations.'; return; }
-    container.innerHTML = `<form class="supply-form">
+    if (!people.length) { container.innerHTML = '<p role="status">Crée d’abord une fiche dans Mes mensurations, puis reviens calculer ton patron.</p><button type="button" class="secondary" data-page="measurements">Ouvrir Mes fiches</button>'; return; }
+    container.innerHTML = `<form class="supply-form" novalidate>
       <label>Personne<select name="person">${people.map(row => `<option value="${text(row.id)}">${text(row.name)}</option>`).join('')}</select></label>
       <label>Aisance minimale du corps<select name="ease">${model.ease.map((value, index) => `<option value="${value}" ${index === 1 ? "selected" : ""}>${value} cm</option>`).join("")}</select></label>
-      <label>Longueur finie souhaitée (cm)<input name="length" type="number" inputmode="decimal" step="any" min="${model.minLength}" max="150" placeholder="Valeur de la fiche"></label>
+      <label>Longueur finie souhaitée (cm)<input name="length" type="text" inputmode="decimal" autocomplete="off" placeholder="Valeur de la fiche" aria-describedby="shirt-length-hint"></label>
+      <p class="small supply-wide" id="shirt-length-hint">Longueur de ${model.minLength} à 150 cm. Laisse vide pour utiliser la valeur de la fiche.</p>
       <label>Marges de couture et d’ourlet<select name="margin"><option value="0">Sans marges</option><option value="1" selected>1 cm</option><option value="1.5">1,5 cm</option></select></label>
       <label>Longueur de la fente d’encolure<select name="slit"><option value="10">10 cm</option><option value="14" selected>14 cm</option><option value="18">18 cm</option></select></label>
       ${isCotte ? `<label>Ampleur ajoutée par godet<select name="fullness">${model.fullness.map((value, index) => `<option value="${value}" ${index === 1 ? "selected" : ""}>${value} cm</option>`).join("")}</select></label>` : ''}
       <div class="actions supply-wide"><button type="submit" class="primary">Calculer le patron</button></div>
+      <p class="small supply-wide" id="shirt-status" role="status" aria-live="polite"></p>
     </form><div id="shirt-preview"></div>`;
     const form = container.querySelector('form');
     const result = container.querySelector('#shirt-preview');
+    const status = container.querySelector('#shirt-status');
+    const lengthInput = form.elements.namedItem('length');
     let pattern;
     function update(event) {
       event?.preventDefault();
       pattern = null;
-      if (!form.checkValidity()) {
-        result.innerHTML = `<p role="status">Renseigne une longueur de ${model.minLength} à 150 cm.</p>`;
-        return;
-      }
+      result.replaceChildren();
       const data = new FormData(form);
-      const person = people.find(row => row.id === data.get('person'));
-      const measures = { ...person.values };
-      if (data.get('length')) measures.finishedLength = Number(data.get('length'));
-      form.elements.namedItem('length').placeholder = person.values.finishedLength ?? 'À renseigner';
+      const person = people.find(row => String(row.id) === data.get('person'));
+      lengthInput.placeholder = person?.values?.finishedLength ?? 'À renseigner';
       try {
+        const measures = resolveMeasures(person, data.get('length'));
         pattern = calculate(measures, Object.fromEntries(['ease', 'margin', 'slit', 'fullness'].map(key => [key, Number(data.get(key))])), garment);
       } catch (error) {
-        result.innerHTML = `<p role="status">${text(error.message)} Complète les valeurs dans Mes mensurations.</p>`;
+        status.textContent = error.message + ' Vérifie la longueur et les valeurs dans Mes mensurations.';
         return;
       }
+      status.textContent = 'Patron calculé : ' + cm(pattern.length) + ' de longueur. Aperçu et impression ci-dessous.';
       result.innerHTML = `<section class="section"><h2>Aperçu avant impression</h2>
         <p>Tour fini ${cm(pattern.body * 2)} · manche depuis l’épaule tombante ${cm(pattern.sleeve)} · longueur ${cm(pattern.length)}${isCotte ? ` · tour au bas ${cm(pattern.body * 2 + pattern.fullness * 20)}` : ""}.</p>
         <div class="shirt-pieces">${Object.values(pattern.positions).map(piece => `<figure>${diagram(piece, -3, -3, piece.w+6, piece.h+6)}<figcaption>${piece.name} · ${cm(piece.w)} × ${cm(piece.h)} · couper ${piece.count}</figcaption></figure>`).join('')}</div>
@@ -240,6 +253,12 @@
       </section>`;
     }
     form.addEventListener('submit', update);
+    // Remove old print controls immediately while editing, even before blur or submit.
+    form.addEventListener('input', () => {
+      pattern = null;
+      result.replaceChildren();
+      status.textContent = 'Mesures ou réglages modifiés. Calcule à nouveau le patron.';
+    });
     form.addEventListener('change', event => {
       if (event.target.name === 'person') form.elements.namedItem('length').value = '';
       update(event);
@@ -254,5 +273,5 @@
     update();
   }
 
-  root.Fil52MedievalShirt = { calculate, printable, mount };
+  root.Fil52MedievalShirt = { calculate, printable, mount, resolveMeasures };
 })(globalThis);
