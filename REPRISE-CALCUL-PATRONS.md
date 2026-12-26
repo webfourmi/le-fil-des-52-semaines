@@ -41,3 +41,11 @@ le scénario historique s'est arrêté sur l'ancien bouton d'identité « Viera 
 Les quatre scénarios navigateur ont été actualisés pour le formulaire de prénom,
 le parcours historique et la confirmation de mise à jour existants.
 Relancer la CI et vérifier les résultats complets avant toute fusion.
+
+## Deuxième essai de CI
+Run 52001395069 : tests unitaires et syntaxe OK ; le scénario chemise
+mobile a franchi la création de fiche, le calcul et les saisies invalides,
+la longueur décimale et la valeur de secours. Arrêt sur le sélecteur
+Playwright exact « Personne », dont le label englobe les options du menu.
+Sélecteur remplacé par le nom stable du champ. La CI poursuit désormais
+chaque parcours indépendamment même si un autre échoue.

@@ -98,9 +98,9 @@ async function main() {
     });
     await page.getByRole('button', { name: 'Mes mensurations', exact: true }).click();
     await openPattern();
-    await page.getByLabel('Personne', {exact:true}).selectOption('test-second');
+    await page.locator('select[name=person]').selectOption('test-second');
     await status.getByText(/112 cm/).waitFor();
-    await page.getByLabel('Personne', {exact:true}).selectOption(saved[0].id);
+    await page.locator('select[name=person]').selectOption(saved[0].id);
     await status.getByText(/88 cm/).waitFor();
     assert.deepEqual((await page.evaluate(() => Fil52Measurements.list('m')))[0],saved[0]);
     const length = cotteMode ? '108' : '96';

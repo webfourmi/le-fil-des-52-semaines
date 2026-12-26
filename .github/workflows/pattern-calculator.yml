@@ -21,6 +21,14 @@ jobs:
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/fil52-http.log 2>&1 &
           sleep 2
-      - run: node tests/medieval-shirt.cjs && node tests/medieval-shirt.cjs --cotte
-      - run: PATTERN_VIEWPORT=1280 node tests/medieval-shirt.cjs && PATTERN_VIEWPORT=1280 node tests/medieval-shirt.cjs --cotte
-      - run: node tests/historical-costumes.cjs && node tests/measurements.cjs && node tests/pwa-update.cjs
+      - name: Tester tous les parcours indépendamment
+        run: |
+          rc=0
+          node tests/medieval-shirt.cjs || rc=1
+          node tests/medieval-shirt.cjs --cotte || rc=1
+          PATTERN_VIEWPORT=1280 node tests/medieval-shirt.cjs || rc=1
+          PATTERN_VIEWPORT=1280 node tests/medieval-shirt.cjs --cotte || rc=1
+          node tests/historical-costumes.cjs || rc=1
+          node tests/measurements.cjs || rc=1
+          node tests/pwa-update.cjs || rc=1
+          exit "$rc"
