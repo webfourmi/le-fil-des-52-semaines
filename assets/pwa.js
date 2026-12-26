@@ -3,7 +3,7 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.3.98';
+const APP_BUILD='1.3.99';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
 const updateUI=()=>{
@@ -12,7 +12,7 @@ const updateUI=()=>{
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={version:APP_BUILD,title:"Trois pochettes enroulables",changes:["Couture → Bonus accueille Mon atelier enroulable, L’atelier de l’artiste et L’atelier du chef.","Chaque fiche propose les fournitures pour un ouvrage, les compartiments à ajuster, le montage pas à pas, les précautions et les photos à prendre.","Les patrons A4 à imprimer à 100 % sont accessibles hors connexion dans les fiches et dans Patrons → Bonus. Les trois projets restent en cours d’écriture."]};
+const FALLBACK_RELEASE={version:APP_BUILD,title:"Calcul des patrons historiques",changes:["Chemise et cotte : le calcul accepte le point et la virgule décimale et indique les erreurs près du bouton.", "Les mesures manquantes sont nommées ; une longueur modifiée invalide immédiatement l’ancien aperçu pour éviter d’imprimer un patron périmé.", "Le calcul reste local et ne modifie pas les fiches enregistrées. Les exports A4/A0 restent accessibles après un calcul réussi."]};
 let latestNotes=FALLBACK_RELEASE;
 async function loadReleaseNotes(){
  try{
