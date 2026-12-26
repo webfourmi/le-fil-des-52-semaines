@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
           localStorage.setItem('fil52.identity','m');
           localStorage.setItem('fil52.progress.v1', JSON.stringify({notes:{m:{1:'note conservée'},f:{}}}));
         }
-        localStorage.setItem('fil52.changelog.seenVersion','1.3.97');
+        localStorage.setItem('fil52.changelog.seenVersion','1.3.98');
       });
       await page.goto('http://127.0.0.1:8765/');
       await page.locator((width<850?'#bottomnav':'#nav')+' [data-page="learn"]').click();
@@ -42,6 +42,16 @@ const { chromium } = require('playwright');
       await page.reload({waitUntil:'domcontentloaded'});
       await page.getByRole('heading',{name:/La chouette postière/}).waitFor();
       assert.match(await page.locator('#app').innerText(),/25 × 30 cm/);
+      for(const [id,title,bytes] of [['rouleauCouture','Mon atelier enroulable',12433],['rouleauPinceaux','L’atelier de l’artiste',17094],['rouleauCuisine','L’atelier du chef',17094]]){
+        await page.locator('#app [data-page="bonus"]').first().click();
+        await page.locator('[data-bonus-project="'+id+'"] [data-page]').click();
+        await page.locator('#app h1').filter({hasText:title}).waitFor();
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1));
+        const pdf=page.locator('#app a[download]').first();
+        const result=await pdf.evaluate(async a=>{const b=await (await fetch(a.href)).arrayBuffer();return [new TextDecoder().decode(b.slice(0,5)),b.byteLength]});
+        assert.deepEqual(result,['%PDF-',bytes]);
+      }
+      console.log('OK : trois pochettes hors ligne et PDF complets à '+width+' px');
       assert.deepEqual(errors,[]);
       console.log('OK : Kyoto et Harry Potter, note conservée, affichage et hors-ligne à '+width+' px');
       await context.close();
