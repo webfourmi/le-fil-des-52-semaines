@@ -60,3 +60,22 @@ ambigu avec le bouton avatar ; dialogue des nouveautés déjà ouvert
 automatiquement. Les tests ont été adaptés à ces comportements existants.
 Le test PWA avait déjà confirmé la première installation sans perte de
 saisie et la proposition de mise à jour sans rechargement forcé.
+
+## Validation finale — 26 décembre 2026
+Run 52001872528, commit testé 7430e05d46c9be4247c682a8a8574a6511c3d994 :
+SUCCÈS (toutes les étapes de la CI dédiée).
+- 48 combinaisons HTML A4/A0, valeurs et intégrité des fiches ; syntaxe OK.
+- Chemise et cotte : 4 parcours (390 et 1280 px), PDF réels A4/A0,
+  MediaBox, pagination, carré test 50 mm, saisie invalide, sélection et hors ligne.
+- Collection : navigation, recherche et liens à 320, 390 et 1280 px.
+- Mensurations : 19 illustrations, 5 fiches, modification, duplication,
+  suppression, profils isolés, export, restauration et ancien format.
+- PWA : commande d'installation explicite, pas de rechargement forcé,
+  note personnelle conservée après mise à jour, première installation intacte.
+- Tests Chromium simulés ; aucun essai physique sur téléphone/imprimante.
+- Aucune migration des données ; photos/atelier de broderie non modifiés,
+  mais pas de test exhaustif indépendant de chaque type de donnée.
+- Prochain point : attendre validation explicite de la PR brouillon n°87 ;
+  vérifier les éventuels autres contrôles GitHub, fusionner uniquement
+  avec autorisation, puis contrôler la publication Pages et réaliser un
+  essai utilisateur (sauvegarde préalable recommandée).
