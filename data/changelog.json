@@ -1,6 +1,16 @@
 {
-  "current": "1.3.97",
+  "current": "1.3.98",
   "releases": [
+    {
+      "version": "1.3.98",
+      "date": "2026-12-26",
+      "title": "Trois pochettes enroulables",
+      "changes": [
+        "Couture → Bonus accueille Mon atelier enroulable, L’atelier de l’artiste et L’atelier du chef.",
+        "Chaque fiche propose les fournitures pour un ouvrage, les compartiments à ajuster, le montage pas à pas, les précautions et les photos à prendre.",
+        "Les patrons A4 à imprimer à 100 % sont accessibles hors connexion dans les fiches et dans Patrons → Bonus. Les trois projets restent en cours d’écriture."
+      ]
+    },
     {
       "version": "1.3.97",
       "date": "2026-12-20",

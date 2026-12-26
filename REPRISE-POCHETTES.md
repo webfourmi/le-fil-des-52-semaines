@@ -1,0 +1,3 @@
+# Pochettes enroulables · 1.3.98
+26 décembre 2026. Contrôles locaux réussis : trois rendus avec statut et téléchargement, syntaxe du test, identité des deux PDF avec les originaux de 6 et 11 pages. Le contrôle Projets Kyoto teste les trois fiches à 390 et 1280 px et relit les PDF hors connexion.
+Reprise : essayer les volumes sur une toile avec les accessoires protégés, vérifier les cases et les rabats, recueillir les photos puis mettre à jour le pas à pas. Conserver la mention en cours d’écriture avant validation.
