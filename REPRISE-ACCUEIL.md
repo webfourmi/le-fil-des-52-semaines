@@ -1,3 +1,5 @@
-# 28 décembre 2026 · Phase 1
-L’atelier du chef validé. Quatre WebP aux dimensions d’origine, empreintes Git identiques aux sources. Test Node réussi : quatre photos aux étapes de cuisine et aucune sur les deux autres fiches. Statut éditorial seul modifié, sans toucher à la progression personnelle.
-Reprise : regrouper les accès de broderie, alléger l’accueil, intégrer l’indicateur de mise à jour et tester l’ensemble avant diffusion.
+# 28 décembre 2026 · 1.4.0
+Phase 1. Quatre photos sources de L’atelier du chef vérifiées par empreinte et placées aux étapes correspondantes. Statut éditorial validé dans la fiche et les patrons, sans cocher la progression personnelle.
+Phase 2. Un seul accès Broderie avec trois onglets, accueil simplifié, raccourci Articles voyage, point rouge et installation volontaire. Conservation des anciennes destinations et des données.
+Tests locaux réussis : syntaxe HTML/JS, 172 contrôles broderie et cohérence des versions. Voir le contrôle Projets Kyoto pour les essais Chromium à 390 et 1280 px et le cycle de mise à jour.
+Reprise : à la prochaine évolution conserver le test du point rouge dans tests/pwa-update.cjs et tester la navigation dans les trois onglets de broderie. Les deux autres pochettes restent en cours d’écriture.
