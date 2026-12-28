@@ -13,10 +13,26 @@ const { chromium } = require('playwright');
           localStorage.setItem('fil52.identity','m');
           localStorage.setItem('fil52.progress.v1', JSON.stringify({notes:{m:{1:'note conservée'},f:{}}}));
         }
-        localStorage.setItem('fil52.changelog.seenVersion','1.3.99');
+        localStorage.setItem('fil52.changelog.seenVersion','1.4.0');
       });
       await page.goto('http://127.0.0.1:8765/');
-      await page.locator((width<850?'#bottomnav':'#nav')+' [data-page="learn"]').click();
+      const nav=page.locator(width<850?'#bottomnav':'#nav');
+      assert.equal(await page.locator('.fil-home h1').textContent(),'de Fil en Aiguille');
+      assert.equal(await page.locator('#app [data-page="bmAtelier"], #pwa-quick-check').count(),0);
+      assert.equal(await nav.locator('[data-page="embroideryMachine"]').count(),0);
+      await page.locator('.pwa-panel + .fil-travel').click();
+      await page.locator('[data-culture-tab="world"][aria-pressed="true"]').waitFor();
+      await nav.locator('[data-page="embroidery"]').click();
+      await page.locator('[data-needle-courses]').waitFor();
+      const tabs=page.locator('.fil-tabs');
+      for(const [id,target] of [['embroideryMachine','#bm-cours'],['bmAtelier','[data-bm-tab]'],['embroidery','[data-needle-courses]']]){
+        await tabs.locator('[data-page="'+id+'"]').click();
+        await page.locator(target).first().waitFor({state:'attached'});
+        assert.equal(await tabs.locator('[aria-pressed="true"]').getAttribute('data-page'),id);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1),'largeur '+id);
+      }
+      console.log('OK : accueil, voyage et trois onglets de broderie à '+width+' px');
+      await nav.locator('[data-page="learn"]').click();
       await page.locator('[data-sewing-section="bonus"]').click();
       assert.equal(await page.locator('[data-bonus-project^="kyoto"]').count(),3);
       await page.locator('[data-bonus-project="kyotoTableau"] [data-page]').click();
@@ -47,6 +63,16 @@ const { chromium } = require('playwright');
         await page.locator('[data-bonus-project="'+id+'"] [data-page]').click();
         await page.locator('#app h1').filter({hasText:title}).waitFor();
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1));
+        if(id==='rouleauCuisine'){
+          assert.equal(await page.locator('#app .editorial-writing').count(),0);
+          const photos=page.locator('#app figure img');
+          assert.equal(await photos.count(),4);
+          for(const img of await photos.all()){
+            await img.scrollIntoViewIfNeeded();
+            assert.ok(await img.evaluate(async i=>{await i.decode();return Math.max(i.naturalWidth,i.naturalHeight)===1536}));
+          }
+          console.log('OK : quatre photos originales hors ligne à '+width+' px');
+        }
         const pdf=page.locator('#app a[download]').first();
         const result=await pdf.evaluate(async a=>{const b=await (await fetch(a.href)).arrayBuffer();return [new TextDecoder().decode(b.slice(0,5)),b.byteLength]});
         assert.deepEqual(result,['%PDF-',bytes]);

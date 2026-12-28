@@ -14,9 +14,9 @@
      safety:'Laisse sécher complètement les pinceaux. Range les manches vers le bas. Vérifie que le rabat ne plie pas les poils et enroule sans serrer.',
      variant:'Pour des crayons, réduis la largeur des logements. Prévois une pochette distincte pour les pinceaux de maquillage.'},
     {id:'rouleauCuisine',icon:'🍴',title:'L’atelier du chef',keywords:'couteaux cuisine chef couverts',
-     description:'Six compartiments pour des couteaux de cuisine munis de protège-lames.',size:'48 × 50',cut:'50 × 52',pocket:'50 × 23',tie:65,fold:14,pages:'1 puis 6 à 11',
+     description:'Une poche en jean sur une doublure rayée, avec des compartiments adaptés aux ustensiles.',size:'48 × 50',cut:'50 × 52',pocket:'50 × 23',tie:65,fold:14,pages:'1 puis 6 à 11',
      fabric:'Toile de coton résistante ou jean, doublure et poche en toile serrée. Aiguille Jeans 90/14 à essayer sur une chute. Prévois un étui rigide adapté par couteau.',
-     layout:'Prévois six logements de 8 cm de large sur 20 cm de profondeur. Vérifie que chaque couteau avec son étui mesure au plus 34 cm, que son manche reste accessible et que la lame protégée tient dans la poche.',
+     layout:'Le patron propose six logements de 8 cm de large sur 20 cm de profondeur. Pour reproduire la version photographiée, répartis les 48 cm de largeur utile entre les ustensiles. Réserve davantage de place à la natte roulée et aux couteaux sous étui, puis resserre les cases de la pince et des baguettes. Vérifie que chaque couteau avec son étui mesure au plus 34 cm, que son manche reste accessible et que la lame protégée tient dans la poche.',
      safety:'Le tissu ne protège pas des coupures. Couvre intégralement chaque lame et sa pointe avec un étui rigide qui tient bien. Pour les essais de couture, utilise des gabarits en carton. Range la pochette hors de portée des enfants.',
      variant:'Pour une version pique-nique, répartis les logements selon tes couverts et réserve une poche à une serviette pliée.'}
   ];
@@ -33,6 +33,18 @@
   }
   function render(p,badge){
     const sewing=p.id==='rouleauCouture';
+    const chef=p.id==='rouleauCuisine';
+    const photos={
+      'Placer la poche':[34,'Maintiens les côtés de la bande de jean sur la doublure rayée avec des pinces. Laisse libre le bord surpiqué.'],
+      'Ajuster les compartiments':[36,'Pique les séparations du bas vers l’ouverture. Retire les pinces avant le passage du pied et renforce chaque entrée.'],
+      'Installer les liens':[35,'Le lien en tissu assorti est surpiqué sur toute sa longueur. Place les longueurs au centre avant de fermer le corps.'],
+      'Terminer et enrouler':[33,'La pochette ouverte accueille les couteaux, la natte de bambou, la pince et les baguettes. Pour le rangement, protège chaque lame et sa pointe avec un étui rigide.']
+    };
+    const photo=title=>{
+      if(!chef||!photos[title])return '';
+      const [id,caption]=photos[title],url='./assets/chef/'+id+'.webp';
+      return `<figure style="margin:1rem 0"><a href="${url}" target="_blank" rel="noopener" aria-label="Agrandir la photo · ${title}"><img src="${url}" alt="${caption}" loading="lazy" style="display:block;width:100%;max-height:65vh;object-fit:contain;border-radius:12px"></a><figcaption class="small" style="margin-top:.5rem">${caption}</figcaption></figure>`;
+    };
     const steps=[
       ['Préparer les pièces','Lave et repasse les tissus. Coupe le corps dans le droit-fil, une fois dans chaque tissu. Décalque la poche sous le trait rouge et coupe-la séparément. Reporte les plis, les coutures et les repères des liens.'],
       ['Personnaliser la toile, si tu le souhaites','Roule la toile de gauche à droite pour repérer la zone qui restera visible près des liens. Déroule-la et brode un prénom ou un motif à plat avant le montage.'],
@@ -54,8 +66,8 @@
     <li>Deux liens en sergé de ${p.tie} × 1,5 cm et fil polyester assorti.</li>
     ${sewing?'<li>Deux rectangles de 11 × 8 cm et les deux faces d’un ruban autoagrippant à coudre de 2 × 1,5 cm.</li>':''}</ul></section>
     <section class="card section"><h2>Patron à taille réelle</h2><p>Imprime les pages <strong>${p.pages}</strong> en A4 à 100 %, sans ajustement. Mesure le carré de 5 cm puis assemble les feuilles bord à bord. Les marges de 1 cm et l’ourlet sont compris.</p>${link(p)}</section>
-    <section class="card section"><h2>Montage pas à pas</h2><ol>${steps.map(([t,s])=>`<li class="section"><strong>${t}</strong><p>${s}</p></li>`).join('')}</ol></section>
-    <section class="card section"><h2>Variante</h2><p>${p.variant}</p><h2>Photos à prendre</h2><p>Pièces découpées, broderie éventuelle, ${sewing?'petit rabat et fermeture, ':''}ourlet, tracé des cases, coutures, fixation des liens, montage avant retournement, pochette garnie puis roulée.</p></section>`;
+    <section class="card section"><h2>Montage pas à pas</h2><ol>${steps.map(([t,s])=>`<li class="section"><strong>${t}</strong><p>${s}</p>${photo(t)}</li>`).join('')}</ol></section>
+    <section class="card section"><h2>Variante</h2><p>${p.variant}</p>${chef?'':`<h2>Photos à prendre</h2><p>Pièces découpées, broderie éventuelle, ${sewing?'petit rabat et fermeture, ':''}ourlet, tracé des cases, coutures, fixation des liens, montage avant retournement, pochette garnie puis roulée.</p>`}</section>`;
   }
   const routes=badge=>Object.fromEntries(projects.map(p=>[p.id,()=>render(p,badge('bonus',p.id))]));
   window.Fil52Rouleaux={projects,cards,routes};

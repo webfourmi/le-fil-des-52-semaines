@@ -3,16 +3,27 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.3.99';
+const APP_BUILD='1.4.0';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
+let pendingRelease='';
+function updateIndicator(){
+ const dot=el('pwa-dot'),button=el('pwa-check');
+ const available=!!pendingRelease||waiting?.state==='installed';
+ if(dot)dot.hidden=!available;
+ if(button&&!button.disabled){
+   const label=available?'Voir la mise à jour':'Rechercher une mise à jour';
+   if(button.textContent!==label)button.textContent=label;
+ }
+}
 const updateUI=()=>{
+ updateIndicator();
  const install=el('pwa-install');
  if(install)install.hidden=!deferred;
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={version:APP_BUILD,title:"Retrouver une mise à jour en attente",changes:["Depuis l’accueil, le bouton « Vérifier les nouveautés » permet de rouvrir une mise à jour même après avoir fermé son bandeau ou choisi « Plus tard ».","La vérification manuelle demande une version récente du journal et signale les échecs de téléchargement. L’installation reste à ton initiative.","Cette version inclut les trois pochettes enroulables de la 1.3.98 et leurs patrons A4 dans Couture → Bonus et Patrons → Bonus."]};
+const FALLBACK_RELEASE={version:APP_BUILD,title:"L’atelier du chef en photos et un accueil simplifié",changes:["Couture → Bonus. L’atelier du chef est terminé. Quatre photos agrandissables illustrent la pose de la poche, les séparations, le lien et le rangement des ustensiles.","Accueil. Le titre de Fil en Aiguille surmonte la photo. Le raccourci Articles voyage ouvre les Coutures du monde.","Broderie réunit les cours à la main, la broderie machine et Mon atelier. Les carnets et les suivis sont conservés.","Un point rouge à côté de L’atelier dans votre poche indique une mise à jour disponible. Ouvre cette rubrique pour consulter les nouveautés et choisir quand les installer."]};
 let latestNotes=FALLBACK_RELEASE;
 const freshUrl=path=>navigator.onLine?path+'?check='+Date.now():path;
 async function loadReleaseNotes(fresh=false){
@@ -110,9 +121,12 @@ async function checkEdition(showCurrent=false){
   if(!Array.isArray(d.published)||!d.published.length||!d.published.every(n=>Number.isInteger(n)&&n>0&&n<=52))throw Error('Éditions invalides');
   // La version technique évolue même lorsque seuls les articles, patrons ou recherches changent.
   if(typeof d.appRelease==='string'&&/^\d+(?:\.\d+)*$/.test(d.appRelease)&&compareVersions(d.appRelease,APP_BUILD)>0){
-    notice('Nouvelle version de De fil en aiguille : '+d.appRelease+'. Consulte les nouveautés avant de l’installer.','Voir les nouveautés',()=>showReleaseNotes(true,d.appRelease));
+    pendingRelease=d.appRelease;
+    updateIndicator();
+    if(showCurrent)await showReleaseNotes(true,d.appRelease);
     return 'app-update';
   }
+  pendingRelease='';updateIndicator();
   const approved=Array.isArray(d.approved?.sewing)?d.approved.sewing.filter(n=>Number.isInteger(n)&&n>=1&&d.published.includes(n)):[1];
   const newest=Math.max(1,...approved);
   const prev=Number(localStorage.getItem('fil52.seen.latest')||0);
@@ -145,7 +159,7 @@ async function checkUpdates(){
    notice('Hors connexion : les nouveautés seront vérifiées dès ton retour sur Internet.');
    return;
  }
- const check=el('pwa-quick-check')||el('pwa-check');
+ const check=el('pwa-check');
  if(check){check.disabled=true;check.textContent='Vérification…'}
  try{
    const registration=worker||(('serviceWorker' in navigator)?await navigator.serviceWorker.getRegistration('./'):null);
@@ -160,7 +174,7 @@ async function checkUpdates(){
    }
    await checkEdition(true);
  }catch(_){notice('Vérification impossible pour le moment. Réessaie plus tard.')}
- finally{if(check){check.disabled=false;check.textContent='Vérifier les nouveautés'}}
+ finally{if(check){check.disabled=false;updateIndicator()}}
 }
 function register(){
  if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
@@ -187,27 +201,16 @@ function register(){
 }
 function showWorker(w,manual=false){
  if(updateAccepted)return;
- if(manual){
-   waiting=w;
-   notice('Une nouvelle version de l’application est prête.','Voir les nouveautés',()=>showReleaseNotes(true));
-   return showReleaseNotes(true);
- }
- if(waiting===w)return;
  waiting=w;
- notice('Une nouvelle version de l’application est prête.','Voir les nouveautés',()=>showReleaseNotes(true));
- // Le journal automatique ne se répète pas pour une même version disponible.
- loadReleaseNotes(true).then(notes=>{
-   if(waiting!==w||updateAccepted||el("pwa-changelog-overlay"))return;
-   const key='fil52.changelog.offeredVersion';
-   try{if(localStorage.getItem(key)===notes.version)return;localStorage.setItem(key,notes.version)}catch(_){}
-   return showReleaseNotes(true,notes.version);
- }).catch(()=>{});
+ updateIndicator();
+ dismiss();
+ if(manual)return showReleaseNotes(true);
 }
 document.addEventListener('DOMContentLoaded',()=>{
  document.addEventListener('click',e=>{
   if(e.target.closest('#pwa-install')) install();
   else if(e.target.closest('#pwa-help-toggle')) showGuide();
-  else if(e.target.closest('#pwa-check, #pwa-quick-check')) checkUpdates();
+  else if(e.target.closest('#pwa-check')) checkUpdates();
   else if(e.target.closest('#pwa-changelog-open')) showReleaseNotes(false);
  });
  el('pwa-notice-close')?.addEventListener('click',dismiss);
@@ -219,7 +222,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    // Première installation : le service worker prend le contrôle sans interrompre l'atelier.
    // Actualisation provenant d'un autre onglet : demander confirmation.
    if(previouslyControlled){
-     waiting=null;
+     waiting=null;pendingRelease="";updateIndicator();
      notice('L’application a été actualisée dans un autre onglet.','Actualiser',()=>{
        updateAccepted=true;location.reload();
      });

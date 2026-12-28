@@ -2,7 +2,8 @@
   "version": "0.9",
   "approved": {
     "bonus": [
-      "thanksgiving"
+      "thanksgiving",
+      "rouleauCuisine"
     ],
     "sewing": [
       0,
@@ -594,7 +595,7 @@
       ]
     }
   },
-  "appRelease": "1.3.99",
+  "appRelease": "1.4.0",
   "appReleaseNotes": "Trois projets Kyoto et la pochette téléphone Harry Potter brodée."
 }
 
