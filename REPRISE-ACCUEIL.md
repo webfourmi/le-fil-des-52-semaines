@@ -1,0 +1,3 @@
+# 28 décembre 2026 · Phase 1
+L’atelier du chef validé. Quatre WebP aux dimensions d’origine, empreintes Git identiques aux sources. Test Node réussi : quatre photos aux étapes de cuisine et aucune sur les deux autres fiches. Statut éditorial seul modifié, sans toucher à la progression personnelle.
+Reprise : regrouper les accès de broderie, alléger l’accueil, intégrer l’indicateur de mise à jour et tester l’ensemble avant diffusion.

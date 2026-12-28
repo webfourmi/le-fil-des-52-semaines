@@ -1,7 +1,7 @@
 /* De fil en aiguille — cache PWA. Augmenter CACHE_VERSION pour chaque nouvelle version de l'application. */
 const CACHE_VERSION = 'fil52-shell-v1.3.99';
 const CORE = [
-  './assets/pochettes.js','./assets/Pochette_couture_A4.pdf','./assets/Pochette_enroulable_A4.pdf',
+  './assets/pochettes.js?v=1.4.0','./assets/chef/33.webp','./assets/chef/34.webp','./assets/chef/35.webp','./assets/chef/36.webp','./assets/Pochette_couture_A4.pdf','./assets/Pochette_enroulable_A4.pdf',
   './assets/broderie-machine-cours6.js', './assets/broderie-cours6-gabarit-a4.html',
   './assets/broderie-machine-projets.js', './assets/broderie-projet0-patron-a4.html', './assets/broderie-projet1-fiche-a4.html', './assets/broderie-projet2-patron-a4.html', './assets/broderie-projet4-patron-a4.html',
   './assets/broderie-machine-cours5.js', './assets/broderie-cours5-patron-a4.html',
