@@ -12,7 +12,7 @@ const engine=require('../assets/medieval-collection.js');
    await page.goto(base);
    await page.getByLabel('Prénom ou pseudonyme').fill('Toile test');
    await page.locator('[data-identity=m]').click();
-   await page.evaluate(async()=>{await Fil52Measurements.replace('m',[{id:'pilot',name:'Fiche de test',values:{waist:85,chest:95,neck:40,hips:100}}]);});
+   await page.evaluate(async()=>{await Fil52Measurements.replace('m',[{id:'pilot',name:'Fiche de test',notes:'',updatedAt:'2026-12-30T00:00:00Z',values:{waist:85,chest:95,neck:40,hips:100,height:170}}]);});
    const before=await page.evaluate(()=>Fil52Measurements.list('m'));
    await page.locator((width<=850?'#bottomnav':'#nav')+' [data-page=learn]').click();
    await page.getByRole('button',{name:'Costumes historiques',exact:true}).click();
@@ -22,13 +22,14 @@ const engine=require('../assets/medieval-collection.js');
     await page.locator('#xiii-form select option').nth(1).waitFor({state:'attached'});
     await page.locator('#xiii-person').selectOption('0');
     if(model.fields.some(f=>f.key==='waist'))assert.equal(await page.locator('#xiii-form [name=waist]').inputValue(),'85');
+    if(model.fields.some(f=>f.key==='height'))assert.notEqual(await page.locator('#xiii-form [name=height]').inputValue(),'170');
     if(model.solve){
      for(const f of model.fields){let val=f.initial||Math.round((f.min+f.max)/2);if(f.key==='panels')val=4;await page.locator('#xiii-form [name='+f.key+']').fill(String(val));}
      await page.getByRole('button',{name:'Calculer le patron',exact:true}).click();
      await page.getByRole('heading',{name:'Patron de toile'}).waitFor();
      assert.equal(await page.locator('#xiii-output [data-format]').count(),2);
-     if(width===390){
-       const html=await page.evaluate(({slug,values})=>{const e=Fil52MedievalCollection,m=e.models.find(x=>x.slug===slug);return e.printable(m,e.calculate(m,values),'A4');},{slug:model.slug,values:await page.locator('#xiii-form').evaluate(form=>Object.fromEntries(new FormData(form)))});
+     if(width===390)for(const format of ['A4','A0']){
+       const html=await page.evaluate(({slug,values,format})=>{const e=Fil52MedievalCollection,m=e.models.find(x=>x.slug===slug);return e.printable(m,e.calculate(m,values),format);},{slug:model.slug,format,values:await page.locator('#xiii-form').evaluate(form=>Object.fromEntries(new FormData(form)))});
        const print=await page.context().newPage();await print.setContent(html);
        const square=await print.locator('svg').first().boundingBox();assert(Math.abs(square.width-188.98)<1);
        const pdf=await print.pdf({preferCSSPageSize:true,printBackground:true});
@@ -47,7 +48,7 @@ const engine=require('../assets/medieval-collection.js');
    }
    assert.deepEqual(await page.evaluate(()=>Fil52Measurements.list('m')),before);
    assert.deepEqual(errors,[]);
-   console.log('OK '+width+'px : 25 fiches, 13 calculs, état périmé, données intactes'+(width===390?', 13 PDF A4':''));
+   console.log('OK '+width+'px : 25 fiches, 13 calculs, état périmé, données intactes'+(width===390?', 26 PDF A4/A0':''));
    await page.close();
   }
  }finally{await browser.close();}

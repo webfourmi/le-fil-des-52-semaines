@@ -7,14 +7,14 @@ Sources comparatives : Regia Anglorum, Evesham Women's Kit Guide 2019 (Angleterr
 Le manteau emploie des secteurs de demi-cercle, encolure de longueur tour de cou + 4 cm, arc extérieur et marges 1 cm. Les liens ne doivent jamais comprimer. Les métrages sont à déterminer par placement réel sur la laize.
 
 ## Phase 2 — intégration
-Navigation Costume historique > XIIIe siècle, tenue/genre/recherche, 5 catégories, liens profonds. Aucun changement de schéma/stockage des fiches ni des carnets. Mesures additionnelles saisies transitoirement. M/L/XL personnel non inventé : à intégrer après reprise des véritables mesures L et validation de la gradation. La mise à jour est annoncée par notes PWA, cache V1.5.0.
+Navigation Costume historique > XIIIe siècle, tenue/genre/recherche, 5 catégories, liens profonds. Aucun changement de schéma/stockage des fiches ni des carnets. Mesures additionnelles saisies transitoirement ; la stature ne doit jamais alimenter automatiquement la hauteur d’un vêtement. M/L/XL personnel non inventé : à intégrer après reprise des véritables mesures L et validation de la gradation. La mise à jour est annoncée par notes PWA, cache V1.5.0.
 
 ## Tests locaux
 - node tests/medieval-collection-unit.cjs : OK (25 modèles, 13 solveurs, 12 refus d'export, entrées et panneaux, 26 plans d'impression).
 - node tests/pattern-calculator-unit.cjs : OK (48 cas chemise/cotte).
 - node tests/broderie-machine.mjs : OK.
 - Syntaxe de tous les scripts inline, module, tests : OK.
-- Navigateur local indisponible : binaire Chromium manquant malgré le lanceur. CI GitHub nécessaire pour valider mobile, PDF et PWA. Ne pas fusionner si elle échoue.
+- Navigateur local indisponible : binaire Chromium manquant malgré le lanceur. CI GitHub nécessaire pour valider mobile, PDF A4/A0 et PWA. PR #90 ; commits catalogue et intégration déjà déposés. Ne pas fusionner si elle échoue.
 
 ## Prochain point de reprise
 1. Consulter CI de la PR ; corriger toute régression et relancer.
