@@ -1,6 +1,16 @@
 {
-  "current": "1.4.1",
+  "current": "1.5.0",
   "releases": [
+    {
+      "version": "1.5.0",
+      "date": "2026-12-30",
+      "title": "Collection de costumes du XIIIᵉ siècle",
+      "changes": [
+        "Couture → Costumes historiques → XIIIᵉ siècle : filtres par tenue et genre, sous-vêtements, vêtements, manteaux, coiffes et accessoires.",
+        "Treize nouveaux calculateurs de toiles avec impressions A4/A0 ; douze études identifiées sans export de coupe, en attendant les courbes et essayages.",
+        "Les fiches de mensurations existantes restent intactes. Les nouveaux modèles sont en cours d’écriture."
+      ]
+    },
     {
       "version": "1.4.1",
       "date": "2026-12-30",
