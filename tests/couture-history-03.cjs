@@ -12,9 +12,11 @@ const {chromium}=require('playwright');
       await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();
       await page.locator((width<=850?'#bottomnav':'#nav')+' [data-page="world"]').click();
       await page.locator('[data-culture-tab="history"]').click();
+      await page.getByRole('button',{name:'Choisir un article'}).click();
       await page.locator('#culture-article-select').selectOption('history:medieval-03');
       await page.locator('#medieval-article-title').waitFor();
-      assert.equal(await page.locator('.editorial-head-status').innerText(),'✎ En cours d’écriture');
+      assert.equal(await page.evaluate(()=>editorialIsApproved('history','medieval-03')),false);
+      assert.equal(await page.locator('.editorial-head-status').innerText(),'✎ Projet en cours d’écriture');
       assert.equal(await page.locator('.medieval-stitch-card').count(),9);
       assert.equal(await page.locator('.medieval-sewing-steps li').count(),8);
       assert.equal(await page.locator('.medieval-chapter').count(),9);
@@ -28,7 +30,9 @@ const {chromium}=require('playwright');
       assert.deepEqual(errors,[]);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Débordement article '+width);
       if(width>850){
-        await page.locator('#nav [data-page="print"]').click();
+        await page.locator('#nav [data-page="learn"]').click();
+        await page.getByRole('button',{name:'Patrons de couture'}).click();
+        await page.getByRole('combobox',{name:'Rubrique des patrons'}).selectOption('bonus');
         await page.getByRole('heading',{name:'Aumônière brodée et neuf points à la main'}).waitFor();
       }
       assert.deepEqual(errors,[]);

@@ -111,3 +111,21 @@ les assets, le test de broderie complet est donc à exécuter sur GitHub.
 Les scénarios historiques peuvent encore avoir des attentes antérieures
 aux refontes d'interface ; ne pas assimiler un test rouge à un défaut
 du calculateur sans inspecter son journal.
+
+### Validation 1.4.1 (30/12/2026)
+Commit testé 2800d6a1058b1e89b602ab1fa2ba4c71f7bb4fd6, run dédié 52633623302 : SUCCÈS.
+48 combinaisons HTML ; 172 contrôles broderie ; quatre parcours chemise/cotte
+avec PDF A4/A0, échelle, pagination, sélection des fiches et hors ligne.
+Navigation historique à 320/390/1280 px, 19 illustrations de mesure,
+cinq fiches, export/restauration ancienne et courante, point rouge et carnet
+préservé après installation explicite. Run Kyoto 52633623492 : SUCCÈS.
+Le contrôle global compte 3 jobs verts et 20 rouges sur ce commit.
+Les journaux montrent des attentes anciennes : 52 entrées sans cours 0,
+ancienne barre de navigation, 2 pictos Voyage au lieu de 4, ancien écran
+de projets personnels, ancienne fenêtre automatique de nouveautés, ancienne
+migration de prénom, ancien cours de marque-page et choix d'article masqué.
+Le diff applicatif par rapport à main est limité au moteur des patrons
+et à l'identification 1.4.1 de la PWA. Les anciens scénarios ne sont pas
+tous validés ; ne pas présenter cette version comme une validation globale.
+Les quatre scénarios d'articles historiques sont adaptés à la navigation et
+au statut éditorial actuels, sans modifier l'article ni ses patrons.

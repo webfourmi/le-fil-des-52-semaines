@@ -33,7 +33,7 @@ async function main(){
    assert.ok(links.some(x=>x.href.includes('commons.wikimedia.org')));
    assert.ok(links.every(x=>x.target==='_blank'&&x.rel.includes('noopener')));
    assert.equal(await article.locator('figure.history-object-photo img').count(),1);
-   assert.equal(await page.locator('.culture-tab').count(),2);
+   assert.equal(await page.locator('.culture-tab').count(),4);
    assert.equal(await page.locator('[data-culture-tab="history"]').getAttribute('aria-pressed'),'true');
    const dateColumns=await page.locator('.history-timeline').evaluate(n=>getComputedStyle(n).gridTemplateColumns.split(' ').length);
    assert.equal(dateColumns,width>700?3:1,'Grille des dates responsive');
