@@ -55,7 +55,9 @@ async function main(){
   await page.locator('.pwa-panel summary').click();
   await page.locator('#pwa-check').click();
   await dialog.waitFor();
-  assert.match(await dialog.innerText(),/atelier du chef/i);
+  const changelog=JSON.parse(await fs.readFile(path.join(root,'data/changelog.json'),'utf8'));
+  const latest=changelog.releases.find(r=>r.version===changelog.current);
+  assert.ok((await dialog.innerText()).includes(latest.title));
   await dialog.getByText('Plus tard',{exact:true}).click();
   assert.equal(await page.locator('#pwa-dot').isVisible(),true);
   assert.equal(await page.locator('#pwa-notice').isVisible(),false);

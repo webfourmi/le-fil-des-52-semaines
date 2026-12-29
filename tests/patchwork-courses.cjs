@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
 (async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox']});try{
  const ctx=await browser.newContext({viewport:{width:320,height:740}}),page=await ctx.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
- await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});await page.getByRole('button',{name:'Viera',exact:true}).click();
+ await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();
  await page.waitForFunction(()=>!!upcomingEditions[6]);
  await page.locator('#bottomnav [data-page="quilt"]').click();
  assert.equal(await page.locator('#patch-week-select option').count(),52);
@@ -55,7 +55,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  assert.deepEqual(errors,[]);
  await ctx.setOffline(false);await ctx.close();
  const other=await browser.newContext({viewport:{width:390,height:844}}),q=await other.newPage();
- await q.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});await q.getByRole('button',{name:'Mathilde',exact:true}).click();
+ await q.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});await q.getByLabel('Prénom ou pseudonyme').fill('Mathilde');await q.locator('[data-identity="'+'f'+'"]').click();
  await q.locator('#bottomnav [data-page="quilt"]').click();await q.locator('#patch-week-select').selectOption('2');
  assert.equal(await q.locator('[data-val="60200"]').isChecked(),false);
  assert.equal(await q.locator('.lesson-patch-done').getAttribute('aria-pressed'),'false');

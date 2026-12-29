@@ -1,6 +1,16 @@
 {
-  "current": "1.4.0",
+  "current": "1.4.1",
   "releases": [
+    {
+      "version": "1.4.1",
+      "date": "2026-12-30",
+      "title": "Calcul des patrons historiques fiabilisé",
+      "changes": [
+        "Le calcul personnalisé de la chemise et de la cotte accepte les décimales avec une virgule ou un point et explique les mesures manquantes ou incorrectes.",
+        "Une modification de mesure retire immédiatement l’ancien aperçu pour éviter une impression obsolète. La longueur de la fiche est utilisée si le champ reste vide.",
+        "Les patrons A4 et A0, les fiches et le carnet restent compatibles avec les données existantes."
+      ]
+    },
     {
       "version": "1.4.0",
       "date": "2026-12-28",

@@ -11,7 +11,7 @@ async function main(){
    const page=await ctx.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
-   await page.getByRole('button',{name:'Viera',exact:true}).click();
+   await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();
    const nav=width<=850?'#bottomnav':'#nav';
    await page.locator(nav+' [data-page="learn"]').click();
    await page.getByRole('heading',{name:'Le premier point'}).waitFor();

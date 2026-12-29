@@ -21,7 +21,7 @@ const server=http.createServer((req,res)=>{
    p.on('pageerror',e=>errors.push(e.message));
    const base=process.env.LIVE_BASE||'http://127.0.0.1:8766/le-fil-des-52-semaines/';
    await p.goto(base,{waitUntil:'domcontentloaded'});
-   await p.getByRole('button',{name:'Viera',exact:true}).click();
+   await p.getByLabel('Prénom ou pseudonyme').fill('Viera');await p.locator('[data-identity="'+'m'+'"]').click();
    await p.waitForFunction(()=>!!upcomingEditions[4]);
    const overlay=p.locator('#pwa-changelog-overlay');
    await overlay.waitFor({state:'visible',timeout:3000}).catch(()=>{});

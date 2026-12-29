@@ -16,7 +16,7 @@ async function launch(browser,profile){
  const page=await ctx.newPage();const errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
- await page.getByRole('button',{name:profile,exact:true}).click();
+ await page.getByLabel('Prénom ou pseudonyme').fill(profile);await page.locator('[data-identity="'+(profile==='Mathilde'?'f':'m')+'"]').click();
  return {ctx,page,errors};
 }
 async function toPersonal(page){

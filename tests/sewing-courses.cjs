@@ -9,7 +9,7 @@ async function main(){
   const c=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});contexts.push(c);
   const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(ROOT,{waitUntil:'domcontentloaded'});
-  await p.getByRole('button',{name:'Viera',exact:true}).click();
+  await p.getByLabel('Prénom ou pseudonyme').fill('Viera');await p.locator('[data-identity="'+'m'+'"]').click();
   await p.locator('#bottomnav [data-page="learn"]').click();
   await p.getByRole('heading',{name:'Mes cours'}).waitFor();
   assert.equal(await p.locator('#week-select option').count(),52,'Le programme conserve 52 semaines');
@@ -82,7 +82,7 @@ async function main(){
   await c.setOffline(false);
   const c2=await browser.newContext({viewport:{width:390,height:844}});contexts.push(c2);
   const q=await c2.newPage();await q.goto(ROOT,{waitUntil:'domcontentloaded'});
-  await q.getByRole('button',{name:'Mathilde',exact:true}).click();
+  await q.getByLabel('Prénom ou pseudonyme').fill('Mathilde');await q.locator('[data-identity="'+'f'+'"]').click();
   await q.locator('#bottomnav [data-page="learn"]').click();
   await q.locator('#week-select').selectOption('2');
   await q.getByText('En cours d’écriture · N° 02').waitFor();

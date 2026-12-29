@@ -12,7 +12,7 @@ async function main(){
    const page=await ctx.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
-   await page.getByRole('button',{name:'Viera',exact:true}).click();
+   await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();
    const nav=width<=850?'#bottomnav':'#nav';
    await page.locator(nav+' [data-page="world"]').click();
    await page.locator('[data-culture-tab="history"]').click();
@@ -33,7 +33,7 @@ async function main(){
    assert.ok(links.some(x=>x.href.includes('commons.wikimedia.org')));
    assert.ok(links.every(x=>x.target==='_blank'&&x.rel.includes('noopener')));
    assert.equal(await article.locator('figure.history-object-photo img').count(),1);
-   assert.equal(await page.locator('.culture-tab').count(),2);
+   assert.equal(await page.locator('.culture-tab').count(),4);
    assert.equal(await page.locator('[data-culture-tab="history"]').getAttribute('aria-pressed'),'true');
    const dateColumns=await page.locator('.history-timeline').evaluate(n=>getComputedStyle(n).gridTemplateColumns.split(' ').length);
    assert.equal(dateColumns,width>700?3:1,'Grille des dates responsive');

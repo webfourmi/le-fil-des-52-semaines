@@ -33,7 +33,7 @@ async function start(browser, person, viewport={width:390,height:844}) {
   await page.route('https://fonts.googleapis.com/**', r => r.abort());
   await page.route('https://fonts.gstatic.com/**', r => r.abort());
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
-  await page.getByRole('button',{name:person,exact:true}).click();
+  await page.getByLabel('Prénom ou pseudonyme').fill(person);await page.locator('[data-identity="'+(person==='Mathilde'?'f':'m')+'"]').click();
   return {context,page,errors};
 }
 async function journal(page){

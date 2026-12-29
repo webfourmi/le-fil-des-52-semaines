@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const ctx=await browser.newContext({viewport:{width:320,height:740}}),page=await ctx.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
- await page.getByRole('button',{name:'Viera',exact:true}).click();
+ await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();
  await page.locator('#bottomnav [data-page="learn"]').click();
  assert.equal(await page.locator('.patchwork-one,.course-patchwork').count(),0,'Pas de patchwork dans Couture');
  await page.locator('#bottomnav [data-page="quilt"]').click();

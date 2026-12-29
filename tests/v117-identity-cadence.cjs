@@ -10,7 +10,7 @@ const fs=require('node:fs/promises');
    const context=await browser.newContext({viewport:{width,height:width>850?900:844}}),page=await context.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
-   await page.getByRole('button',{name:'Viera',exact:true}).click();
+   await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();
    assert.match(await page.title(),/^De fil en aiguille/);
    assert.match(await page.locator('.brand strong').innerText(),/De fil en\s*aiguille/);
    const manifest=await (await page.request.get('http://127.0.0.1:8765/manifest.webmanifest')).json();
