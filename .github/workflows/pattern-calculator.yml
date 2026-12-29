@@ -15,6 +15,8 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/pattern-calculator-unit.cjs
+      - run: node tests/medieval-collection-unit.cjs
+      - run: node --check assets/medieval-collection.js
       - run: node tests/broderie-machine.mjs
       - run: node --check assets/medieval-shirt.js && node --check assets/pwa.js && node --check sw.js
       - run: npm install --no-save playwright@1.56.1
@@ -30,6 +32,7 @@ jobs:
           PATTERN_VIEWPORT=1280 node tests/medieval-shirt.cjs || rc=1
           PATTERN_VIEWPORT=1280 node tests/medieval-shirt.cjs --cotte || rc=1
           node tests/historical-costumes.cjs || rc=1
+          node tests/medieval-collection-browser.cjs || rc=1
           node tests/measurements.cjs || rc=1
           node tests/pwa-update.cjs || rc=1
           exit "$rc"

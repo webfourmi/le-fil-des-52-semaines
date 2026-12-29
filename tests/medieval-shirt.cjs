@@ -51,6 +51,7 @@ async function main() {
     const openPattern = async () => {
       await page.locator((width <= 850 ? '#bottomnav' : '#nav') + ' [data-page="learn"]').click();
       await page.getByRole('button',{name:'Costumes historiques',exact:true}).click();
+      await page.locator('[data-page=historicalCollection]').click();
       await page.locator('[data-medieval-model="'+navigation+'"]').click();
     };
     await page.getByRole('button', { name: 'Mes mensurations', exact: true }).click();

@@ -3,7 +3,7 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.4.1';
+const APP_BUILD='1.5.0';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
 let pendingRelease='';
@@ -23,7 +23,7 @@ const updateUI=()=>{
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={version:APP_BUILD,title:"Calcul des patrons historiques fiabilisé",changes:["Le calcul personnalisé de la chemise et de la cotte accepte les décimales avec une virgule ou un point et explique les mesures manquantes ou incorrectes.", "Une modification de mesure retire immédiatement l’ancien aperçu pour éviter une impression obsolète. La longueur de la fiche est utilisée si le champ reste vide.", "Les patrons A4 et A0, les fiches et le carnet restent compatibles avec les données existantes."]};
+const FALLBACK_RELEASE={version:APP_BUILD,title:"Collection de costumes du XIIIᵉ siècle",changes:["Couture → Costumes historiques → XIIIᵉ siècle : filtres par tenue et genre, sous-vêtements, vêtements, manteaux, coiffes et accessoires.", "Treize nouveaux calculateurs de toiles avec impressions A4/A0 ; douze études identifiées sans export de coupe, en attendant les courbes et essayages.", "Les fiches de mensurations existantes restent intactes. Les nouveaux modèles sont en cours d’écriture."]};
 let latestNotes=FALLBACK_RELEASE;
 const freshUrl=path=>navigator.onLine?path+'?check='+Date.now():path;
 async function loadReleaseNotes(fresh=false){
