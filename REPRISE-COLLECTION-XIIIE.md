@@ -20,6 +20,10 @@ Navigation Costume historique > XIIIe siècle, tenue/genre/recherche, 5 catégor
 - Chemise/cotte 390 et 1280 : OK ; recherche, navigation, bibliothèque et liens 320/390/1280 : OK ; mensurations et PWA : OK.
 - Nouveau parcours : défaut d’import de la taille, corrigé en utilisant namedItem (le champ length entrait en collision avec la propriété length de la collection de contrôles HTML). Relancer CI.
 
+## Deuxième passage CI — run 52639032425
+- Tous les parcours existants OK ; 25 fiches et 13 calculs sur 320 px, données intactes, OK.
+- Le scénario PDF a buté sur le contexte Playwright implicite (pas sur le patron) ; nouvelle page indépendante pour les impressions. Relancer.
+
 ## Prochain point de reprise
 1. Consulter CI de la PR ; corriger toute régression et relancer.
 2. Braies : raccorder les jambes et le gousset avec longueurs de couture contrôlées ; tester assis et marche. Puis chausses : contrôler biais, passage du talon, pied, genou, mollet, étrier.

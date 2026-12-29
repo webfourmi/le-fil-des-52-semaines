@@ -30,7 +30,7 @@ const engine=require('../assets/medieval-collection.js');
      assert.equal(await page.locator('#xiii-output [data-format]').count(),2);
      if(width===390)for(const format of ['A4','A0']){
        const html=await page.evaluate(({slug,values,format})=>{const e=Fil52MedievalCollection,m=e.models.find(x=>x.slug===slug);return e.printable(m,e.calculate(m,values),format);},{slug:model.slug,format,values:await page.locator('#xiii-form').evaluate(form=>Object.fromEntries(new FormData(form)))});
-       const print=await page.context().newPage();await print.setContent(html);
+       const print=await browser.newPage();await print.setContent(html);
        const square=await print.locator('svg').first().boundingBox();assert(Math.abs(square.width-188.98)<1);
        const pdf=await print.pdf({preferCSSPageSize:true,printBackground:true});
        assert(pdf.subarray(0,4).toString()==='%PDF');assert(pdf.length>2000);await print.close();
