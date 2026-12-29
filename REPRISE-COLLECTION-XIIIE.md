@@ -16,6 +16,10 @@ Navigation Costume historique > XIIIe siècle, tenue/genre/recherche, 5 catégor
 - Syntaxe de tous les scripts inline, module, tests : OK.
 - Navigateur local indisponible : binaire Chromium manquant malgré le lanceur. CI GitHub nécessaire pour valider mobile, PDF A4/A0 et PWA. PR #90 ; commits catalogue et intégration déjà déposés. Ne pas fusionner si elle échoue.
 
+## Premier passage CI — run 52638572448
+- Chemise/cotte 390 et 1280 : OK ; recherche, navigation, bibliothèque et liens 320/390/1280 : OK ; mensurations et PWA : OK.
+- Nouveau parcours : défaut d’import de la taille, corrigé en utilisant namedItem (le champ length entrait en collision avec la propriété length de la collection de contrôles HTML). Relancer CI.
+
 ## Prochain point de reprise
 1. Consulter CI de la PR ; corriger toute régression et relancer.
 2. Braies : raccorder les jambes et le gousset avec longueurs de couture contrôlées ; tester assis et marche. Puis chausses : contrôler biais, passage du talon, pied, genou, mollet, étrier.

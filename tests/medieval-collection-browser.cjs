@@ -21,7 +21,7 @@ const engine=require('../assets/medieval-collection.js');
     await page.locator('[data-medieval-model="'+model.slug+'"]').click();
     await page.locator('#xiii-form select option').nth(1).waitFor({state:'attached'});
     await page.locator('#xiii-person').selectOption('0');
-    if(model.fields.some(f=>f.key==='waist'))assert.equal(await page.locator('#xiii-form [name=waist]').inputValue(),'85');
+    if(model.fields.some(f=>f.key==='waist'))assert.equal(await page.locator('#xiii-form [name=waist]').inputValue(),'85',model.slug+' : import de la taille');
     if(model.fields.some(f=>f.key==='height'))assert.notEqual(await page.locator('#xiii-form [name=height]').inputValue(),'170');
     if(model.solve){
      for(const f of model.fields){let val=f.initial||Math.round((f.min+f.max)/2);if(f.key==='panels')val=4;await page.locator('#xiii-form [name='+f.key+']').fill(String(val));}
