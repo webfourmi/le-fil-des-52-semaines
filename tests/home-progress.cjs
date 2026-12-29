@@ -6,7 +6,7 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
   const ctx=await browser.newContext({viewport:{width:320,height:740}}),page=await ctx.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
-  await page.getByRole('button',{name:'Viera',exact:true}).click();
+  await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();
   await page.waitForFunction(()=>!!upcomingEditions[2]);
   const home=()=>page.locator('#bottomnav [data-page="home"]').click();
   assert.equal(await page.locator('.home-course').getAttribute('data-week'),'1','Seul le cours de couture 1 est approuvé');
@@ -44,7 +44,7 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
   assert.deepEqual(errors,[]);await ctx.setOffline(false);
   const other=await browser.newContext({viewport:{width:320,height:740}}),q=await other.newPage();
   await q.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
-  await q.getByRole('button',{name:'Mathilde',exact:true}).click();
+  await q.getByLabel('Prénom ou pseudonyme').fill('Mathilde');await q.locator('[data-identity="'+'f'+'"]').click();
   assert.equal(await q.locator('.home-course').getAttribute('data-week'),'1');
   assert.equal(await q.locator('.home-patch').getAttribute('data-patch-zero'),'');
   await other.close();await ctx.close();

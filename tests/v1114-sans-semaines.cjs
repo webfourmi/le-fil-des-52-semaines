@@ -19,7 +19,7 @@ const forbidden=/(52\s+semaines|52\s+rendez[- ]vous|rendez[- ]vous de 15 jours|c
    const page=await context.newPage(),errs=[];
    page.on('pageerror',e=>errs.push(e.message));
    await page.goto(ROOT,{waitUntil:'domcontentloaded'});
-   await page.getByRole('button',{name:'Viera',exact:true}).click();
+   await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();
    const nav=width<=850?'#bottomnav':'#nav';
    async function clean(name){
     const visible=await page.evaluate(()=>document.body.innerText);

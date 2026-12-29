@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/pattern-calculator-unit.cjs
+      - run: node tests/broderie-machine.mjs
       - run: node --check assets/medieval-shirt.js && node --check assets/pwa.js && node --check sw.js
       - run: npm install --no-save playwright@1.56.1
       - run: npx playwright install --with-deps chromium

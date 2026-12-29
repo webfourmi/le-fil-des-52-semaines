@@ -100,3 +100,14 @@ est conservé, avec vérification du titre de la version courante.
 Tests locaux : 48 combinaisons OK, syntaxe JS OK.
 Prochain point : relancer le workflow dédié sur ce nouvel arbre et vérifier
 les anciens scénarios de tests avant de demander l'accord de fusion.
+
+### Mise à niveau des scénarios généraux
+37 fichiers de tests activés par les workflows ont reçu le nouveau parcours
+d'identification (prénom puis profil), sans modifier les assertions métier.
+Le test de broderie est synchronisé avec 1.4.1 (88 versions conservées)
+et ajouté à la CI dédiée ; le test Kyoto utilise le nouveau numéro.
+Syntaxe des 39 scripts modifiés : OK. Le dépôt local ne contient pas tous
+les assets, le test de broderie complet est donc à exécuter sur GitHub.
+Les scénarios historiques peuvent encore avoir des attentes antérieures
+aux refontes d'interface ; ne pas assimiler un test rouge à un défaut
+du calculateur sans inspecter son journal.

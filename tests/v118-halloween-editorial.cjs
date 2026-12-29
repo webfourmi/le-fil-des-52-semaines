@@ -11,7 +11,7 @@ const fs=require('node:fs/promises');
   page.on('pageerror',err=>errors.push(err.message));
   await page.route('https://commons.wikimedia.org/**',route=>route.fulfill({status:200,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"/>'}));
   await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
-  await page.getByRole('button',{name:'Viera',exact:true}).click();
+  await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();
   const nav=width<=850?'#bottomnav':'#nav';
   assert.equal(await page.locator('.cadence-panel').count(),0,'Ancien bloc tous les 15 jours');
   assert.doesNotMatch(await page.locator('#app').innerText(),/tous les 15 jours|chaque jeudi|quinzaine/i);

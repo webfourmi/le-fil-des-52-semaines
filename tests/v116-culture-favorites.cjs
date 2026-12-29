@@ -12,7 +12,7 @@ const options=page=>page.locator('#culture-article-select').evaluate(select=>[..
    const context=await browser.newContext({viewport:{width,height:width>850?900:844}}),page=await context.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    await page.goto(ROOT,{waitUntil:'domcontentloaded'});
-   await page.getByRole('button',{name:'Viera',exact:true}).click();
+   await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();
    const nav=width<=850?'#bottomnav':'#nav';
    await page.locator(nav+' [data-page="world"]').click();
    assert.equal(await page.locator('.culture-tab').count(),2,'Deux pictogrammes monde et temps');
@@ -86,7 +86,7 @@ const options=page=>page.locator('#culture-article-select').evaluate(select=>[..
    console.log('OK · favoris, lectures, tri, sauvegardes et hors-ligne : '+width+' px');
   }
   const context=await browser.newContext({viewport:{width:390,height:844}}),page=await context.newPage();
-  await page.goto(ROOT,{waitUntil:'domcontentloaded'});await page.getByRole('button',{name:'Viera',exact:true}).click();
+  await page.goto(ROOT,{waitUntil:'domcontentloaded'});await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();
   await page.locator('#bottomnav [data-page="world"]').click();
   await page.locator('[data-culture-favorite]').click();
   await page.locator('#culture-complete').check();

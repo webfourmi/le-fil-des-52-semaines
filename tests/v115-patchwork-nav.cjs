@@ -6,7 +6,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),fs=r
   const ctx=await browser.newContext({viewport:{width,height:width<=850?844:900}}),p=await ctx.newPage(),errors=[];
   p.on('pageerror',e=>errors.push(e.message));
   await p.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
-  await p.getByRole('button',{name:'Viera',exact:true}).click();
+  await p.getByLabel('Prénom ou pseudonyme').fill('Viera');await p.locator('[data-identity="'+'m'+'"]').click();
   const nav=width<=850?'#bottomnav':'#nav';
   await p.locator(nav+' [data-page="learn"]').click();
   assert.equal(await p.locator('.course-patchwork,.patchwork-one,.patch-course').count(),0,'Aucun bloc dans les cours de couture');
@@ -61,7 +61,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),fs=r
   console.log('OK : patchwork et patrons, mobile/desktop, profils, hors connexion à '+width+' px');
  }
  const ctx=await browser.newContext({viewport:{width:390,height:844}}),p=await ctx.newPage();
- await p.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});await p.getByRole('button',{name:'Mathilde',exact:true}).click();
+ await p.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});await p.getByLabel('Prénom ou pseudonyme').fill('Mathilde');await p.locator('[data-identity="'+'f'+'"]').click();
  await p.locator('#bottomnav [data-page="quilt"]').click();assert.equal(await p.locator('[data-val="60100"]').isChecked(),false);
  assert.equal(await p.locator('.lesson-patch-done').getAttribute('aria-pressed'),'false');
  await ctx.close();

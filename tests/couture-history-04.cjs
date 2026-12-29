@@ -9,7 +9,7 @@ const {chromium}=require('playwright');
    const page=await ctx.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
-   await page.getByRole('button',{name:'Viera',exact:true}).click();
+   await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();
    const notes=page.locator('#pwa-changelog-overlay');
    await notes.waitFor({state:'visible',timeout:4000}).catch(()=>{});
    if(await notes.isVisible())await notes.getByRole('button',{name:'Fermer',exact:true}).click();

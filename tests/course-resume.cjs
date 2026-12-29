@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
  const context=await browser.newContext({viewport:{width:320,height:740}}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.route('https://fonts.googleapis.com/**',route=>route.abort());
  await page.route('https://fonts.gstatic.com/**',route=>route.abort());
- await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});await page.getByRole('button',{name:'Viera',exact:true}).click();await page.waitForFunction(()=>!!upcomingEditions[2]);
+ await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();await page.waitForFunction(()=>!!upcomingEditions[2]);
  await page.locator('.home-course').click();await page.getByRole('button',{name:'Commencer le cours',exact:false}).click();
  const focusedStep=async()=>page.evaluate(()=>document.activeElement.querySelector('[data-toggle="steps"]')?.dataset.val);
  assert.equal(await focusedStep(),'0');assert.equal(await page.locator('[data-toggle="steps"]').first().isChecked(),false);
@@ -21,6 +21,6 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
  assert.match(await page.locator('.course-resume').innerText(),/Valider mon cours/);await page.locator('.course-resume').click();assert.ok(await page.locator('.course-validation').evaluate(el=>el===document.activeElement));assert.equal(await page.locator('[data-journal-complete="1"]').isChecked(),false);
  await page.locator('[data-journal-complete="1"]').check();await page.locator('.course-resume').click();assert.equal(await focusedStep(),'0');assert.equal(await page.locator('[data-toggle="steps"]').first().isChecked(),true);
  await page.locator('#week-select').selectOption('7');assert.equal(await page.locator('.course-resume').count(),0);assert.deepEqual(errors,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await context.setOffline(false);
- const other=await browser.newContext();const q=await other.newPage();await q.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});await q.getByRole('button',{name:'Mathilde',exact:true}).click();await q.locator('.home-course').click();assert.match(await q.locator('.course-resume').innerText(),/Commencer/);assert.equal(await q.locator('[data-toggle="steps"]').first().isChecked(),false);await other.close();
+ const other=await browser.newContext();const q=await other.newPage();await q.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});await q.getByLabel('Prénom ou pseudonyme').fill('Mathilde');await q.locator('[data-identity="'+'f'+'"]').click();await q.locator('.home-course').click();assert.match(await q.locator('.course-resume').innerText(),/Commencer/);assert.equal(await q.locator('[data-toggle="steps"]').first().isChecked(),false);await other.close();
  console.log('OK : reprise première étape ouverte, comptage isolé, focus mobile, accueil, validation distincte, hors connexion et profils');
  }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

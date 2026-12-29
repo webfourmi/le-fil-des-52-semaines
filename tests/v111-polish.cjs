@@ -12,7 +12,7 @@ async function main(){
    const page=await ctx.newPage(),errs=[];
    page.on('pageerror',e=>errs.push(e.message));
    await page.goto(url,{waitUntil:'domcontentloaded'});
-   await page.getByRole('button',{name:'Viera',exact:true}).click();
+   await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();
    // Insérer uniquement dans le stockage du navigateur de test un ancien carnet.
    await page.evaluate(()=>{
     const p=JSON.parse(localStorage.getItem('fil52.progress.v1'));

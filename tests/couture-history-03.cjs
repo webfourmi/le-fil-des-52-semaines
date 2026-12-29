@@ -9,7 +9,7 @@ const {chromium}=require('playwright');
       const page=await context.newPage(),errors=[];
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
-      await page.getByRole('button',{name:'Viera',exact:true}).click();
+      await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();
       await page.locator((width<=850?'#bottomnav':'#nav')+' [data-page="world"]').click();
       await page.locator('[data-culture-tab="history"]').click();
       await page.locator('#culture-article-select').selectOption('history:medieval-03');
