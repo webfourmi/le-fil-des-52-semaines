@@ -3,20 +3,32 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.3.99';
+const APP_BUILD='1.4.1';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
+let pendingRelease='';
+function updateIndicator(){
+ const dot=el('pwa-dot'),button=el('pwa-check');
+ const available=!!pendingRelease||waiting?.state==='installed';
+ if(dot)dot.hidden=!available;
+ if(button&&!button.disabled){
+   const label=available?'Voir la mise à jour':'Rechercher une mise à jour';
+   if(button.textContent!==label)button.textContent=label;
+ }
+}
 const updateUI=()=>{
+ updateIndicator();
  const install=el('pwa-install');
  if(install)install.hidden=!deferred;
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={version:APP_BUILD,title:"Calcul des patrons historiques",changes:["Chemise et cotte : le calcul accepte le point et la virgule décimale et indique les erreurs près du bouton.", "Les mesures manquantes sont nommées ; une longueur modifiée invalide immédiatement l’ancien aperçu pour éviter d’imprimer un patron périmé.", "Le calcul reste local et ne modifie pas les fiches enregistrées. Les exports A4/A0 restent accessibles après un calcul réussi."]};
+const FALLBACK_RELEASE={version:APP_BUILD,title:"Calcul des patrons historiques fiabilisé",changes:["Le calcul personnalisé de la chemise et de la cotte accepte les décimales avec une virgule ou un point et explique les mesures manquantes ou incorrectes.", "Une modification de mesure retire immédiatement l’ancien aperçu pour éviter une impression obsolète. La longueur de la fiche est utilisée si le champ reste vide.", "Les patrons A4 et A0, les fiches et le carnet restent compatibles avec les données existantes."]};
 let latestNotes=FALLBACK_RELEASE;
-async function loadReleaseNotes(){
+const freshUrl=path=>navigator.onLine?path+'?check='+Date.now():path;
+async function loadReleaseNotes(fresh=false){
  try{
-  const response=await fetch('./data/changelog.json',{cache:'no-store'});
+  const response=await fetch(fresh?freshUrl('./data/changelog.json'):'./data/changelog.json',{cache:'no-store'});
   if(!response.ok)throw Error('Notes indisponibles');
   const data=await response.json();
   if(!Array.isArray(data.releases)||!data.releases.length)throw Error('Format invalide');
@@ -27,7 +39,7 @@ async function loadReleaseNotes(){
  return latestNotes;
 }
 async function showReleaseNotes(hasUpdate=false,version=''){
- const notes=await loadReleaseNotes();
+ const notes=await loadReleaseNotes(hasUpdate);
  const selected=(notes.history||[notes]).find(r=>r.version===version)||notes;
  if(selected.version===APP_BUILD){try{localStorage.setItem('fil52.changelog.seenVersion',APP_BUILD)}catch(_){}}
  document.getElementById('pwa-changelog-overlay')?.remove();
@@ -78,6 +90,7 @@ function releaseUpdate(){
  // Seule une action explicite de l'utilisatrice autorise le rechargement.
  updateAccepted=true;
  if(waiting && waiting.state==='installed')waiting.postMessage({type:'SKIP_WAITING'});
+ else if(worker){updateAccepted=false;requestAppUpdate()}
  else location.reload();
 }
 async function requestAppUpdate(){
@@ -85,28 +98,35 @@ async function requestAppUpdate(){
   const registration=worker||(('serviceWorker' in navigator)?await navigator.serviceWorker.getRegistration('./'):null);
   if(!registration){notice('Ouvre l’application depuis son raccourci puis vérifie à nouveau la connexion.');return}
   await registration.update();
-  if(registration.waiting){showWorker(registration.waiting);return}
+  if(registration.waiting){return showWorker(registration.waiting,true)}
   if(registration.installing){notice('La mise à jour est en cours de téléchargement. Tu seras avertie dès qu’elle sera prête.');return}
   notice('La nouvelle version est signalée, mais le navigateur n’a pas encore terminé son téléchargement. Ferme et rouvre l’application, puis réessaie.');
  }catch(_){notice('Impossible de télécharger la nouvelle version. Vérifie la connexion et réessaie.')}
 }
 async function checkEdition(showCurrent=false){
  // Ne pas masquer une alerte technique par la liste des cours.
- if(waiting)return 'update';
+ if(waiting?.state==='installed'){
+   if(showCurrent)await showWorker(waiting,true);
+   return 'update';
+ }
  if(!navigator.onLine){
    if(showCurrent)notice('Hors connexion : les nouveautés seront vérifiées au prochain accès à Internet.');
    return 'offline';
  }
  try{
-  const response=await fetch('./data/editions.json',{cache:'no-store'});
+  const response=await fetch(showCurrent?freshUrl('./data/editions.json'):'./data/editions.json',{cache:'no-store'});
   if(!response.ok)throw Error('Service inaccessible');
   const d=await response.json();
+  if(waiting?.state==='installed')return 'update';
   if(!Array.isArray(d.published)||!d.published.length||!d.published.every(n=>Number.isInteger(n)&&n>0&&n<=52))throw Error('Éditions invalides');
   // La version technique évolue même lorsque seuls les articles, patrons ou recherches changent.
   if(typeof d.appRelease==='string'&&/^\d+(?:\.\d+)*$/.test(d.appRelease)&&compareVersions(d.appRelease,APP_BUILD)>0){
-    notice('Nouvelle version de De fil en aiguille : '+d.appRelease+'. Consulte les nouveautés avant de l’installer.','Voir les nouveautés',()=>showReleaseNotes(true,d.appRelease));
+    pendingRelease=d.appRelease;
+    updateIndicator();
+    if(showCurrent)await showReleaseNotes(true,d.appRelease);
     return 'app-update';
   }
+  pendingRelease='';updateIndicator();
   const approved=Array.isArray(d.approved?.sewing)?d.approved.sewing.filter(n=>Number.isInteger(n)&&n>=1&&d.published.includes(n)):[1];
   const newest=Math.max(1,...approved);
   const prev=Number(localStorage.getItem('fil52.seen.latest')||0);
@@ -133,6 +153,8 @@ async function checkEdition(showCurrent=false){
  }
 }
 async function checkUpdates(){
+ const ready=worker?.waiting||waiting;
+ if(ready?.state==='installed')return showWorker(ready,true);
  if(!navigator.onLine){
    notice('Hors connexion : les nouveautés seront vérifiées dès ton retour sur Internet.');
    return;
@@ -142,8 +164,9 @@ async function checkUpdates(){
  try{
    const registration=worker||(('serviceWorker' in navigator)?await navigator.serviceWorker.getRegistration('./'):null);
    if(registration){
+     if(registration.waiting)return showWorker(registration.waiting,true);
      await registration.update();
-     if(registration.waiting){showWorker(registration.waiting);return}
+     if(registration.waiting){return showWorker(registration.waiting,true)}
      if(registration.installing){
        // Le service worker annoncera lui-même son installation.
        notice('Une nouvelle version est en cours de préparation.');return;
@@ -151,33 +174,37 @@ async function checkUpdates(){
    }
    await checkEdition(true);
  }catch(_){notice('Vérification impossible pour le moment. Réessaie plus tard.')}
- finally{if(check){check.disabled=false;check.textContent='Vérifier les nouveautés'}}
+ finally{if(check){check.disabled=false;updateIndicator()}}
 }
 function register(){
  if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(reg=>{
    worker=reg;
    if(reg.waiting)showWorker(reg.waiting);
-   reg.addEventListener('updatefound',()=>{
-      const next=reg.installing;if(!next)return;
-      next.addEventListener('statechange',()=>{
-        if(next.state==='installed'&&navigator.serviceWorker.controller)showWorker(next);
-      });
-   });
+   const observe=next=>{
+     if(!next)return;
+     const inspect=()=>{
+       if(next.state==='installed'&&navigator.serviceWorker.controller)showWorker(next);
+       if(next.state==='redundant'&&!reg.waiting&&!reg.installing&&navigator.serviceWorker.controller&&!updateAccepted){
+         if(waiting===next)waiting=null;
+         notice('Téléchargement interrompu. Ta version actuelle est conservée.','Réessayer',checkUpdates);
+       }
+     };
+     next.addEventListener('statechange',inspect);
+     inspect();
+   };
+   observe(reg.installing);
+   reg.addEventListener('updatefound',()=>observe(reg.installing));
    // Vérifier dès l'ouverture au lieu d'attendre la prochaine visite du navigateur.
    reg.update().catch(()=>{});
  }).catch(()=>{});
 }
-function showWorker(w){
- if(updateAccepted||waiting===w)return;
+function showWorker(w,manual=false){
+ if(updateAccepted)return;
  waiting=w;
- notice('Une nouvelle version de l’application est prête.','Voir les nouveautés',()=>showReleaseNotes(true));
- // Le journal automatique ne se répète pas pour une même version disponible.
- loadReleaseNotes().then(notes=>{
-   const key='fil52.changelog.offeredVersion';
-   try{if(localStorage.getItem(key)===notes.version)return;localStorage.setItem(key,notes.version)}catch(_){}
-   return showReleaseNotes(true,notes.version);
- }).catch(()=>{});
+ updateIndicator();
+ dismiss();
+ if(manual)return showReleaseNotes(true);
 }
 document.addEventListener('DOMContentLoaded',()=>{
  document.addEventListener('click',e=>{
@@ -195,7 +222,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    // Première installation : le service worker prend le contrôle sans interrompre l'atelier.
    // Actualisation provenant d'un autre onglet : demander confirmation.
    if(previouslyControlled){
-     waiting=null;
+     waiting=null;pendingRelease="";updateIndicator();
      notice('L’application a été actualisée dans un autre onglet.','Actualiser',()=>{
        updateAccepted=true;location.reload();
      });

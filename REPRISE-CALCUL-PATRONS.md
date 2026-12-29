@@ -88,3 +88,15 @@ l'attente obsolète du bouton « Viera », remplacé sur main avant ce
 correctif. Les autres échecs n'ont pas tous été audités. Ne pas les
 ignorer : examiner les contrôles requis et obtenir l'accord de
 l'utilisatrice sur le traitement de cette dette de tests avant fusion.
+
+## Reprise du 30 décembre 2026 — adaptation à 1.4.0
+Main 736b41372663b9d43c9c1299f66d485d83dd5bd2 a reçu indépendamment les versions
+1.3.99 (retrouver la mise à jour) puis 1.4.0 (photos de L’atelier du chef,
+accueil et broderie). La PR #87 était en conflit. Résolution à partir de
+l'arbre main, sans écraser ses nouveaux fichiers ni revenir à l'ancien
+bandeau. Version proposée 1.4.1 ; ancien calculateur et cache invalidés.
+Le test PWA de main (point rouge, « Plus tard », installation explicite)
+est conservé, avec vérification du titre de la version courante.
+Tests locaux : 48 combinaisons OK, syntaxe JS OK.
+Prochain point : relancer le workflow dédié sur ce nouvel arbre et vérifier
+les anciens scénarios de tests avant de demander l'accord de fusion.
