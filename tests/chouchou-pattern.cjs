@@ -20,29 +20,28 @@ const server=http.createServer((req,res)=>{
    const p=await ctx.newPage(),errors=[];
    p.on('pageerror',e=>errors.push(e.message));
    const base=process.env.LIVE_BASE||'http://127.0.0.1:8766/le-fil-des-52-semaines/';
+   await p.addInitScript(()=>{localStorage.setItem('fil52.identity','m');localStorage.setItem('fil52.changelog.seenVersion','1.7.2')});
    await p.goto(base,{waitUntil:'domcontentloaded'});
-   await p.getByLabel('Prénom ou pseudonyme').fill('Viera');await p.locator('[data-identity="'+'m'+'"]').click();
    await p.waitForFunction(()=>!!upcomingEditions[4]);
    const overlay=p.locator('#pwa-changelog-overlay');
    await overlay.waitFor({state:'visible',timeout:3000}).catch(()=>{});
    if(await overlay.isVisible())await overlay.getByRole('button',{name:'Fermer',exact:true}).click();
    const nav=width<850?'#bottomnav':'#nav';
    await p.locator(nav+' [data-page="learn"]').click();
-   await p.locator('[data-sewing-panel="choice"]').click();
+   if(!(await p.locator('#week-select').isVisible())) await p.locator('[data-sewing-panel="choice"]').click();
    await p.locator('#week-select').selectOption('4');
-   assert.equal(await p.evaluate(()=>editorialIsApproved('sewing',4)),false);
-   assert.match(await p.locator('.editorial-head-status').innerText(),/Projet en cours d’écriture/);
+   assert.equal(await p.evaluate(()=>editorialIsApproved('sewing',4)),true);
+   assert.equal(await p.locator('#app .editorial-writing').count(),0);
    assert.equal(await p.locator('.step').count(),7);
    const expected=JSON.parse(fs.readFileSync('data/editions.json','utf8')).issues['4'].steps;
    for(let i=0;i<7;i++){assert.equal(await p.locator('.step b').nth(i).textContent(),expected[i].title);assert.equal(await p.locator('.step p').nth(i).textContent(),expected[i].detail)}
    assert((await p.locator('#app').innerText()).includes('55 × 12 cm'),'Cours doit donner 55 x 12');
    const before=await p.evaluate(()=>JSON.stringify({steps:state.steps,blocks:state.blocks,projectsDone:state.projectsDone}));
-   const gallery=p.locator('.sewing-photo-gallery');
-   await gallery.evaluate(el=>{const fold=el.closest('details');if(fold)fold.open=true});
-   assert.equal(await gallery.locator('img').count(),5);
-   for(const img of await gallery.locator('img').all()){
+   const gallery=p.locator('#app');
+   assert.equal(await gallery.locator('.step .sewing-two-photo img').count(),6);
+   for(const img of await gallery.locator('.step .sewing-two-photo img').all()){
     await img.evaluate(async el=>{el.loading='eager';await el.decode()});
-    assert(await img.evaluate(el=>el.naturalWidth>0));
+    assert(await img.evaluate(el=>el.naturalHeight===1536&&(el.naturalWidth===1152||el.naturalWidth===1308)));
    }
    await gallery.locator('[data-lesson-photo]').first().click();
    await p.locator('.lesson-photo-dialog').waitFor({state:'visible'});
@@ -53,9 +52,9 @@ const server=http.createServer((req,res)=>{
    await ctx.setOffline(true);
    await p.reload({waitUntil:'domcontentloaded'});
    await p.locator(nav+' [data-page="learn"]').click();
-   await p.locator('.sewing-photo-gallery img').first().waitFor({state:'attached'});
-   assert.equal(await p.locator('.sewing-photo-gallery img').count(),5);
-   for(const img of await p.locator('.sewing-photo-gallery img').all()){
+   await p.locator('#app .step .sewing-two-photo img').first().waitFor({state:'attached'});
+   assert.equal(await p.locator('#app .step .sewing-two-photo img').count(),6);
+   for(const img of await p.locator('#app .step .sewing-two-photo img').all()){
     await img.evaluate(async el=>{el.loading='eager';await el.decode()});
    }
    await ctx.setOffline(false);

@@ -3,7 +3,7 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.7.1';
+const APP_BUILD='1.7.2';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
 let pendingRelease='';
@@ -23,7 +23,7 @@ const updateUI=()=>{
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={"version":"1.7.1","date":"2026-12-30","title":"La chouette postière · réalisation photographiée","changes":["Pochette téléphone Harry Potter : huit photos originales intégrées aux étapes de préparation, de cerclage et de broderie, agrandissables.","Retour d’expérience illustré sur un incident de fils emmêlés et de stabilisateur déchiré, avec gestes de vérification avant reprise.","Projet validé : suppression du statut « en cours d’écriture » ; patron, deux variantes de montage et données personnelles conservés."]};
+const FALLBACK_RELEASE={"version":"1.7.2","date":"2026-12-30","title":"Cours 4 · Chouchou en tissu en photos","changes":["Six photos personnelles en définition originale dans le tutoriel, à côté des étapes correspondantes : préparation, tube, passage et couture de l’élastique, fermeture du tissu et résultat.","Les photos sont agrandissables à 100 % et accessibles hors ligne.","Cours validé, patron adulte 55 × 12 cm et sept étapes conservés. Les données du carnet et le suivi individuel sont inchangés."]};
 let latestNotes=FALLBACK_RELEASE;
 const freshUrl=path=>navigator.onLine?path+'?check='+Date.now():path;
 async function loadReleaseNotes(fresh=false){

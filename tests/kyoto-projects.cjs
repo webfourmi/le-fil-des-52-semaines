@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
           localStorage.setItem('fil52.identity','m');
           localStorage.setItem('fil52.progress.v1', JSON.stringify({notes:{m:{1:'note conservée'},f:{}}}));
         }
-        localStorage.setItem('fil52.changelog.seenVersion','1.7.1');
+        localStorage.setItem('fil52.changelog.seenVersion','1.7.2');
       });
       await page.goto('http://127.0.0.1:8765/');
       const nav=page.locator(width<850?'#bottomnav':'#nav');
@@ -88,6 +88,30 @@ const { chromium } = require('playwright');
         assert.deepEqual(result,['%PDF-',bytes]);
       }
       console.log('OK : trois pochettes hors ligne et PDF complets à '+width+' px');
+      await nav.locator('[data-page="learn"]').click();
+      if(!(await page.locator('#week-select').isVisible())) await page.locator('[data-sewing-panel="choice"]').click();
+      await page.locator('#week-select').selectOption('4');
+      await page.getByRole('heading',{name:'Chouchou en tissu',exact:true}).waitFor();
+      assert.equal(await page.locator('#app .editorial-writing').count(),0);
+      assert.equal(await page.locator('#app .step').count(),7);
+      const photos4=page.locator('#app .step .sewing-two-photo img');
+      assert.equal(await photos4.count(),6);
+      const expected4=[20566,20567,20571,20572,20579,20580];
+      for(const [i,img] of (await photos4.all()).entries()){
+        await img.scrollIntoViewIfNeeded();
+        assert.ok(await img.evaluate(async (el,id)=>{await el.decode();return el.src.endsWith('/'+id+'.webp') && el.naturalHeight===1536 && el.naturalWidth===(id===20571?1308:1152)},expected4[i]));
+      }
+      assert.equal(await page.locator('#app .step').nth(6).locator('img').count(),2);
+      await page.locator('#app .step [data-lesson-photo]').first().click();
+      await page.locator('.lesson-photo-dialog').waitFor({state:'visible'});
+      await page.locator('[data-zoom-photo]').click();
+      assert.ok(await page.locator('.lesson-photo-dialog').evaluate(el=>el.classList.contains('photo-zoomed')));
+      await page.locator('[data-close-photo]').click();
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1));
+      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('fil52.progress.v1')).notes.m[1]),'note conservée');
+      const chouchouPDF=await page.locator('a[href$="cours-04-patron-chouchou.pdf"]').first().evaluate(async a=>{const b=await (await fetch(a.href)).arrayBuffer();return [new TextDecoder().decode(b.slice(0,5)),b.byteLength]});
+      assert.equal(chouchouPDF[0],'%PDF-'); assert.ok(chouchouPDF[1]>4000);
+      console.log('OK : six photos du chouchou dans les étapes, zoom, validation, PDF et carnet hors ligne à '+width+' px');
       assert.deepEqual(errors,[]);
       console.log('OK : Kyoto et Harry Potter, note conservée, affichage et hors-ligne à '+width+' px');
       await context.close();
