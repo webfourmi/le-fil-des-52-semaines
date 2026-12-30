@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
           localStorage.setItem('fil52.identity','m');
           localStorage.setItem('fil52.progress.v1', JSON.stringify({notes:{m:{1:'note conservée'},f:{}}}));
         }
-        localStorage.setItem('fil52.changelog.seenVersion','1.7.0');
+        localStorage.setItem('fil52.changelog.seenVersion','1.7.1');
       });
       await page.goto('http://127.0.0.1:8765/');
       const nav=page.locator(width<850?'#bottomnav':'#nav');
@@ -50,9 +50,19 @@ const { chromium } = require('playwright');
       await page.getByRole('heading',{name:/Trousse zippée Kyoto/}).waitFor();
       await page.getByRole('button',{name:/Projets bonus/}).click();
       assert.equal(await page.locator('[data-bonus-project^="kyoto"]').count(),3);
+      assert.equal(await page.locator('[data-bonus-project="hpTelephone"] .editorial-writing').count(),0);
       await page.locator('[data-bonus-project="hpTelephone"] [data-page]').click();
       await page.getByRole('heading',{name:/La chouette postière/}).waitFor();
       const hp = await page.locator('#app').innerText();
+      assert.equal(await page.locator('#app .editorial-writing').count(),0);
+      const hpPhotos=page.locator('#app figure img');
+      assert.equal(await hpPhotos.count(),8);
+      for(const img of await hpPhotos.all()){
+        await img.scrollIntoViewIfNeeded();
+        assert.ok(await img.evaluate(async i=>{await i.decode();return i.naturalWidth===1152 && i.naturalHeight===1536 && i.parentElement.href===i.src}));
+      }
+      assert.match(hp,/stabilisateur endommagé/);
+      console.log('OK : huit photos Harry Potter originales hors ligne à '+width+' px');
       for (const label of [/Anya de Majam/,/25 × 30 cm/g,/7 mm déjà comprises/,/sans découper/,/WB10012-02/,/53 × 52 mm/,/901/,/13 × 20,5 cm/,/12,5 × 11,5 cm/,/pression magnétique/,/cordon/]) assert.match(hp,label);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1));
       await page.reload({waitUntil:'domcontentloaded'});

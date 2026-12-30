@@ -1,6 +1,16 @@
 {
-  "current": "1.7.0",
+  "current": "1.7.1",
   "releases": [
+    {
+      "version": "1.7.1",
+      "date": "2026-12-30",
+      "title": "La chouette postière · réalisation photographiée",
+      "changes": [
+        "Pochette téléphone Harry Potter : huit photos originales intégrées aux étapes de préparation, de cerclage et de broderie, agrandissables.",
+        "Retour d’expérience illustré sur un incident de fils emmêlés et de stabilisateur déchiré, avec gestes de vérification avant reprise.",
+        "Projet validé : suppression du statut « en cours d’écriture » ; patron, deux variantes de montage et données personnelles conservés."
+      ]
+    },
     {
       "version": "1.7.0",
       "date": "2026-12-30",
