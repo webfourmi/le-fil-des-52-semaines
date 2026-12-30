@@ -3,7 +3,8 @@
   "approved": {
     "bonus": [
       "thanksgiving",
-      "rouleauCuisine"
+      "rouleauCuisine",
+      "hpTelephone"
     ],
     "sewing": [
       0,
@@ -595,7 +596,6 @@
       ]
     }
   },
-  "appRelease": "1.7.0",
-  "appReleaseNotes": "Gradation M/L/XL, métrage, atlas illustré et dossier XIIIe V10."
+  "appRelease": "1.7.1",
+  "appReleaseNotes": "Pochette téléphone Harry Potter validée, huit photos de broderie et conseils en cas d’incident."
 }
-
