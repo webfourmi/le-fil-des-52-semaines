@@ -791,6 +791,7 @@ function historicalCostumesPage(){
 }
 function historicalCollectionPage(){
  return `<button class="secondary" data-page="historicalCostumes">← Costumes historiques</button><h1>Costumes du XIIIᵉ siècle</h1>
+ <div class="actions section"><a class="secondary course-pattern-link" href="./assets/xiii-planches.html">Planches illustrées</a><a class="secondary course-pattern-link" href="./assets/De_fil_en_aiguille_MAJ_collection_XIIIe_V10.pdf" target="_blank" rel="noopener">Dossier V10 (PDF)</a></div>
  <section class="card section"><label for="xiii-outfit">Tenue</label><select class="selection" id="xiii-outfit">${[['tous','Toutes les tenues'],['quotidienne','Quotidienne'],['travail','Travail'],['voyage','Voyage'],['hiver','Hiver']].map(([key,label])=>`<option value="${key}" ${key===xiiiOutfit?'selected':''}>${label}</option>`).join('')}</select>
  <div class="actions" role="group" aria-label="Filtrer par genre">${[['tous','Tous'],['homme','Homme'],['femme','Femme']].map(([key,label])=>`<button type="button" class="${key===xiiiGender?'primary':'secondary'}" aria-pressed="${key===xiiiGender}" data-xiii-gender="${key}">${label}</button>`).join('')}</div>
  <label for="historical-costume-search">Rechercher un modèle</label><input id="historical-costume-search" type="search" class="selection" autocomplete="off" value="${safe(historicalCostumeQuery)}" placeholder="Ex. chemise, cotte, manteau"></section>
@@ -1168,14 +1169,14 @@ async function updateBackupHealth(){
  }catch(e){if(status.isConnected)status.textContent=label+' · Vérification des albums indisponible : '+e.message}
 }
 function medievalCottePage(){
-  return `<span class="eyebrow">Patron pilote · Inspiration médiévale</span><h1>Cotte médiévale sur mesure</h1>
+  return `<span class="eyebrow">Patron pilote · Inspiration médiévale</span><h1>Cotte médiévale sur mesure</h1><p><a href="./assets/xiii-planches.html#cotte-medievale">Voir la planche illustrée</a></p>
     <p class="lead">Cotte à manches longues à porter sur une chemise. Deux godets de côté donnent de l’ampleur au bas.</p>
     <div class="actions section"><button type="button" class="secondary" data-page="measurements">Mes mensurations</button><button type="button" class="secondary" data-pattern-kind="historical">Patrons des costumes historiques</button></div>
     <section class="card" id="medieval-shirt-content">Chargement des fiches…</section>
     <p class="small">Repère historique : <a href="https://www.museumhalland.se/en/the-bocksten-man/the-bocksten-mans-outfit/" target="_blank" rel="noopener noreferrer">la tunique de Bocksten conservée au musée de Halland</a>. Cette coupe est un patron d’atelier, inspiré de la construction des tuniques médiévales.</p>`;
 }
 function medievalShirtPage(){
-  return `<span class="eyebrow">Patron pilote · Inspiration XIIIe siècle</span><h1>Chemise médiévale sur mesure</h1>
+  return `<span class="eyebrow">Patron pilote · Inspiration XIIIe siècle</span><h1>Chemise médiévale sur mesure</h1><p><a href="./assets/xiii-planches.html#chemise-medievale">Voir la planche illustrée</a></p>
     <p class="lead">Chemise ample à manches longues et goussets sous les bras. Choisis une fiche et règle l’aisance avant d’imprimer le patron à taille réelle.</p>
     <div class="actions section"><button type="button" class="secondary" data-page="measurements">Mes mensurations</button><button type="button" class="secondary" data-pattern-kind="historical">Patrons des costumes historiques</button></div>
     <section class="card" id="medieval-shirt-content">Chargement des fiches…</section>

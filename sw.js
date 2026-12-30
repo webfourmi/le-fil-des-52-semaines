@@ -1,7 +1,7 @@
 /* De fil en aiguille — cache PWA. Augmenter CACHE_VERSION pour chaque nouvelle version de l'application. */
 const CACHE_VERSION = 'fil52-shell-v1.6.0';
 const CORE = [
-  './assets/xiii-drafts.js?v=1.6.0','./assets/xiii-grading.js?v=1.7.0','./assets/medieval-collection.js?v=1.7.0',
+  './assets/xiii-drafts.js?v=1.6.0','./assets/xiii-planches.html','./assets/De_fil_en_aiguille_MAJ_collection_XIIIe_V10.pdf','./assets/xiii-grading.js?v=1.7.0','./assets/medieval-collection.js?v=1.7.0',
   './assets/pochettes.js?v=1.4.0','./assets/chef/33.webp','./assets/chef/34.webp','./assets/chef/35.webp','./assets/chef/36.webp','./assets/Pochette_couture_A4.pdf','./assets/Pochette_enroulable_A4.pdf',
   './assets/broderie-machine-cours6.js', './assets/broderie-cours6-gabarit-a4.html',
   './assets/broderie-machine-projets.js', './assets/broderie-projet0-patron-a4.html', './assets/broderie-projet1-fiche-a4.html', './assets/broderie-projet2-patron-a4.html', './assets/broderie-projet4-patron-a4.html',
