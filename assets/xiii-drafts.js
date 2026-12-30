@@ -158,6 +158,112 @@ function hose(female,strap){
 drafts['chausses-homme']=hose(false,false);
 drafts['chausses-etrier']=hose(false,true);
 drafts['chausses-femme']=hose(true,false);
+function gore(name,q,s,b,m=1.5,hem=3){
+ check(b>0&&b<2*s,'Le tour de bas doit ajouter de l’ampleur et rester compatible avec la longueur des godets.');
+ const h=Math.sqrt(s*s-b*b/4);
+ check(h>=5&&b>=5,'Godet trop plat ou trop étroit. Modifier le tour de bas ou remonter le départ.');
+ return piece(name,q,[[0,0],[b/2,h],[-b/2,h]],[m,hem,m],[['G',[0,0]],['Milieu',[0,h]]]);
+}
+function neckline(span,depth){
+ return sample(t=>[-span*Math.cos(Math.PI*t),depth*Math.sin(Math.PI*t)],64);
+}
+function upperFields(sleeved,female,guard=false){
+ return [F('chest','Poitrine sur les vêtements de dessous',55,200),waist,hips,head,
+ F('length','Épaule au bas du vêtement',60,175),F('start','Épaule au départ des godets',20,105),
+ F('hem','Tour de bas visé avant égalisation',110,500),F('ease','Aisance totale ajoutée aux tours',12,60,guard?36:16),
+ ...(sleeved?[F('biceps','Tour de bras habillé',15,85),F('armhole','Profondeur d’emmanchure mesurée sur la cotte',12,48),
+ F('sleeve',guard?'Longueur de manche pendante depuis le montage':female?'Du montage au poignet':'Du montage au coude',18,110),
+ ...(guard?[F('slit','Longueur laissée ouverte sous le bras jusqu’au coude',12,55),arcade,depth]:
+ [F('end',female?'Tour de main au plus large, pouce rentré':'Tour du coude fléchi',12,68)])]:
+ [shoulders,F('armhole','Profondeur d’emmanchure de la cotte',12,48)])];
+}
+function torso(v,sleeved,female,guard=false){
+ const W=(Math.max(v.chest,v.waist,v.hips)+v.ease)/2,H=v.length,J=v.start,b=(v.hem-2*W)/2;
+ const U=sleeved?Math.max(v.biceps+(guard?18:12),2*(v.armhole+(guard?4:0))):0;
+ const A=sleeved?U/2:v.armhole+3,side=A+(sleeved&&!guard?10:0);
+ check(J>side+1&&J<H-5,'Place le départ des godets à plus de '+nn(side+1)+' cm de l’épaule et au moins 5 cm au-dessus du bas.');
+ const shoulder=sleeved?W/2:v.shoulders/2;
+ check(sleeved||W>=v.shoulders+2,'La carrure dépasse le panneau. Vérifie les mesures prises sur la cotte.');
+ const span=fit(a=>length(neckline(a,a*.84))+length(neckline(a,a*.28)),v.head+3,4,19,'Vérifie le tour de tête.');
+ check(shoulder-span>4,'Épaule trop étroite à côté de l’encolure. Vérifie la carrure.');
+ const parts=[],pairs=[],notes=['Panneau fini '+nn(W)+' cm. Tour de bas avant égalisation '+nn(v.hem)+' cm. Godets de '+nn(b)+' cm à la base.'];
+ let collar=0,frontArm;
+ for(const front of [true,false]){
+  const neckPts=neckline(span,span*(front?.84:.28));collar+=length(neckPts);
+  const pts=[[-shoulder,0]],m=[];
+  const join=(p,margin)=>{pts.push(p);m.push(margin);};
+  neckPts.forEach((p,i)=>join(p,i===0?1.5:1));
+  join([shoulder,0],1.5);
+  const R=W/2-shoulder;
+  const arm=sleeved?[[shoulder,0],[W/2,A]]:curve([shoulder,0],[shoulder,.55*A],[shoulder+.15*R,.85*A],[W/2,A]);
+  arm.slice(1).forEach(p=>join(p,sleeved?1.5:1));
+  join([W/2,H],1.5);join([-W/2,H],3);
+  const reflected=arm.slice(1).reverse().map(([x,y])=>[-x,y]);
+  reflected.forEach((p,i)=>join(p,i===0?1.5:1));m.push(sleeved?1.5:1);
+  const marks=[['G',[-W/2,J]],['G',[W/2,J]],['U',[W/2,A]],['U',[-W/2,A]],['Milieu',[0,H]]];
+  if(side>A)marks.push(['X',[W/2,side]],['X',[-W/2,side]]);
+  parts.push(piece(front?'A · Devant':'B · Dos',1,pts,m,marks));
+  if(front)frontArm=length(arm);
+  else if(!sleeved)notes.push('Finir chaque emmanchure de '+nn(frontArm+length(arm))+' cm avec une bande de biais de lin de 4 cm de large. Prévoir 4 cm de raccord par boucle.');
+ }
+ pairs.push(match('Encolure et passage de tête',collar,v.head+3));
+ if(!guard)notes.push('Encolure '+nn(collar)+' cm. Prévoir un biais de lin de 4 × '+Math.ceil(collar+4)+' cm, raccord compris.');
+ const g=gore('C · Godet latéral',2,H-J,b);parts.push(g);
+ pairs.push(match('Côté du godet et ouverture G → bas',d(g.points[0],g.points[1]),H-J));
+ if(sleeved){
+  const L=v.sleeve,wide=guard?U+24:U,narrow=guard?U:v.end+(female?16:14);
+  const sleeveSide=Math.hypot(L,(wide-narrow)/2);
+  const marks=[['Épaule',[0,0]]];
+  if(guard){
+   check(v.slit+8<sleeveSide,'Réduis l’ouverture de manche pour garder au moins 8 cm fermés.');
+   for(const sign of [-1,1]){
+    marks.push(['F',lerp([sign*wide/2,0],[sign*narrow/2,L],v.slit/sleeveSide)]);
+    for(let i=0;i<3;i++){
+     const x=sign*(i+0.5)*wide/6;
+     marks.push(['P',[x-2,0]],['P',[x+2,0]]);
+    }
+   }
+   notes.push('Sur chaque manche, rapprocher les deux P de chacun des six plis de 4 cm. Largeur avant plis '+nn(wide)+' cm, après plis '+nn(U)+' cm. Ouverture sous le bras jusqu’à F sur '+nn(v.slit)+' cm.');
+  }else{
+   for(const sign of [-1,1])marks.push(['X',lerp([sign*wide/2,0],[sign*narrow/2,L],10/sleeveSide)]);
+   notes.push('Montage du haut de manche '+nn(U)+' cm. Réserver sur chacun des deux bords inférieurs les 10 premiers centimètres mesurés le long de la pente pour le gousset.');
+  }
+  const sleeve=piece('D · Manche '+(guard?'à plis':female?'longue':'au coude'),2,[[-wide/2,0],[wide/2,0],[narrow/2,L],[-narrow/2,L]],[1.5,1.5,3,1.5],marks);
+  parts.push(sleeve);
+  pairs.push(match('Haut de manche monté et deux bords jusqu’à U',d(...sleeve.points.slice(0,2))-(guard?24:0),2*frontArm));
+  if(!guard){
+   const gusset=box('E · Gousset sous le bras',2,10,10,1.5);
+   parts.push(gusset);
+   pairs.push(match('Bord du carré et segment U → X',d(...gusset.points.slice(0,2)),side-A),
+    match('Gousset et pente de manche',d(sleeve.marks[1].p,[sleeve.marks[0].p[0]-wide/2,sleeve.marks[0].p[1]]),10));
+  }else{
+   const hood=hoodSide(v,collar/2);
+   parts.push(hood);
+   pairs.push(match('Deux bases de capuche et encolure',2*d(...hood.points.slice(-2)),collar));
+  }
+ }
+ return finish(parts,notes,pairs);
+}
+for(const female of [false,true])for(const sleeved of [false,true]){
+ const id='surcot-'+(female?'femme':'homme')+(sleeved?'-manches':'-sans-manches');
+ drafts[id]={
+  fields:upperFields(sleeved,female),source:female?woman:man,
+  description:'Surcot à deux godets latéraux, '+(sleeved?female?'manches longues et goussets.':'manches au coude et goussets.':'emmanchures courbes sans manches.'),
+  history:(female&&!sleeved?'Cette variante évoque la transition vers 1300. ':'Le surcot se superpose à la cotte. ')+'Les proportions et les courbes proposées sont celles de notre toile de reconstitution.',
+  supplies:'Lainage de 200 à 300 g/m² ou toile de poids comparable, fil assorti, lin fin pour les finitions en biais.',
+  margin:'Coutures 1,5 cm · encolure et emmanchures libres 1 cm · bas et bouts de manches 3 cm.',
+  variant:'Aisance totale de 16 cm pour la toile légère, 24 cm pour essayer sur les couches d’hiver.',
+  photos:'Mesures sur la cotte, épaules, '+(sleeved?'carré sous le bras':'courbe et finition d’emmanchure')+', pointes des godets, tombé après suspension.',
+  steps:['Mesurer par-dessus la cotte. Vérifier la position G avant de couper les deux panneaux entiers. Aligner le milieu sur le droit-fil et reporter U et G des deux côtés.',
+  'Assembler les épaules endroit contre endroit. Vérifier le passage de tête sur toile, puis border l’encolure avec le biais de lin.',
+  ...(sleeved?['Monter la manche à plat en plaçant son milieu sur la couture d’épaule. Ses extrémités rejoignent les deux U. La couture est déportée sur le bras. Relever la longueur de manche depuis cette couture.',
+   'Appliquer les quatre côtés du même carré contre les deux segments U–X du corps et les deux premiers segments de manche jusqu’à X. Piquer en s’arrêtant à chaque angle, sans prendre les marges. Fermer le dessous de manche et les côtés de X à G.']:
+  ['Bâtir les côtés entre U et G. Vérifier que la cotte passe sous les bras sans tirer. Ajuster sur toile, fermer les côtés et border chaque emmanchure de biais.']),
+  'Insérer un godet par côté. Faire coïncider la pointe avec G et coudre séparément vers le bas sans étirer le biais.',
+  'Suspendre 24 à 48 h. Essayer sur la cotte, égaliser le bas et faire un ourlet de 1 puis 2 cm. Vérifier la marche et la position assise.'],
+  solve:v=>torso(v,sleeved,female)
+ };
+}
 root.Fil52XiiiDrafts=drafts;
 if(typeof module!=='undefined')module.exports=drafts;
 })(typeof window!=='undefined'?window:globalThis);

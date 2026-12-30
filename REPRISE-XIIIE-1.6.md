@@ -6,3 +6,7 @@ Base GitHub 709ee85, collection V1.5.0. Études converties en toiles d’atelier
 Tracé sur ligne de couture, marges parallèles, repères F, V, R, T, O, E. Ne pas importer la hauteur assise comme fourche complète. Pied symétrique à bout arrondi et talon géométrique, à confronter à l’empreinte en charge. La chausse courte a une couture devant pour conserver le talon intégré. Biais testé sur une chute du tissu réel.
 Tests Node xiii-geometry OK, exemple braies 81 × 78 et 33 × 97 cm, trois allongements de biais par variante, contrôles des raccords et mesures incompatibles.
 Reprise suivante sur les quatre surcots, puis coiffes et garde-corps. Référence du tracé et bibliographie dans les fiches et le dossier de conception V9.
+
+## Lot 2 · quatre surcots
+Calcul des demi-ellipses d’encolure jusqu’au passage de tête + 3 cm. Les manches montées à plat laissent 10 cm développés le long de la pente pour le gousset. Les versions sans manches ont des emmanchures courbes indépendantes.
+Tests Node xiii-geometry OK, quatre variantes × deux aisances, trois refus par variante, exemple de la V9 recalculé par Pythagore. Reprendre sur les coiffes et le vêtement de voyage.

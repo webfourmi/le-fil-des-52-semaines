@@ -21,3 +21,16 @@ for(const key of ['chausses-homme','chausses-femme','chausses-etrier']){
  assert.throws(()=>drafts[key].solve({...person,heel:18}),/talon/);
 }
 console.log('Braies et trois chausses · points de fourche, biais, talons, raccords et erreurs OK');
+const torso={chest:100,hips:108,waist:90,length:110,head:57,shoulders:42,armhole:23,start:39,hem:240,ease:16,biceps:34,end:26,sleeve:54};
+for(const slug of Object.keys(drafts).filter(k=>k.startsWith('surcot-'))){
+ for(const ease of [16,24]){
+  const parts=verify(slug,{...torso,ease});
+  assert.equal(parts[0].w,108/2+ease/2+3);
+  assert.equal(parts.length,slug.includes('sans')?3:5);
+  assert(Math.abs(parts[2].points[1][0]*2-(240-108-ease)/2)<.01);
+ }
+ for(const change of [{start:20},{hem:120},{hem:460}])assert.throws(()=>drafts[slug].solve({...torso,...change}),/godet|ampleur/);
+}
+const trial=verify('surcot-homme-sans-manches',{...torso,start:32});
+assert(Math.abs(trial[2].points[1][1]-Math.sqrt(78**2-29**2))<.001);
+console.log('Quatre surcots · deux aisances, manches, emmanchures, godets et goussets OK');
