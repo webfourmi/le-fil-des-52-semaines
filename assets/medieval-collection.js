@@ -34,12 +34,18 @@ const under='Sous-vêtements', clothes='Vêtements', coats='Manteaux', hats='Coi
 const all=['quotidienne','travail','voyage','hiver'];
 const regia='https://regia.org/members/docs/2019EveshamWomenKitGuide.pdf';
 const pouch='https://trcleiden.nl/trc-needles/individual-textiles-and-textile-types/storage/aumoniere';
-add('braies','Braies',under,'homme',all,'Étude du pantalon de dessous ample et de son entrejambe.',[field.waist,field.hips,F('thigh','Tour de cuisse',30,120),F('rise','Hauteur de fourche mesurée assis',15,70),field.length],null,['Mesurer la taille, le bassin, la cuisse et la fourche.','Tracer une toile de chaque jambe et éprouver le gousset en position assise.','Contrôler l’aisance de l’entrejambe avant de définir le contour de coupe.'],'Courtes ou longues.');
-add('chausses-homme','Chausses longues à pied fermé',under,'homme',all,'Étude du biais et du chaussant du pied.',[F('thigh','Tour de cuisse',30,120),field.calf,F('ankle','Tour de cheville',15,50),field.length],null,['Relever les tours à plusieurs hauteurs.','Tracer le pied en charge et contrôler le passage du talon.','Éprouver le biais du lainage puis raccorder jambe et pied sur toile.'],'Pied fermé.');
-add('chausses-etrier','Chausses longues à étrier',under,'homme',all,'Prototype à étrier sous le pied, à ajuster sur la jambe. ',[F('thigh','Tour de cuisse',30,120),F('knee','Tour de genou',20,90),field.calf,F('ankle','Tour de cheville',15,50),F('length','Longueur cuisse-cheville',35,110),F('underfoot','Longueur de l’étrier sous le pied',12,45)],null,['Mesurer la jambe et le passage du talon.','Éprouver la ligne de genou et de mollet en biais sur toile.','Reporter le contour ajusté et fixer l’étrier sans tension.'],'Étrier en lainage.');
-add('chausses-femme','Chausses courtes',under,'femme',all,'Étude des chausses sous la cotte, maintenues par jarretières.',[field.calf,F('ankle','Tour de cheville',15,50),field.length],null,['Relever la forme de la jambe et du pied.','Essayer une toile de biais, vérifier le passage talon.','Ajuster la jarretière séparément.'],'Pied fermé ou étrier.');
-for(const [slug,title,gender,variant] of [['surcot-homme-sans-manches','Surcot homme sans manches','homme','Sans manches'],['surcot-homme-manches','Surcot homme à manches courtes','homme','Manches au coude'],['surcot-femme-manches','Surcot femme à manches','femme','Manches longues'],['surcot-femme-sans-manches','Surcot femme sans manches','femme','Style fin XIIIe / vers 1300']]){
- add(slug,title,clothes,gender,['quotidienne','voyage','hiver'],'Étude du vêtement porté sur la cotte.',[field.chest,field.waist,field.hips,field.length,F('shoulders','Carrure',25,70)],null,['Prendre les mesures au-dessus de la cotte.','Vérifier sur toile les emmanchures, l’encolure et l’aisance.','Apparier les côtés et les godets avant de tracer la coupe définitive.'],variant);
+const drafts=typeof module!=='undefined'?require('./xiii-drafts.js'):root.Fil52XiiiDrafts;
+function pilot(slug,title,group,gender,outfits=all){
+ const draft=drafts[slug];
+ models.push({slug,page:'xiii-'+slug,title,shortTitle:title,group,gender,outfits,keywords:'xiiie moyen âge '+group,
+   variant:'Longueur à choisir selon le travail ou la saison.',...draft});
+}
+pilot('braies','Braies',under,'homme');
+pilot('chausses-homme','Chausses longues à pied fermé',under,'homme');
+pilot('chausses-etrier','Chausses longues à étrier',under,'homme');
+pilot('chausses-femme','Chausses courtes',under,'femme');
+for(const [slug,title,gender] of [['surcot-homme-sans-manches','Surcot homme sans manches','homme'],['surcot-homme-manches','Surcot homme à manches au coude','homme'],['surcot-femme-manches','Surcot femme à manches longues','femme'],['surcot-femme-sans-manches','Surcot femme sans manches vers 1300','femme']]){
+ pilot(slug,title,clothes,gender,['quotidienne','voyage','hiver']);
 }
 for(const [slug,title,variant,belt] of [['tablier-rentre','Tablier rentré sous la ceinture','Rectangle replié à la taille',false],['tablier-domestique','Tablier domestique','Ceinture rapportée',true],['tablier-artisan','Tablier d’artisan','Version courte',true]]){
  add(slug,title,clothes,'tous',['travail','quotidienne'],'Tablier rectangulaire en toile de lin.',[F('width','Largeur finie du tablier',35,140,75),F('length','Hauteur totale finie',25,120,65),...(belt?[field.waist]:[F('fold','Hauteur à rentrer sous la ceinture',5,30,15)])],v=>[rect('Tablier',v.width,v.length+(belt?0:v.fold)),...(belt?[rect('Ceinture à nouer',v.waist+60,4)]:[])],['Couper le rectangle dans le droit-fil.','Faire un ourlet de 1 cm sur les côtés et le bas.',''+(belt?'Plier la ceinture, la centrer sur le bord supérieur et la coudre. Nouer sans serrer.':'Ourler le haut et rentrer la réserve sous une ceinture séparée.')],variant);
@@ -47,10 +53,10 @@ for(const [slug,title,variant,belt] of [['tablier-rentre','Tablier rentré sous 
 for(const [slug,title,min,max] of [['manteau-court','Manteau court',35,85],['manteau-long','Manteau long',70,145]]){
  add(slug,title,coats,'tous',['voyage','hiver'],'Cape semi-circulaire en laine, construction géométrique originale.',[field.neck,F('length','Longueur depuis l’encolure',min,max),F('panels','Nombre de secteurs (2 ou 4)',2,4,4)],v=>{if(![2,4].includes(v.panels))throw Error('Choisis 2 ou 4 secteurs.');return cape(v);},['Couper les secteurs dans le lainage, les rapprocher par les rayons.','Assembler les coutures radiales à 1 cm, ouvrir les coutures.','Essayer l’encolure sur la cotte et ajuster la fermeture.','Laisser pendre avant de régulariser et ourler le bas.'],'Deux ou quatre secteurs, doublure facultative.',regia);
 }
-add('gardecorps','Gardecorps',coats,'tous',['voyage','hiver'],'Étude d’un vêtement de dessus à manches, attribution et coupe à préciser.',[field.chest,field.length],null,['Préciser l’époque et le milieu social.','Étudier les sources iconographiques et la construction des manches.','Ne pas couper le tissu définitif avant une toile complète.'],'Longueur et manches à documenter.');
-add('chaperon','Chaperon',hats,'tous',['voyage','hiver'],'Étude de la capuche et de la pèlerine.',[field.head,field.depth,field.neck],null,['Tracer la capuche en fonction du profil réel de la tête.','Contrôler l’ouverture du visage et l’encolure.','Apparier les godets de la pèlerine et essayer avec la cotte.'],'Pèlerine courte ou longue.');
-add('cale','Cale masculine',hats,'homme',all,'Étude de la coiffe de lin ajustée.',[field.head,field.depth],null,['Relever le profil de la tête et la ligne de la nuque.','Essayer la courbe de la calotte en toile souple.','Ajuster les liens sous le menton sans compression.'],'Deux ou trois pièces à étudier.');
-add('bonnet-sainte-brigitte','Bonnet de Sainte-Brigitte',hats,'femme',all,'Étude d’une coiffe ajustée à deux parties et bande.',[field.head,field.depth],null,['Tracer les deux côtés, essayer la toile et repérer la fente.','Contrôler les fronces et l’ajustement à la nuque.','Adapter la longueur de la bande au mode de nouage.'],'Simple ou décoré.');
+pilot('gardecorps','Garde-corps à manches plissées',coats,'tous',['voyage','hiver']);
+pilot('chaperon','Chaperon',hats,'tous');
+pilot('cale','Cale masculine',hats,'homme');
+pilot('bonnet-sainte-brigitte','Bonnet de type Sainte-Brigitte',hats,'femme');
 add('voile-rectangle','Voile rectangulaire',hats,'femme',all,'Rectangle de lin léger, à draper.',[F('width','Largeur finie',40,150,100),F('height','Hauteur finie',30,100,60)],v=>[rect('Voile',v.width,v.height)],['Couper dans le droit-fil.','Faire un ourlet roulé ou double de 1 cm au total.','Draper sur la coiffe et fixer hors du visage.'],'80 × 50, 100 × 60 ou 120 × 70 cm.');
 add('voile-ovale','Voile ovale',hats,'femme',all,'Ellipse à bord roulé ; dimensions de coupe, marge intégrée au bord.',[F('width','Grand axe de coupe',40,150,100),F('height','Petit axe de coupe',30,100,60)],v=>{if(v.height>v.width)throw Error('Le petit axe doit être inférieur ou égal au grand axe.');return [ellipse(v.width,v.height)];},['Tracer et découper l’ellipse.','Rouler un bord étroit (environ 0,5 cm) progressivement.','Essayer le drapé et la fixation.'],'Ellipse de longueur personnalisable.');
 add('guimpe','Guimpe',hats,'femme',all,'Prototype rectangulaire à draper autour du menton et du cou.',[field.head,F('height','Hauteur couvrante souhaitée',15,50,28)],v=>[rect('Guimpe',v.head+7,v.height)],['Ourler le rectangle de lin fin.','Former le drapé sous le menton sans comprimer le cou.','Fixer sur une coiffe et vérifier la mobilité.'],'Drapé ajusté sur la personne.');
@@ -67,35 +73,121 @@ function calculate(model, raw){
  if(!parts.length||parts.some(p=>!(p.w>0&&p.h>0&&Number.isFinite(p.w+p.h)&&p.q>0)))throw Error('Tracé impossible.');
  return parts;
 }
-const fmt=n=>Number(n.toFixed(1)).toLocaleString('fr-FR');
-function drawing(p){return '<g transform="'+(p.transform||'')+'"><path d="'+p.cut+'" fill="none" stroke="#222" stroke-width=".08"/>'+(p.seam?'<path d="'+p.seam+'" fill="none" stroke="#555" stroke-dasharray=".35 .25" stroke-width=".06"/>':'')+'</g>';}
+const fmt=n=>Number(n.toFixed(2)).toLocaleString('fr-FR');
+const grain=p=>p.grain==='bias'?'Axe à 45° des lisières':'Axe parallèle aux lisières';
+function drawing(p){
+ const ink='#155954';
+ const marks=(p.marks||[]).map(({label,p:[x,y],end})=>{
+  const right=x>p.w/2;
+  const line=end?'<path d="M'+x+' '+y+' L'+end.join(' ')+'" stroke="'+ink+'" stroke-dasharray=".3 .23" stroke-width=".045"/>':'';
+  return line+'<circle cx="'+x+'" cy="'+y+'" r=".11" fill="'+ink+'"/><text x="'+(x+(right?-.25:.25))+'" y="'+(y<1?y+.62:y-.22)+'" text-anchor="'+(right?'end':'start')+'" font-family="sans-serif" font-size=".42" fill="'+ink+'">'+esc(label)+'</text>';
+ }).join('');
+ const x=p.w/2,y=p.h*.6,l=Math.min(p.h*.12,5);
+ const arrow=p.grain&&p.w>=3&&p.h>=6?'<g transform="translate('+x+' '+y+')" stroke="'+ink+'" fill="none" stroke-width=".055"><path d="M0 '+(-l)+' V'+l+' M-.22 '+(-l+.45)+' L0 '+(-l)+' l.22 .45 M-.22 '+(l-.45)+' L0 '+l+' l.22 -.45"/></g>':'';
+ return '<g transform="'+(p.transform||'')+'"><path d="'+p.cut+'" fill="none" stroke="#222" stroke-width=".06"/>'+(p.seam&&p.seam!==p.cut?'<path d="'+p.seam+'" fill="none" stroke="#555" stroke-dasharray=".35 .25" stroke-width=".045"/>':'')+marks+arrow+'</g>';
+}
+function vector(p){
+ const w=p.w+1,h=p.h+1;
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'cm" height="'+h+'cm" viewBox="-.5 -.5 '+w+' '+h+'"><title>'+esc(p.name)+' · × '+p.q+' · '+grain(p)+'</title>'+drawing(p)+'</svg>';
+}
+// Axis-aligned envelopes after rotation. All copies are counted, on one layer.
+function layout(parts,width){
+ const copies=parts.flatMap((p,i)=>Array.from({length:p.q},(_,j)=>{
+  const rotate=p.grain==='bias',mirror=j%2;
+  const points=(p.polygon||[[0,0],[p.w,0],[p.w,p.h],[0,p.h]]).map(([a,b])=>{
+   const x=mirror?p.w-a:a;
+   return rotate?[(x-b)*Math.SQRT1_2,(x+b)*Math.SQRT1_2]:[x,b];
+  });
+  const xs=points.map(a=>a[0]),ys=points.map(a=>a[1]),x0=Math.min(...xs),y0=Math.min(...ys);
+  return {i,w:Math.max(...xs)-x0,h:Math.max(...ys)-y0,points:points.map(([x,y])=>[x-x0,y-y0])};
+ })).sort((a,b)=>b.h-a.h);
+ const rows=[];
+ for(const a of copies){
+  if(a.w>width+.0001)return {error:'La pièce '+parts[a.i].name+' exige au moins '+Math.ceil(a.w)+' cm de laize utile dans ce sens. Vérifie le placement avant achat.'};
+  let row=rows.find(r=>r.next+a.w<=width);
+  if(!row){row={next:0,y:rows.length?rows.at(-1).y+rows.at(-1).h+1:0,h:a.h};rows.push(row);}
+  a.x=row.next;a.y=row.y;row.next+=a.w+1;
+ }
+ return {width,copies,total:Math.ceil(rows.at(-1).y+rows.at(-1).h)};
+}
+function placement(parts,width){
+ const lay=layout(parts,width);
+ if(lay.error)return '<p class="notice">'+esc(lay.error)+'</p>';
+ const diagram=lay.copies.map(a=>'<g transform="translate('+a.x+' '+a.y+')"><polygon points="'+a.points.map(pt=>pt.join(',')).join(' ')+'" fill="#dbe9e2" stroke="#38716b" stroke-width=".35"/><text x="'+a.w/2+'" y="'+a.h*.57+'" text-anchor="middle" font-family="sans-serif" font-size="'+Math.min(5,a.w*.7,a.h*.65)+'">'+(a.i+1)+'</text></g>').join('');
+ return '<h4>Placement indicatif · '+fmt(lay.total/100)+' m sur '+fmt(width)+' cm</h4><p>Une épaisseur, lisières verticales. Les numéros suivent la liste des pièces. Ce plan regroupe toutes les pièces de toile. Séparer les bandes si elles sont en lin sur un ouvrage en laine. Prévoir à part retrait, essais et raccords de motif. Les rectangles englobants peuvent laisser des chutes.</p><svg role="img" aria-label="Placement sur la laize" style="width:100%;height:265px" viewBox="-1 -1 '+(width+2)+' '+(lay.total+2)+'"><rect width="'+width+'" height="'+lay.total+'" fill="#fdfbf4" stroke="#444" stroke-width=".45"/>'+diagram+'</svg>';
+}
 function plan(parts,format){
- const [w,h]=format==='A0'?[82,116]:[18,25];const overlap=1;
- return parts.flatMap((p,i)=>{const nx=Math.max(1,Math.ceil((p.w-overlap)/(w-overlap))),ny=Math.max(1,Math.ceil((p.h-overlap)/(h-overlap)));return Array.from({length:nx*ny},(_,n)=>({p,i,x:n%nx,y:Math.floor(n/nx),nx,ny,w,h,dx:(n%nx)*(w-overlap),dy:Math.floor(n/nx)*(h-overlap)}));});
+ const [w,h]=format==='A0'?[81,114]:[18,25];
+ // Keep the outside edges inside the image. One centimetre is shared between consecutive tiles.
+ return parts.flatMap((p,i)=>{
+  const nx=Math.max(1,Math.ceil((p.w+.5-1)/(w-1))),ny=Math.max(1,Math.ceil((p.h+.5-1)/(h-1)));
+  return Array.from({length:nx*ny},(_,n)=>({p,i,x:n%nx,y:Math.floor(n/nx),nx,ny,w,h,
+   dx:(n%nx)*(w-1)-.25,dy:Math.floor(n/nx)*(h-1)-.25}));
+ });
+}
+function frame(t){
+ const cross=(x,y)=>'<path d="M'+(x-.18)+' '+y+'h.36 M'+x+' '+(y-.18)+'v.36"/>';
+ return '<g fill="none" stroke="#888" stroke-width=".025"><rect x=".02" y=".02" width="'+(t.w-.04)+'" height="'+(t.h-.04)+'"/>'+
+  [.5,t.w-.5].flatMap(x=>[.5,t.h-.5].map(y=>cross(x,y))).join('')+'</g>';
+}
+const measureList=parts=>parts.map(p=>'<li>'+esc(p.name)+' · '+p.q+' × ('+fmt(p.w)+' × '+fmt(p.h)+' cm)'+(p.grain?' · '+grain(p):'')+'</li>').join('');
+function notes(parts){
+ return (parts.notes||[]).map(n=>'<p>'+esc(n)+'</p>').join('')+
+ (parts.pairs?'<h4>Raccords sur la ligne de couture</h4><ul>'+parts.pairs.map(t=>'<li>'+esc(t.desc)+' · '+fmt(t.a)+' cm</li>').join('')+'</ul>':'');
 }
 function printable(model,parts,format){
- const pages=plan(parts,format), a0=format==='A0';
- return '<!doctype html><html lang="fr"><meta charset="utf-8"><title>'+esc(model.title)+' — '+format+'</title><style>@page{size:'+format+' portrait;margin:8mm}*{box-sizing:border-box}body{margin:0;font:14px Arial,sans-serif;color:#222}section{break-after:page;page-break-after:always}section:last-child{break-after:auto;page-break-after:auto}svg{display:block;max-width:none}h1{font-size:20px}p{margin:4px 0}button{padding:10px}@media print{button{display:none}}</style><body><section><button onclick="window.print()">Imprimer / Enregistrer le PDF</button><h1>'+esc(model.title)+' — toile expérimentale</h1><p>Taille réelle 100 % ; désactiver Ajuster et les en-têtes. Contrôler le carré avant découpe.</p><svg width="5cm" height="5cm" viewBox="0 0 5 5"><rect x=".025" y=".025" width="4.95" height="4.95" stroke="black" stroke-width=".05" fill="none"/></svg><p>5 × 5 cm · trait continu : coupe ; pointillé : couture. Recouvrement des feuilles : 1 cm.</p><ul>'+parts.map(p=>'<li>'+esc(p.name)+' : '+p.q+' × '+fmt(p.w)+' × '+fmt(p.h)+' cm (encombrement)</li>').join('')+'</ul><p>Ne pas couper le tissu définitif avant essayage d’une toile.</p></section>'+pages.map(t=>'<section><p>'+esc(t.p.name)+' · pièce '+(t.i+1)+' · colonne '+(t.x+1)+'/'+t.nx+' · ligne '+(t.y+1)+'/'+t.ny+'</p><svg xmlns="http://www.w3.org/2000/svg" width="'+t.w+'cm" height="'+t.h+'cm" viewBox="'+[t.dx,t.dy,t.w,t.h].join(' ')+'"><rect x="'+(t.dx+.04)+'" y="'+(t.dy+.04)+'" width="'+(t.w-.08)+'" height="'+(t.h-.08)+'" fill="none" stroke="#aaa" stroke-width=".04"/>'+drawing(t.p)+'</svg><p>Assembler par le recouvrement de 1 cm. Couper uniquement le contour du patron.</p></section>').join('')+'</body></html>';
+ const pages=plan(parts,format),size=format==='A0'?'841mm 1189mm':'210mm 297mm';
+ const title=esc(model.title);
+ const cover='<section><button onclick="window.print()">Imprimer / Enregistrer le PDF</button><h1>'+title+' · '+format+'</h1><p>Projet en cours d’écriture · toile à essayer. Taille réelle 100 %. Désactiver l’ajustement, les en-têtes et les pieds de page.</p><svg width="5cm" height="5cm" viewBox="0 0 5 5"><rect x=".025" y=".025" width="4.95" height="4.95" stroke="black" stroke-width=".05" fill="none"/></svg><p>Contrôler le carré extérieur de 5 × 5 cm. Aligner les croix des cadres voisins en superposant 1 cm. Trait plein noir pour la coupe, pointillés pour la couture, vert pour les repères et axes. Reporter les repères sans les couper.</p><p>'+esc(model.margin||'Marges comprises selon la fiche.')+'</p><ol>'+measureList(parts)+'</ol><p>Dimensions hors tout. Un exemplaire papier de chaque pièce. Couper en miroir les paires.</p>'+notes(parts)+'</section>';
+ const how=model.margin?'<section><h1>'+title+' · montage</h1><p>'+esc(model.supplies)+'</p><ol>'+model.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><p>'+esc(model.variant)+'</p><p>Faire une toile et contrôler les raccords sur la personne avant le tissu définitif.</p></section>':'';
+ const tiles=pages.map((t,i)=>'<section><div class="bar">'+title+' · '+(i+1)+'/'+pages.length+' · '+esc(t.p.name)+' · couper × '+t.p.q+'</div>'+
+ '<svg xmlns="http://www.w3.org/2000/svg" width="'+t.w+'cm" height="'+t.h+'cm" viewBox="0 0 '+t.w+' '+t.h+'">'+frame(t)+'<g transform="translate('+(-t.dx)+' '+(-t.dy)+')">'+drawing(t.p)+'</g></svg><div class="bar">Colonne '+(t.x+1)+'/'+t.nx+' · ligne '+(t.y+1)+'/'+t.ny+' · '+(t.p.grain?grain(t.p)+' · ':'')+'recouvrement 1 cm</div></section>').join('');
+ return '<!doctype html><html lang="fr"><meta charset="utf-8"><title>'+title+' — '+format+'</title><style>@page{size:'+size+';margin:9mm}body{margin:0;font:10pt/1.35 Arial,sans-serif;color:#222}section{break-after:page;page-break-after:always}section:last-child{break-after:auto;page-break-after:auto}svg{display:block;max-width:none;overflow:hidden}h1{font-size:15pt}p,li,h4{margin:1.6mm 0}ul,ol{margin:2mm 0}button{padding:10px}.bar{height:6mm;line-height:6mm;font-size:8pt;white-space:nowrap}@media print{button{display:none}}</style><body>'+cover+how+tiles+'</body></html>';
 }
 function detail(model){
- return '<button class="secondary" data-page="historicalCollection">← Collection XIIIᵉ siècle</button><h1>'+esc(model.title)+'</h1><p class="eyebrow">Projet en cours d’écriture · '+(model.solve?'Toile à essayer':'Étude, coupe non disponible')+'</p><p>'+esc(model.description)+'</p><section class="card section"><h2>Fournitures</h2><p>'+esc(model.group===coats?'Lainage, fil assorti, fermeture, éventuelle doublure.':model.slug.includes('chausses')?'Lainage souple, fil, lien.':'Lin ou toile adaptée au modèle, fil, ciseaux, mètre et toile d’essai.')+'</p><h2>Réalisation</h2><ol>'+model.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><h2>Variante</h2><p>'+esc(model.variant)+'</p><p><b>Photos à prendre :</b> mesure, pièces découpées, assemblage, essayage et vêtement terminé.</p>'+(model.source?'<p><a href="'+esc(model.source)+'" target="_blank" rel="noopener">Source comparative ↗</a></p>':'')+'</section><div id="xiii-calculator"></div>';
+ const material=model.supplies||(model.group===coats?'Lainage, fil assorti, fermeture, éventuelle doublure.':'Lin ou toile adaptée au modèle, fil, ciseaux, mètre et toile d’essai.');
+ return '<button class="secondary" data-page="historicalCollection">← Collection XIIIᵉ siècle</button><h1>'+esc(model.title)+'</h1><p class="eyebrow">Projet en cours d’écriture · Toile à essayer</p><p>'+esc(model.description)+'</p>'+
+ '<div id="xiii-calculator"></div><section class="card section"><h2>Fournitures</h2><p>'+esc(material)+'</p><h2>Réalisation</h2><ol>'+model.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><h2>Variante</h2><p>'+esc(model.variant)+'</p>'+
+ (model.history?'<h2>À savoir</h2><p>'+esc(model.history)+'</p>':'')+(model.source?'<p><a href="'+esc(model.source)+'" target="_blank" rel="noopener">Voir la source comparative ↗</a></p>':'')+'<p><b>Photos à prendre</b> · '+esc(model.photos||'Mesure, pièces découpées, assemblage, essayage et vêtement terminé.')+'</p></section>';
+}
+const imports=['chest','waist','hips','shoulders','neck','rise','thigh','knee','calf','ankle','biceps'];
+function input(f){
+ return '<label>'+esc(f.label)+'<input inputmode="decimal" type="text" name="'+f.key+'" value="'+esc(f.initial)+'" autocomplete="off" placeholder="'+f.min+' à '+f.max+'"></label>';
 }
 async function mount(container,profile,model){
  if(!container)return;
- container.innerHTML='<section class="card section"><h2>'+(model.solve?'Calculer le patron':'Mensurations à relever')+'</h2><p>Mesures en cm. Les valeurs proposées ne sont pas des tailles M/L/XL personnelles. Aucune mesure n’est enregistrée ici. Vérifie chaque mesure importée ; les hauteurs de vêtement sont indépendantes de la stature.</p><form id="xiii-form"><label>Fiche de mensurations (facultative)<select id="xiii-person" class="selection"><option value="">Saisie manuelle</option></select></label><div class="grid2">'+model.fields.map(f=>'<label>'+esc(f.label)+'<input style="width:100%;min-width:0" inputmode="decimal" type="text" name="'+f.key+'" value="'+esc(f.initial)+'" autocomplete="off"></label>').join('')+'</div>'+(model.solve?'<button class="primary" type="submit">Calculer le patron</button>':'<p class="notice">Pas d’export : géométrie à valider sur toile avant la coupe.</p>')+'</form><div id="xiii-output" aria-live="polite"></div></section>';
- const form=container.querySelector('form'), output=container.querySelector('#xiii-output'), select=container.querySelector('select');
- let people=[];try{people=await root.Fil52Measurements.list(profile);}catch(e){select.insertAdjacentHTML('afterend','<p>Fiches indisponibles, utilise la saisie manuelle.</p>');}
+ container.innerHTML='<section class="card section"><h2>Calculer le patron</h2><p>Mesures en cm, sans marges. Choisis une fiche ou saisis tes mesures. Les modifications restent sur cet écran.'+(model.slug.startsWith('surcot-')||model.slug==='gardecorps'?' Vérifie les tours importés sur la cotte. Mesure la manche depuis la couture déportée si le modèle en comporte.':'')+'</p><form id="xiii-form"><label>Fiche de mensurations (facultative)<select id="xiii-person" class="selection"><option value="">Saisie manuelle</option></select></label><div class="grid2">'+model.fields.map(input).join('')+(model.margin?input(F('fabric','Laize utile de la toile, hors lisières',45,330,150)):'')+'</div><button class="primary" type="submit">Calculer le patron</button></form><div id="xiii-output" aria-live="polite"></div></section>';
+ const form=container.querySelector('form'),output=container.querySelector('#xiii-output'),select=container.querySelector('select');
+ const clear=()=>output.replaceChildren();
+ form.addEventListener('input',clear);
+ form.addEventListener('submit',e=>{
+  e.preventDefault();clear();
+  try{
+   const raw=Object.fromEntries(new FormData(form)),parts=calculate(model,raw);
+   const fabric=Number(String(raw.fabric).trim().replace(',','.'));
+   if(model.margin&&(!/^\d+(?:[.,]\d+)?$/.test(raw.fabric.trim())||fabric<45||fabric>330))throw Error('Indique une laize utile de 45 à 330 cm.');
+   const cards=parts.map((p,i)=>'<div class="card"><b>'+(i+1)+' · '+esc(p.name)+'</b><p>Couper × '+p.q+' · '+fmt(p.w)+' × '+fmt(p.h)+' cm'+(p.grain?' · '+grain(p):'')+'</p><svg role="img" aria-label="'+esc(p.name)+'" viewBox="-.5 -.5 '+(p.w+1)+' '+(p.h+1)+'" style="height:190px;width:100%">'+drawing(p)+'</svg>'+(model.margin?'<a class="secondary course-pattern-link" download="'+model.slug+'-'+(i+1)+'.svg" href="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(vector(p))+'">SVG à taille réelle</a>':'')+'</div>').join('');
+   output.innerHTML='<h3>Patron de toile</h3><p>'+esc(model.margin||'Marges comprises selon le tracé. Vérifier le placement sur le tissu.')+'</p><div class="actions">'+['A4','A0'].map(f=>'<button type="button" class="secondary" data-format="'+f+'">Imprimer / PDF '+f+' · '+plan(parts,f).length+' planches</button>').join('')+'</div>'+notes(parts)+'<div class="grid2">'+cards+'</div>'+(model.margin?placement(parts,fabric):'');
+   output.querySelectorAll('button').forEach(button=>button.onclick=()=>{
+    const url=URL.createObjectURL(new Blob([printable(model,parts,button.dataset.format)],{type:'text/html'}));
+    window.open(url,'_blank','noopener');
+    setTimeout(()=>URL.revokeObjectURL(url),120000);
+   });
+  }catch(err){output.textContent=err.message;}
+ });
+ let people=[];
+ select.addEventListener('change',()=>{
+  clear();const p=select.value===''?null:people[Number(select.value)];
+  for(const f of model.fields){
+   const n=imports.includes(f.key)?p?.values?.[f.key]:undefined;
+   form.elements.namedItem(f.key).value=Number.isFinite(n)?String(n):String(f.initial);
+  }
+ });
+ try{people=await root.Fil52Measurements.list(profile);}
+ catch{select.insertAdjacentHTML('afterend','<p>Fiches indisponibles, utilise la saisie manuelle.</p>');}
  if(!container.isConnected)return;
  people.forEach((p,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=p.name||'Fiche '+(i+1);select.append(opt);});
- let url;const clear=()=>{if(url)URL.revokeObjectURL(url);url=null;output.replaceChildren();};
- form.addEventListener('input',clear);
- select.addEventListener('change',()=>{clear();const p=select.value===''?null:people[Number(select.value)];for(const f of model.fields){const n=['chest','waist','hips','shoulders','neck','rise','thigh','knee','calf','ankle'].includes(f.key)?p?.values?.[f.key]:undefined;form.elements.namedItem(f.key).value=Number.isFinite(n)?String(n):String(f.initial);}});
- form.addEventListener('submit',e=>{e.preventDefault();clear();if(!model.solve)return;try{
- const parts=calculate(model,Object.fromEntries(new FormData(form)));
- output.innerHTML='<h3>Patron de toile</h3><p>Marges comprises : 1 cm sauf voile ovale (bord roulé). Prévoir un métrage après disposition sur la laize réelle, plus une réserve.</p>'+parts.map(p=>'<div class="card"><b>'+esc(p.name)+'</b> · '+p.q+' × '+fmt(p.w)+' × '+fmt(p.h)+' cm<svg role="img" aria-label="'+esc(p.name)+'" viewBox="0 0 '+p.w+' '+p.h+'" style="max-width:100%;height:160px;width:100%">'+drawing(p)+'</svg></div>').join('')+'<div class="actions">'+['A4','A0'].map(f=>'<button type="button" class="secondary" data-format="'+f+'">Imprimer / PDF '+f+'</button>').join('')+'</div>';
- output.querySelectorAll('button').forEach(button=>button.onclick=()=>{if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([printable(model,parts,button.dataset.format)],{type:'text/html'}));window.open(url,'_blank','noopener');});
- }catch(err){output.textContent=err.message;}});
 }
-root.Fil52MedievalCollection={models,groups,calculate,plan,printable,detail,mount};
+root.Fil52MedievalCollection={models,groups,calculate,plan,printable,detail,mount,layout,drawing,vector};
 if(typeof module!=='undefined')module.exports=root.Fil52MedievalCollection;
 })(typeof window!=='undefined'?window:globalThis);
