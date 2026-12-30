@@ -29,7 +29,8 @@
       "needle-01",
       "antiquity-02",
       "houses-04",
-      "patents-05"
+      "patents-05",
+      "thimonnier-06"
     ]
   },
   "published": [
@@ -597,6 +598,6 @@
       ]
     }
   },
-  "appRelease": "1.7.2",
-  "appReleaseNotes": "Cours 4 chouchou : six photos originales insérées dans les étapes et agrandissables."
+  "appRelease": "1.7.3",
+  "appReleaseNotes": "Histoire nº 06 : Barthélemy Thimonnier et la machine à coudre, trois photographies documentaires, chronologie et exercice."
 }
