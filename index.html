@@ -233,7 +233,7 @@ details.pwa-panel>summary:focus-visible{outline:3px solid #bc8a5d;outline-offset
   }
   .historical-costume-search input { display:block; width:100%; box-sizing:border-box; }
   #app .historical-model[hidden],#app [data-xiii-group][hidden] { display:none!important; }
-  #xiii-form label {display:flex;flex-direction:column;gap:4px} #xiii-form input,#xiii-form select {max-width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px} #xiii-form .grid2 {margin:12px 0}
+  #xiii-calculator .grid2>*{min-width:0} #xiii-output .card{overflow-wrap:anywhere} #xiii-output svg path{vector-effect:non-scaling-stroke;stroke-width:1.15px} #xiii-output svg path[stroke-dasharray]{stroke-dasharray:4 3} #xiii-form label {display:flex;flex-direction:column;gap:4px} #xiii-form input,#xiii-form select {max-width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px} #xiii-form .grid2 {margin:12px 0}
 </style>
 <style>
 [data-bonus-project][hidden],#bonus-empty[hidden]{display:none!important}
@@ -273,7 +273,7 @@ details.pwa-panel>summary:focus-visible{outline:3px solid #bc8a5d;outline-offset
 <script defer src="./assets/measurements.js?v=1.3.80"></script>
 <script defer src="./assets/medieval-shirt.js?v=1.4.1"></script>
 <script defer src="./assets/backup.js?v=1.3.67"></script>
-<script defer src="./assets/pwa.js?v=1.5.0"></script>
+<script defer src="./assets/pwa.js?v=1.6.0"></script>
 <style>
 .pattern-category-picker{max-width:440px;margin:14px 0 20px;display:grid;gap:7px}.pattern-category-picker select{width:100%;font-size:1rem}
 #patterns-sewing[data-pattern-view="sewing"] .patterncard[data-pattern-group="bonus"],#patterns-sewing[data-pattern-view="bonus"] .patterncard[data-pattern-group="course"]{display:none}
@@ -321,7 +321,8 @@ details.pwa-panel>summary:focus-visible{outline:3px solid #bc8a5d;outline-offset
 <script src="./assets/history-patents.js"></script>
 <script src="./assets/kyoto-projects.js"></script>
 <script src="./assets/pochettes.js?v=1.4.0"></script>
-<script src="./assets/medieval-collection.js?v=1.5.0"></script>
+<script src="./assets/xiii-drafts.js?v=1.6.0"></script>
+<script src="./assets/medieval-collection.js?v=1.6.0"></script>
 <script src="./assets/hp-phone-project.js"></script>
 <script src="./assets/broderie-machine-prototypes.js"></script>
 <script src="./assets/broderie-machine-atelier.js"></script>
@@ -776,8 +777,8 @@ function historicalModelCards(){
  return Fil52MedievalCollection.groups.map(group=>`<section class="section" data-xiii-group><h2>${group}</h2><div class="grid2">${HISTORICAL_MODELS.filter(model=>model.group===group).map(model=>`
   <article class="patterncard historical-model" data-historical-model="${model.slug}">
    <div class="desc"><h3>${model.title}</h3><p>${model.description}</p>
-   ${model.fields?`<p class="small">Projet en cours d’écriture · ${model.solve?'Toile A4/A0':'Étude, coupe à valider'}</p>`:''}
-   ${historicalModelLink(model,model.fields?(model.solve?'Adapter à mes mesures':'Consulter l’étude'):'Adapter '+(model.page==='medievalShirt'?'la chemise':'la cotte')+' à mes mesures')}</div>
+   ${model.fields?`<p class="small">Projet en cours d’écriture · Toile A4/A0</p>`:''}
+   ${historicalModelLink(model,model.fields?'Adapter à mes mesures':'Adapter '+(model.page==='medievalShirt'?'la chemise':'la cotte')+' à mes mesures')}</div>
   </article>`).join('')}</div></section>`).join('');
 }
 function historicalCostumesPage(){
@@ -785,7 +786,7 @@ function historicalCostumesPage(){
  <button type="button" data-historical-search aria-label="Rechercher un costume historique" title="Rechercher"><img src="./assets/nav-travel-search.svg" alt="" width="64" height="64"><span>Recherche</span></button>
  <button type="button" data-pattern-kind="historical" aria-label="Patrons des costumes historiques" title="Patrons"><img src="./assets/nav-print.svg" alt="" width="64" height="64"><span>Patrons</span></button>
  </nav>${sewingViewNavigation(true)}<h1>Costumes historiques</h1>
- <section class="card section"><h2>Collections</h2><button class="primary" data-page="historicalCollection">XIIIᵉ siècle</button><p>Paysans et artisans · patrons personnalisables et études.</p></section>`;
+ <section class="card section"><h2>Collections</h2><button class="primary" data-page="historicalCollection">XIIIᵉ siècle</button><p>Paysans et artisans · patrons personnalisables à essayer sur toile.</p></section>`;
 }
 function historicalCollectionPage(){
  return `<button class="secondary" data-page="historicalCostumes">← Costumes historiques</button><h1>Costumes du XIIIᵉ siècle</h1>

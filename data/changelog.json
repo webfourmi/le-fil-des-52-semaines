@@ -1,6 +1,17 @@
 {
-  "current": "1.5.0",
+  "current": "1.6.0",
   "releases": [
+    {
+      "version": "1.6.0",
+      "date": "2026-12-30",
+      "title": "Douze nouveaux patrons de toile du XIIIᵉ siècle",
+      "changes": [
+        "Braies et chausses à pied, à étrier ou courtes. Le calcul tient compte des mesures de jambe et du biais du tissu.",
+        "Quatre surcots, chaperon, cale, bonnet de type Sainte-Brigitte et garde-corps à capuche et manches plissées.",
+        "Les douze fiches proposent un placement selon la laize, des raccords de couture, un montage et des planches A4/A0 à imprimer à 100 %. Faire une toile avant la coupe définitive.",
+        "Les données du carnet et les fiches existantes sont conservées. Les mesures complémentaires ne sont pas enregistrées."
+      ]
+    },
     {
       "version": "1.5.0",
       "date": "2026-12-30",
