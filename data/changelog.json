@@ -1,6 +1,16 @@
 {
-  "current": "1.7.2",
+  "current": "1.7.3",
   "releases": [
+    {
+      "version": "1.7.3",
+      "date": "2026-12-30",
+      "title": "Histoire de la couture · Barthélemy Thimonnier",
+      "changes": [
+        "Nouvel article historique n° 06 validé, illustré de trois photographies documentaires légendées et créditées.",
+        "Photographies agrandissables, texte et images disponibles hors ligne après installation de la mise à jour.",
+        "Fonctionnement du point de chaînette, chronologie, exercice à la main et sources historiques. Favoris, suivi de lecture et données personnelles conservés."
+      ]
+    },
     {
       "version": "1.7.2",
       "date": "2026-12-30",

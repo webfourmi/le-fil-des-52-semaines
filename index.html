@@ -273,7 +273,7 @@ details.pwa-panel>summary:focus-visible{outline:3px solid #bc8a5d;outline-offset
 <script defer src="./assets/measurements.js?v=1.3.80"></script>
 <script defer src="./assets/medieval-shirt.js?v=1.7.0"></script>
 <script defer src="./assets/backup.js?v=1.3.67"></script>
-<script defer src="./assets/pwa.js?v=1.7.2"></script>
+<script defer src="./assets/pwa.js?v=1.7.3"></script>
 <style>
 .pattern-category-picker{max-width:440px;margin:14px 0 20px;display:grid;gap:7px}.pattern-category-picker select{width:100%;font-size:1rem}
 #patterns-sewing[data-pattern-view="sewing"] .patterncard[data-pattern-group="bonus"],#patterns-sewing[data-pattern-view="bonus"] .patterncard[data-pattern-group="course"]{display:none}
@@ -319,6 +319,7 @@ details.pwa-panel>summary:focus-visible{outline:3px solid #bc8a5d;outline-offset
 <script src="./assets/history-medieval.js"></script>
 <script src="./assets/history-houses.js"></script>
 <script src="./assets/history-patents.js"></script>
+<script src="./assets/history-thimonnier.js"></script>
 <script src="./assets/kyoto-projects.js"></script>
 <script src="./assets/pochettes.js?v=1.4.0"></script>
 <script src="./assets/xiii-drafts.js?v=1.6.0"></script>
@@ -360,7 +361,7 @@ const EDITORIAL_APPROVED=Object.freeze({
  sewing:Object.freeze([0,1,2,3,4]),patchwork:Object.freeze([0,1,2,3]),
  bonus:Object.freeze(['thanksgiving','rouleauCuisine','hpTelephone']),
  world:Object.freeze(['japon','bengale','coree','vietnam','royaume-uni']),
- history:Object.freeze(['needle-01','antiquity-02','houses-04','patents-05'])
+ history:Object.freeze(['needle-01','antiquity-02','houses-04','patents-05','thimonnier-06'])
 });
 window.Fil52EditorialApproved=EDITORIAL_APPROVED;
 function editorialIsApproved(kind,id){return EDITORIAL_APPROVED[kind]?.includes(id)===true}
@@ -893,7 +894,8 @@ function cultureArticles(kind){
      {id:'history:antiquity-02',title:'La couture dans l’Antiquité',subtitle:'N° 02 · Égypte, Grèce, Rome et patrons romains'},
      {id:'history:medieval-03',title:'La couture au Moyen Âge',subtitle:'N° 03 · Mode médiévale, aumônière et neuf points à la main'},
       {id:'history:houses-04',title:'L’évolution des maisons de couture',subtitle:'N° 04 · Worth, Lanvin, Vionnet, Dior et les métiers d’art'},
-      {id:'history:patents-05',title:'Les premiers brevets de machines à coudre',subtitle:'N° 05 · Saint, Thimonnier, Howe et Singer'}];
+      {id:'history:patents-05',title:'Les premiers brevets de machines à coudre',subtitle:'N° 05 · Saint, Thimonnier, Howe et Singer'},
+      {id:'history:thimonnier-06',title:'Barthélemy Thimonnier et la machine à coudre',subtitle:'N° 06 · La couseuse, le point de chaînette et la révolution industrielle'}];
 }
 function cultureSorted(kind,person=state.profile){
  const favorites=new Set(state.cultureFavorites[person]||[]),read=new Set(state.cultureRead[person]||[]);
@@ -929,7 +931,7 @@ function culturePage(){
   <select id="culture-article-select" class="selection" aria-label="Choisir un article : favoris, non lus puis déjà lus">${menu}</select>
  </section>
  ${article?`<div class="editorial-head-status">${editorialBadge(kind,article.id.slice(article.id.indexOf(":")+1))}</div>
- ${cultureArticleWithFavorite(kind==='history'?(article.id==='history:patents-05'?Fil52HistoryPatents.render():article.id==='history:houses-04'?Fil52HistoryHouses.render():article.id==='history:medieval-03'?Fil52HistoryMedieval.render():article.id==='history:antiquity-02'?Fil52HistoryAntiquity.render():cultureHistory()):Fil52Travel.render(article.id.slice('world:'.length)),article,fav)}
+ ${cultureArticleWithFavorite(kind==='history'?(article.id==='history:thimonnier-06'?Fil52HistoryThimonnier.render():article.id==='history:patents-05'?Fil52HistoryPatents.render():article.id==='history:houses-04'?Fil52HistoryHouses.render():article.id==='history:medieval-03'?Fil52HistoryMedieval.render():article.id==='history:antiquity-02'?Fil52HistoryAntiquity.render():cultureHistory()):Fil52Travel.render(article.id.slice('world:'.length)),article,fav)}
  ${article.id==='history:medieval-03'?`<section class="section card" id="medieval-model-links" aria-labelledby="medieval-model-links-title"><h3 id="medieval-model-links-title">Les modèles médiévaux à coudre</h3><div class="actions">${HISTORICAL_MODELS.slice(0,2).map(model=>historicalModelLink(model,model.shortTitle)).join('')}</div></section>`:''}
  <div class="card culture-read-complete"><label class="material" for="culture-complete"><input type="checkbox" id="culture-complete" data-culture-complete="${safe(article.id)}" ${read?'checked':''}><span><b>Article lu</b></span></label></div>`:''}
  <div class="section card"><h3>Notre méthode documentaire</h3><p class="small">Nous privilégions des textes fondés sur les collections du Victoria and Albert Museum, du Metropolitan Museum of Art et d’autres musées. Les photographies représentent de vrais objets, accompagnés de leurs crédits et licences. Elles sont chargées depuis Wikimedia Commons et peuvent être indisponibles sans Internet.</p><ul class="source-list"><li><a href="https://commons.wikimedia.org/wiki/File:Aiguille_os_246.1_Global.jpg" target="_blank" rel="noopener">Muséum de Toulouse : aiguille magdalénienne, notice photographique</a></li><li><a href="https://commons.wikimedia.org/wiki/Category:Sashiko" target="_blank" rel="noopener">Wikimedia Commons : catégorie documentaire sashiko</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Boro_textile_from_Japan,_with_sashiko.jpg" target="_blank" rel="noopener">Musées des cultures du monde (Suède) : textile boro avec sashiko</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sashiko_by_volunteers,_2012_-_Textile_Museum_of_Canada_-_DSC00807.JPG" target="_blank" rel="noopener">Textile Museum of Canada : motifs de sashiko exposés</a></li></ul></div>`;

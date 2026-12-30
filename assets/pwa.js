@@ -3,7 +3,7 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.7.2';
+const APP_BUILD='1.7.3';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
 let pendingRelease='';
@@ -23,7 +23,7 @@ const updateUI=()=>{
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={"version":"1.7.2","date":"2026-12-30","title":"Cours 4 · Chouchou en tissu en photos","changes":["Six photos personnelles en définition originale dans le tutoriel, à côté des étapes correspondantes : préparation, tube, passage et couture de l’élastique, fermeture du tissu et résultat.","Les photos sont agrandissables à 100 % et accessibles hors ligne.","Cours validé, patron adulte 55 × 12 cm et sept étapes conservés. Les données du carnet et le suivi individuel sont inchangés."]};
+const FALLBACK_RELEASE={"version":"1.7.3","date":"2026-12-30","title":"Histoire de la couture · Barthélemy Thimonnier","changes":["Nouvel article historique n° 06 validé, illustré de trois photographies documentaires légendées et créditées.","Photographies agrandissables, texte et images disponibles hors ligne après installation de la mise à jour.","Fonctionnement du point de chaînette, chronologie, exercice à la main et sources historiques. Favoris, suivi de lecture et données personnelles conservés."]};
 let latestNotes=FALLBACK_RELEASE;
 const freshUrl=path=>navigator.onLine?path+'?check='+Date.now():path;
 async function loadReleaseNotes(fresh=false){
