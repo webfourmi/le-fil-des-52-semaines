@@ -263,9 +263,9 @@
     },
     "4": {
       "title": "Chouchou en tissu",
-      "intro": "Un chouchou adulte généreusement froncé, idéal pour utiliser une chute de coton léger : nous apprenons à coudre un long tube, à insérer un élastique et à fermer proprement l'anneau à la main.",
+      "intro": "Un chouchou adulte généreusement froncé, idéal pour utiliser une chute de coton léger : nous apprenons à coudre un long tube, à insérer un élastique et à fermer proprement l'anneau à la machine.",
       "duration": "45 min à 1 h 15 (couture du chouchou seul ; prévoir davantage avec le bloc de patchwork)",
-      "technique": "Couture au point droit, tube retourné, élastique, fermeture invisible au point glissé",
+      "technique": "Couture au point droit, tube retourné, élastique, fermeture discrète près du bord",
       "reuse": "Une chute de popeline de coton de 55 × 12 cm, ou une bande prélevée dans une ancienne chemise",
       "objective": "Réaliser un chouchou de taille adulte avec un bel effet de fronces, un élastique solide et une jonction invisible.",
       "result": "Un chouchou adulte souple, cousu dans une bande de 55 × 12 cm. Le volume dépend du tissu et la tension de l'élastique : toujours essayer avant de fermer.",
@@ -326,7 +326,7 @@
         ],
         [
           "Tube torsadé ou bourrelet à la jonction",
-          "Vérifier l'orientation du tube avant de rentrer un bout dans l'autre ; bien replier 1 cm et répartir les épaisseurs."
+          "Vérifier que le tube n’est pas vrillé avant de fermer ; bien replier les marges de 1 cm et répartir les épaisseurs."
         ],
         [
           "Gabarit imprimé trop petit",
@@ -337,7 +337,7 @@
         "La bande de tissu a-t-elle été coupée à 55 × 12 cm, marges comprises ?",
         "Le tube mesure-t-il environ 5 cm de large une fois cousu et retourné ?",
         "L'élastique est-il assez confortable, sans vrille, et bien fixé ?",
-        "La fermeture à points glissés est-elle discrète et solide ?",
+        "La couture de fermeture près du bord est-elle discrète et solide, sans prendre l’élastique ?",
         "Les fronces sont-elles réparties régulièrement ?"
       ],
       "diagram": "scrunchie",
@@ -370,11 +370,12 @@
         }
       ],
       "photoGuide": [
-        "Fournitures et bande de 55 × 12 cm avant couture",
-        "Tissu plié endroit contre endroit et couture du tube à 1 cm",
-        "Retournement du tube à l'épingle à nourrice",
-        "Deux extrémités de l'élastique avant leur assemblage",
-        "Chouchou fini, avec gros plan sur la fermeture invisible"
+        "Fournitures avant montage",
+        "Tube de tissu cousu",
+        "Passage de l’élastique à l’épingle à nourrice",
+        "Assemblage des extrémités de l’élastique",
+        "Ouverture du tissu avant fermeture",
+        "Chouchou terminé"
       ]
     },
     "5": {
@@ -596,6 +597,6 @@
       ]
     }
   },
-  "appRelease": "1.7.1",
-  "appReleaseNotes": "Pochette téléphone Harry Potter validée, huit photos de broderie et conseils en cas d’incident."
+  "appRelease": "1.7.2",
+  "appReleaseNotes": "Cours 4 chouchou : six photos originales insérées dans les étapes et agrandissables."
 }

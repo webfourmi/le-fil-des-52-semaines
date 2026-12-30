@@ -60,23 +60,25 @@ lessons[3][4].image={src:'./assets/cours-03/photo-5.jpg',alt:"Étui à mouchoirs
 // Photo fournie pour le damier du cours patchwork 1 (quatre tissus Halloween).
 lessons[1][5].image={src:'./assets/patchwork-01/bloc-01-halloween.jpg',alt:'Bloc 1 damier Halloween : deux carrés de coton clair et deux carrés noirs imprimés, disposés en diagonale',width:1536,height:1437};
 
-// Cours 4 : photographies originales fournies par la couturière.
+// Cours 4 : six originaux WebP, illustrant les étapes de la réalisation.
 const photosCoursQuatre=[
- ['Matériel','Le coton imprimé, l’élastique et l’épingle à nourrice, avant le montage.','Coton imprimé de personnages, élastique blanc et épingle à nourrice',960,1280],
- ['Bande de tissu','La bande de coton imprimé préparée pour le montage du chouchou.','Bande de coton imprimé posée sur la table de couture',960,1280],
- ['Passage de l’élastique','L’épingle à nourrice est fixée à une extrémité de l’élastique pour le guider dans le tube.','Gros plan de l’épingle à nourrice fixée à l’élastique blanc près du tissu',1090,1280],
- ['Assemblage de l’élastique','Les extrémités de l’élastique sont assemblées à la machine ; garder le tissu à l’écart de la couture.','Élastique blanc sous le pied de la machine, tissu froncé maintenu sur le côté',960,1280],
- ['Résultat final','Le chouchou terminé, avec les fronces réparties autour de l’élastique.','Chouchou terminé en coton imprimé de personnages turquoise, orange et vert',960,1280]
+ [0,20566,'Matériel et découpe','Le coton imprimé, l’élastique plat et l’épingle à nourrice avant le montage.','Coton imprimé de personnages, élastique blanc et épingle à nourrice',1152,1536],
+ [1,20567,'Tube de tissu','La bande de tissu cousue, avant l’introduction de l’élastique.','Bande de coton imprimé avec couture visible',1152,1536],
+ [2,20571,'Passage de l’élastique','L’épingle à nourrice est fixée à une extrémité de l’élastique pour le guider dans le tube.','Gros plan de l’épingle à nourrice et de l’élastique blanc',1308,1536],
+ [3,20572,'Assemblage de l’élastique','Assembler les bouts à la machine en maintenant le tissu à l’écart de la couture.','Élastique blanc sous le pied de la machine, tissu froncé sur le côté',1152,1536],
+ [6,20579,'Fermeture du tissu','Replier les marges de l’ouverture vers l’intérieur et garder l’élastique à l’écart avant de fermer.','Gros plan de l’ouverture du tissu et de l’élastique',1152,1536],
+ [4,20580,'Résultat final','Le chouchou terminé, avec les fronces réparties autour de l’élastique.','Chouchou terminé en coton imprimé de personnages turquoise, orange et vert',1152,1536]
 ];
-photosCoursQuatre.forEach(([role,caption,alt,width,height],i)=>{
- lessons[4][i]={id:'week-4-'+(i+1),role,caption,image:{src:'./assets/cours-04/photo-'+(i+1)+'.jpg',alt,width,height}};
+photosCoursQuatre.forEach(([i,file,role,caption,alt,width,height])=>{
+ const src='./assets/cours-04/'+file+'.webp';
+ lessons[4][i]={id:'week-4-'+(i+1),role,caption,image:{src,full:src,alt,width,height}};
 });
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Les chemins locaux garantissent la compatibilité GitHub Pages et le cache PWA.
 function source(src){return typeof src==='string' && /^\.\/assets\/[a-zA-Z0-9_./-]+\.(webp|avif|png|jpe?g)$/.test(src) && !src.includes('..')?src:'';}
 function render(w,patchwork=false){
  const all=lessons[w];if(!all)return '';
- const indices=patchwork?[5]:(w===2?[0,1,2,3,4,6]:[0,1,2,3,4]),slots=indices.map(i=>all[i]).filter(Boolean),title=patchwork?'Photos du patchwork':'Photos du cours couture';
+ const indices=patchwork?[5]:(w===2?[0,1,2,3,4,6]:w===4?[0,1,2,3,6,4]:[0,1,2,3,4]),slots=indices.map(i=>all[i]).filter(Boolean),title=patchwork?'Photos du patchwork':'Photos du cours couture';
  return '<section class="card section lesson-gallery '+(patchwork?'patchwork-photo-gallery':'sewing-photo-gallery')+'" aria-label="'+title+', projet n° '+w+'"><h3>'+title+'</h3><p class="small">'+(patchwork?'Le carré terminé, avant son assemblage dans la couverture.':'Le matériel, les étapes clés et le résultat du projet couture.')+(slots.some(slot=>slot.image)?' Voici les vraies photos de cet ouvrage, dans l’ordre des étapes.':' Les vraies photos seront ajoutées prochainement.')+'</p><div class="lesson-photo-grid">'+slots.map((slot,i)=>{
  const img=slot.image,src=source(img?.src);
  const media=src?'<button type="button" class="lesson-photo-open" data-lesson-photo="'+w+':'+indices[i]+'" aria-label="'+esc('Agrandir : '+slot.caption)+'"><img loading="lazy" decoding="async" src="'+esc(src)+'" alt="'+esc(img.alt||slot.caption)+'"'+(Number.isInteger(img.width)&&img.width>0?' width="'+img.width+'"':'')+(Number.isInteger(img.height)&&img.height>0?' height="'+img.height+'"':'')+'></button>':'<div class="lesson-photo-empty">Photo à venir</div>';
@@ -114,5 +116,8 @@ function renderSewingStep2(stepIndex){
 function renderSewingStep3(stepIndex){
  return renderInlinePhoto(3,[0,-1,1,2,3,-1,4][stepIndex]);
 }
-root.Fil52LessonPhotos={lessons,render,renderPatchwork:w=>render(w,true),renderInlinePhoto,renderSewingStep2,renderSewingStep3};
+function renderSewingStep4(stepIndex){
+ return ([[0],[],[],[1],[2],[3],[6,4]][stepIndex]||[]).map(i=>renderInlinePhoto(4,i)).join('');
+}
+root.Fil52LessonPhotos={lessons,render,renderPatchwork:w=>render(w,true),renderInlinePhoto,renderSewingStep2,renderSewingStep3,renderSewingStep4};
 })(globalThis);

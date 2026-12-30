@@ -1,6 +1,16 @@
 {
-  "current": "1.7.1",
+  "current": "1.7.2",
   "releases": [
+    {
+      "version": "1.7.2",
+      "date": "2026-12-30",
+      "title": "Cours 4 · Chouchou en tissu en photos",
+      "changes": [
+        "Six photos personnelles en définition originale dans le tutoriel, à côté des étapes correspondantes : préparation, tube, passage et couture de l’élastique, fermeture du tissu et résultat.",
+        "Les photos sont agrandissables à 100 % et accessibles hors ligne.",
+        "Cours validé, patron adulte 55 × 12 cm et sept étapes conservés. Les données du carnet et le suivi individuel sont inchangés."
+      ]
+    },
     {
       "version": "1.7.1",
       "date": "2026-12-30",
