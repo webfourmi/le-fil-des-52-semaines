@@ -16,6 +16,7 @@ jobs:
           node-version: '22'
       - run: node tests/pattern-calculator-unit.cjs
       - run: node tests/xiii-geometry.cjs
+      - run: node tests/xiii-gradation.cjs
       - run: node tests/medieval-collection-unit.cjs
       - run: node --check assets/medieval-collection.js
       - run: node tests/broderie-machine.mjs

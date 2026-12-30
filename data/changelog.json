@@ -1,6 +1,17 @@
 {
-  "current": "1.6.0",
+  "current": "1.7.0",
   "releases": [
+    {
+      "version": "1.7.0",
+      "date": "2026-12-30",
+      "title": "Costumes XIIIᵉ : tailles, planches et métrage",
+      "changes": [
+        "Les 27 patrons peuvent être calculés sur mesure ou en M/L/XL depuis une référence L personnelle. La fiche de mensurations ne change pas.",
+        "Estimation du métrage pour une laize choisie, retrait et réserve modifiables ; métrage joint au PDF de coupe.",
+        "27 planches techniques, quatre tenues illustrées homme/femme et dossier V10 (50 pages). Les modèles restent en cours d’écriture jusqu’aux essayages et à la validation.",
+        "Les fiches, photos et données du carnet sont conservées."
+      ]
+    },
     {
       "version": "1.6.0",
       "date": "2026-12-30",

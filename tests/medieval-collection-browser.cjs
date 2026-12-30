@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const example=require('./xiii-fixtures.cjs');
+const grading=require("../assets/xiii-grading.js");
 const engine=require('../assets/medieval-collection.js');
 (async()=>{
  const browser=await chromium.launch();
@@ -37,11 +38,18 @@ const engine=require('../assets/medieval-collection.js');
       assert.equal(await links.count(),engine.calculate(model,example(model)).length);
       assert((await links.first().getAttribute('href')).startsWith('data:image/svg+xml'));
      }
-     if(width===390)for(const format of ['A4','A0']){
+     for(const size of ['M','L','XL']){
+      await page.locator('#xiii-form [name=grade]').selectOption(size);
+      await page.getByRole('button',{name:'Calculer le patron',exact:true}).click();
+      await page.getByRole('heading',{name:'Patron de toile'}).waitFor();
+      assert.match(await page.locator('#xiii-output').innerText(),new RegExp(size+' · référence L personnelle'));
+      assert.match(await page.locator('#xiii-output').innerText(),/Métrage estimatif/);
+    }
+    if(width===390)for(const format of ['A4','A0']){
        const [print]=await Promise.all([context.waitForEvent('page',{timeout:10000}),page.locator('[data-format='+format+']').click()]);
        await print.waitForLoadState('domcontentloaded');
        const sections=await print.locator('section').count();
-       assert.equal(sections,engine.plan(engine.calculate(model,example(model)),format).length+(model.margin?2:1));
+       assert.equal(sections,engine.plan(engine.calculate(model,grading.grade(example(model),'XL')),format).length+(model.margin?3:2));
        const square=await print.locator('svg').first().boundingBox();assert(Math.abs(square.width-188.98)<1);
        const pdf=await print.pdf({preferCSSPageSize:true,printBackground:true});
        assert(pdf.subarray(0,4).toString()==='%PDF');assert(pdf.length>2000);
@@ -68,6 +76,8 @@ const engine=require('../assets/medieval-collection.js');
    if(width===390){
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
     await context.setOffline(true);
+    const atlas=await page.evaluate(async()=>{const r=await fetch('./assets/xiii-planches.html');return [r.status,(await r.text()).includes('Quatre propositions de tenues')];});assert.deepEqual(atlas,[200,true]);
+    const dossier=await page.evaluate(async()=>{const r=await fetch('./assets/De_fil_en_aiguille_MAJ_collection_XIIIe_V10.pdf');return [r.status,(await r.text()).startsWith('%PDF')];});assert.deepEqual(dossier,[200,true]);
     await page.locator('[data-medieval-model=braies]').click();
     await page.reload();
     await page.locator('#xiii-person option').nth(1).waitFor({state:'attached'});
