@@ -264,6 +264,115 @@ for(const female of [false,true])for(const sleeved of [false,true]){
   solve:v=>torso(v,sleeved,female)
  };
 }
+// Crown and nape are sewn in mirror pairs. The last two points on a
+// separate hood are its back and front attachment to the neckline.
+function hoodSide(v,base,cape=false){
+ const h=Math.max(v.arcade/2+3,cape?v.face/2+4:0),P=Math.max(v.depth+4,(v.head+3)/2);
+ const crown=curve([0,0],[.28*P,-2],[.76*P,-2],[P+5,0]);
+ const back=curve([P+5,0],[P+1,.32*h],[P,.72*h],[base,h]);
+ const pts=[...crown,...back.slice(1)],marks=[['Front',[0,0]],['Dos',[base,h]]];
+ const m=pts.slice(1).map(()=>1);
+ if(!cape){
+  pts.push([0,h]);m.push(1,2);
+  return piece('E · Demi-capuche',2,pts,m,marks);
+ }
+ const L=v.cape,s=L+3,x=Math.sqrt(s*s-L*L),b=1.2*L+6;
+ const hem=curve([base+x,h+L],[base*.72,h+L+2],[base*.28,h+L+2],[-x,h+L]);
+ const chin=[0,v.face/2+1];
+ pts.push(...hem,[0,h],chin);
+ m.push(1,...hem.slice(1).map(()=>2),1,1,2);
+ marks.push(['G',[0,h]],['M',chin]);
+ const side=piece('A · Capuche et pèlerine',2,pts,m,marks);
+ const gorePiece=gore('B · Godet devant et dos',2,s,b,1,2);
+ return finish([side,gorePiece],['Passage au cou '+nn(2*base)+' cm. Ouverture de visage '+nn(2*chin[1])+' cm. Les deux godets ont chacun une base de '+nn(b)+' cm. Vérifier la rotation de tête et égaliser le bas après suspension.'],
+  [match('Godet avant G',d(hem.at(-1),[0,h]),d(gorePiece.points[0],gorePiece.points[1])),
+  match('Godet arrière Dos',d(hem[0],[base,h]),d(gorePiece.points[0],gorePiece.points[2]))]);
+}
+drafts.chaperon={
+ fields:[head,neck,arcade,depth,F('face','Tour du visage, front puis sous le menton',38,85),shoulders,F('cape','Longueur de pèlerine depuis le cou',10,40,15)],
+ description:'Capuche à pointe courte prolongée par une pèlerine avec godets devant et dos.',
+ history:'Le chaperon de laine peut se porter sur une cale. Le volume de cette pèlerine et le choix de deux godets relèvent de la reconstitution.',
+ source:man,outfits:['travail','voyage','hiver'],
+ supplies:'Laine souple de 220 à 300 g/m² ou drap d’hiver de 300 à 450 g/m², fil assorti et toile de même épaisseur.',
+ margin:'Assemblage 1 cm · bord du visage et bas 2 cm. Patron non doublé.',
+ variant:'Pèlerine de travail de 15 cm ou version d’hiver de 25 cm. Mesurer par-dessus la coiffe portée dessous.',
+ steps:['Couper deux côtés en miroir et deux godets. Reporter Front, M, Dos et G sur la ligne de couture.',
+ 'Fermer les deux côtés du Front au repère Dos en passant par la pointe. Bâtir la couture sous le menton de M à G. Laisser le contour entre Front et M libre.',
+ 'Insérer un godet, pointe à G, puis le second, pointe à Dos. Coudre de la pointe vers le bas sans tirer sur le biais.',
+ 'Essayer capuche levée puis rabattue, vérifier la visibilité et la rotation de tête. Ajuster le bord du visage, égaliser le bas et faire deux replis de 1 cm.'],
+ photos:'Mesures sur cale, pointe, menton, insertion des deux godets, vue de profil et pèlerine rabattue.',
+ solve:v=>hoodSide(v,Math.max((v.head+5)/2,(v.neck+8)/2,v.shoulders*.6),true)
+};
+drafts.cale={
+ fields:[head,F('crown','Front à nuque par le sommet',26,60),F('ears','Oreille à oreille par le sommet',24,56),depth,
+ F('nape','Sous l’oreille au milieu de la nuque',6,25),F('chin','Oreille à oreille sous le menton',16,55)],
+ description:'Cale de lin à deux côtés symétriques et galon continu prolongé en liens.',
+ source:'https://rowantreeworkshop.com.au/mans-coif-12th-14th-centuries/2018/',
+ history:'La cale en deux parties est une reconstitution. Les fronces aux tempes et les petites pinces de nuque se règlent pendant l’essayage.',
+ supplies:'Lin écru 120 à 180 g/m², fil de lin et galon confectionné avec la bande du patron.',
+ margin:'Couture centrale et ourlet de nuque 1 cm. Bord du visage pris à cru dans le galon. Bande à couper au trait plein.',
+ variant:'Lin fin et couture rabattue ou fronces discrètes aux tempes.',
+ steps:['Mesurer les deux arcades distinctes et la profondeur. Couper les deux côtés en miroir. Marquer Front, Nuque et Oreille.',
+ 'Réunir les côtés du Front à la Nuque. Bâtir puis essayer sans épingles. Ajuster la nuque et le bord de l’oreille avant de rabattre la couture centrale.',
+ 'Finir le bas, d’une Oreille à l’autre par la Nuque, avec deux replis de 5 mm. Poser le milieu du galon au Front. Épingler à plat jusqu’aux oreilles, répartir les fronces si souhaité.',
+ 'Rentrer les longs bords du galon au centre puis plier en deux sur le tissu. Prolonger la couture sur les liens et rentrer les extrémités. Contrôler le nouage souple sous le menton.'],
+ photos:'Profil de la toile, couture centrale, ajustement de nuque, galon, attaches et cale sous le chaperon.',
+ solve(v){
+  const h=v.ears/2+1,N=v.nape+.5;
+  const arc=w=>curve([0,0],[w*.82,0],[w,.26*h],[w,h]);
+  const w=fit(a=>length(arc(a)),v.crown+1,Math.max(N+1,v.depth*.7,v.head*.24),Math.min(v.depth+10,v.head/2+2),'Arcades et profondeur incompatibles. Relever les mesures au ruban en suivant le crâne.');
+  const center=arc(w),edge=curve([w-N,h],[w-N,h*.72],[.6*(w-N),h*.3],[0,0]);
+  const ps=center.concat(edge.slice(0,-1)),m=[...center.map(()=>1),...edge.slice(1).map(()=>0)];
+  const side=piece('A · Côté de cale',2,ps,m,[['Front',[0,0]],['Nuque',[w,h]],['Oreille',[w-N,h]]]);
+  const tie=v.chin/2+15,total=2*(length(edge)+tie+1);
+  return finish([side,box('B · Galon et liens',1,4,total,0,[['Front',[0,total/2],[4,total/2]]])],
+   ['Galon de '+nn(total)+' cm dont deux liens libres de '+nn(tie)+' cm. Le repère Front du galon se place sur la couture centrale.'],
+   [match('Couture centrale front → nuque',length(center),v.crown+1),match('Ourlet de chaque demi-nuque',d(center.at(-1),edge[0]),N)]);
+ }
+};
+drafts['bonnet-sainte-brigitte']={
+ fields:[F('head','Tour à la naissance des cheveux',44,73),F('temples','Tempe à tempe derrière la coiffure',30,68)],
+ description:'Bonnet de lin à calotte arrondie, fente arrière, fronces et longue boucle croisée.',
+ source:'https://rowantreeworkshop.com.au/birgitte-cap-13th-15th-centuries/2018/',
+ history:'Le bonnet attribué à sainte Brigitte est associé au XIVᵉ siècle. Les représentations plus anciennes inspirent cette variante de travail. Sa coupe ne prétend pas reproduire la relique.',
+ supplies:'Lin fin 90 à 140 g/m², fil de lin, fil de bâti pour les fronces. Les bandes sont comprises dans le plan.',
+ margin:'1 cm sur la couture centrale et les bords de fente. Les bords froncés sont pris à cru dans la bordure. Bandes à couper au trait plein.',
+ variant:'Couture centrale simple ou décorée après l’essai. Ajuster la boucle avec la coiffure définitive.',
+ steps:['Couper deux côtés en miroir, une bordure et un lien. Reporter F à 7 cm du bas sur le dos et R à 7 cm du bas sur le devant.',
+ 'Assembler du Front à F en suivant l’arrondi, à 1 cm. Laisser les 7 derniers centimètres ouverts, replier et finir les deux bords de fente.',
+ 'Passer deux fils de fronces depuis chaque R jusqu’à la fente par le bas. Placer le milieu de la bordure au Front. Répartir les fronces pour loger chaque demi-bonnet sur la moitié de la bordure, extrémités rentrées de 1 cm.',
+ 'Envelopper les bords dans la bordure pliée en quatre et piquer. Former la boucle avec la bande de 3 cm repliée. Fixer un bout, croiser à la nuque, essayer sans serrer et régler le second bout avant de fermer.'],
+ photos:'Arrondi à plat, repères R et F, fente, fronces, pose de bordure et boucle croisée.',
+ solve(v){
+  const w=v.temples/2,h=(v.head-5)/2;
+  const arch=curve([w*.375,0],[w*.745,0],[w,h*.24],[w,h*.59]);
+  const corner=curve([3,h],[1,h],[0,h-1],[0,h-3]);
+  const ps=[[0,0],...arch,[w,h],...corner];
+  const m=ps.map((_,i)=>i<=arch.length?1:0);
+  const a=piece('A · Demi-bonnet',2,ps,m,[['Front',[0,0]],['F',[w,h-7]],['R',[0,h-7]]]);
+  const band=box('B · Bordure',1,4,v.head+2,0,[['Front',[0,(v.head+2)/2],[4,(v.head+2)/2]]]);
+  const loop=box('C · Boucle',1,3,2*v.head+20,0);
+  return finish([a,band,loop],['Fente arrière de 7 cm. Ramener chaque zone de fronces à '+nn(v.head/2-(h-7))+' cm entre R et le bas de la fente. Régler la boucle sur la personne.'],
+   [match('Fente libre',d([w,h-7],[w,h]),7),match('Bordure après rentrés',band.h-2,v.head)]);
+ }
+};
+drafts.gardecorps={
+ title:'Garde-corps à manches plissées',fields:upperFields(true,false,true),
+ description:'Vêtement de voyage à capuche montée et manches amples ouvertes sous le bras.',
+ history:'Les images médiévales montrent différentes façons de porter les manches. Nous proposons un montage d’atelier à six plis par manche, avec ouverture sous le bras. Cette coupe ne peut pas être attribuée à tous les paysans ou artisans du XIIIᵉ siècle.',
+ source:'https://citedantan.jimdofree.com/2019/05/15/le-garde-corps-xiiie-tutoriel-pas-%C3%A0-pas/',
+ supplies:'Drap de laine souple, fil solide, chutes de lin pour renforcer les ouvertures. Prévoir une toile de poids comparable.',
+ margin:'Assemblages et ouvertures de manches 1,5 cm · encolure et capuche 1 cm · visage 2 cm · bas et bouts de manches 3 cm.',
+ variant:'Manches pendantes ou bras passés dans les manches. Patron sans doublure. Régler la longueur des ouvertures avec le coude fléchi.',
+ steps:['Prendre les tours sur les couches prévues. Couper devant, dos, deux godets, deux manches et deux demi-capuches. Reporter les paires P et les arrêts F sur chaque manche.',
+ 'Piquer les épaules. Placer sur chaque manche trois plis de part et d’autre du milieu en réunissant les deux P consécutifs de chaque paire. Bâtir et fixer les plis avec deux rangs de maintien.',
+ 'Faire correspondre le milieu du haut de manche à la couture d’épaule et les extrémités aux repères U. Monter à plat. Coudre le dessous de manche de F au poignet uniquement. Finir séparément les deux bords libres, renforcer F et vérifier le passage du bras.',
+ 'Fermer les côtés de U à G, puis rapporter chaque godet depuis G vers le bas. Vérifier les ouvertures en portant le vêtement sur la cotte.',
+ 'Assembler le haut et le dos de la capuche du Front au Dos. Monter la base sur l’encolure en alignant le Dos au milieu dos et les deux bords libres au milieu devant. Finir le visage par deux replis de 1 cm.',
+ 'Essayer en tournant la tête et en levant les bras. Suspendre 24 à 48 h avant d’égaliser et d’ourler le bas et les manches.'],
+ photos:'Plis ouverts puis bâtis, épaules, arrêt F renforcé, capuche à plat, raccord d’encolure et bras passés par les ouvertures.',
+ solve:v=>torso(v,true,false,true)
+};
 root.Fil52XiiiDrafts=drafts;
 if(typeof module!=='undefined')module.exports=drafts;
 })(typeof window!=='undefined'?window:globalThis);

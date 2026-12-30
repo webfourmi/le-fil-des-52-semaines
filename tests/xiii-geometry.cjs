@@ -34,3 +34,16 @@ for(const slug of Object.keys(drafts).filter(k=>k.startsWith('surcot-'))){
 const trial=verify('surcot-homme-sans-manches',{...torso,start:32});
 assert(Math.abs(trial[2].points[1][1]-Math.sqrt(78**2-29**2))<.001);
 console.log('Quatre surcots · deux aisances, manches, emmanchures, godets et goussets OK');
+const coif={head:58,neck:38,depth:22,arcade:66,face:59,shoulders:42,crown:38,ears:36,nape:13,chin:35,temples:46,cape:15};
+for(const cape of [15,25]){
+ const p=verify('chaperon',{...coif,cape});
+ assert(Math.abs(p[1].points[1][1]-(cape===15?13.4164:21.4476))<.001);
+}
+verify('cale',coif);assert.throws(()=>drafts.cale.solve({...coif,crown:27,ears:53}),/Arcades/);
+const bonnet=verify('bonnet-sainte-brigitte',{...coif,head:57});
+assert(Math.abs(bonnet[0].w-24)<.01&&Math.abs(bonnet[0].h-27)<.01);
+const travel={...torso,...coif,slit:25,ease:36};
+const guard=verify('gardecorps',travel);assert.equal(guard[3].marks.filter(m=>m.label==='P').length,12);
+assert.throws(()=>drafts.gardecorps.solve({...travel,slit:52}),/ouverture/);
+assert.equal(Object.keys(drafts).length,12);
+console.log('Chaperon, cale, bonnet Sainte-Brigitte et garde-corps · essais géométriques OK');
