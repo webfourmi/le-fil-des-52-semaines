@@ -31,6 +31,12 @@ const engine=require('../assets/medieval-collection.js');
      await page.getByRole('button',{name:'Calculer le patron',exact:true}).click();
      await page.getByRole('heading',{name:'Patron de toile'}).waitFor();
      assert.equal(await page.locator('#xiii-output [data-format]').count(),2);
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'aperçu trop large '+model.slug+' '+width);
+     if(model.margin){
+      const links=page.locator('#xiii-output a[download]');
+      assert.equal(await links.count(),engine.calculate(model,example(model)).length);
+      assert((await links.first().getAttribute('href')).startsWith('data:image/svg+xml'));
+     }
      if(width===390)for(const format of ['A4','A0']){
        const [print]=await Promise.all([context.waitForEvent('page',{timeout:10000}),page.locator('[data-format='+format+']').click()]);
        await print.waitForLoadState('domcontentloaded');

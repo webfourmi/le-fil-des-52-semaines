@@ -19,6 +19,10 @@ for(const model of engine.models){
  assert.throws(()=>engine.calculate(model,{...v,[first.key]:first.max+1}));
  engine.calculate(model,{...v,[first.key]:(Number(v[first.key])+.1).toFixed(1).replace('.',',')});
  if(model.margin){
+  for(const p of parts){
+   assert(engine.vector(p).includes('width="'+(p.w+1)+'cm"'));
+   assert(engine.vector(p).includes(p.cut));
+  }
   const lay=engine.layout(parts,150);assert(!lay.error,model.slug);
   assert.equal(lay.copies.length,parts.reduce((s,p)=>s+p.q,0));
   for(const a of lay.copies){

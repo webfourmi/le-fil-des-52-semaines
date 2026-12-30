@@ -35,10 +35,19 @@ function outline(vertices,margins){
   return [tip];
  });
 }
+function intersects(points){
+ const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ for(let i=0;i<points.length;i++)for(let j=i+2;j<points.length;j++){
+  const a=points[i],b=points[i+1],c=points[j],d=points[(j+1)%points.length];
+  if(cross(a,b,c)*cross(a,b,d)<-1e-10&&cross(c,d,a)*cross(c,d,b)<-1e-10)return true;
+ }
+ return false;
+}
 function piece(name,q,points,m=1,marks=[],grain='vertical'){
  const margins=Array.isArray(m)?m:points.map(()=>m);
  check(margins.length===points.length,'Marges incomplètes.');
  const cut=outline(points,margins);
+ check(!intersects(points)&&!intersects(cut),name+' · ces mesures font se croiser les marges. Vérifie les proportions avant la coupe.');
  const box=cut.concat(points),xs=box.map(p=>p[0]),ys=box.map(p=>p[1]);
  const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;
  const shift=p=>[p[0]-x,p[1]-y];
@@ -184,12 +193,15 @@ function torso(v,sleeved,female,guard=false){
  check(J>side+1&&J<H-5,'Place le départ des godets à plus de '+nn(side+1)+' cm de l’épaule et au moins 5 cm au-dessus du bas.');
  const shoulder=sleeved?W/2:v.shoulders/2;
  check(sleeved||W>=v.shoulders+2,'La carrure dépasse le panneau. Vérifie les mesures prises sur la cotte.');
- const span=fit(a=>length(neckline(a,a*.84))+length(neckline(a,a*.28)),v.head+3,4,19,'Vérifie le tour de tête.');
+ // The radius at an ellipse end is depth²/span. Keep it greater than
+ // the seam allowance to avoid a loop in a shallow back neckline.
+ const backDepth=a=>Math.max(.28*a,Math.sqrt(1.35*a));
+ const span=fit(a=>length(neckline(a,a*.84))+length(neckline(a,backDepth(a))),v.head+3,4,19,'Vérifie le tour de tête.');
  check(shoulder-span>4,'Épaule trop étroite à côté de l’encolure. Vérifie la carrure.');
  const parts=[],pairs=[],notes=['Panneau fini '+nn(W)+' cm. Tour de bas avant égalisation '+nn(v.hem)+' cm. Godets de '+nn(b)+' cm à la base.'];
  let collar=0,frontArm;
  for(const front of [true,false]){
-  const neckPts=neckline(span,span*(front?.84:.28));collar+=length(neckPts);
+  const neckPts=neckline(span,front ? span*.84 : backDepth(span));collar+=length(neckPts);
   const pts=[[-shoulder,0]],m=[];
   const join=(p,margin)=>{pts.push(p);m.push(margin);};
   neckPts.forEach((p,i)=>join(p,i===0?1.5:1));
@@ -321,7 +333,7 @@ drafts.cale={
   const h=v.ears/2+1,N=v.nape+.5;
   const arc=w=>curve([0,0],[w*.82,0],[w,.26*h],[w,h]);
   const w=fit(a=>length(arc(a)),v.crown+1,Math.max(N+1,v.depth*.7,v.head*.24),Math.min(v.depth+10,v.head/2+2),'Arcades et profondeur incompatibles. Relever les mesures au ruban en suivant le crâne.');
-  const center=arc(w),edge=curve([w-N,h],[w-N,h*.72],[.6*(w-N),h*.3],[0,0]);
+  const center=arc(w),edge=curve([w-N,h],[w-N,h*.72],[1,h*.5],[0,0]);
   const ps=center.concat(edge.slice(0,-1)),m=[...center.map(()=>1),...edge.slice(1).map(()=>0)];
   const side=piece('A · Côté de cale',2,ps,m,[['Front',[0,0]],['Nuque',[w,h]],['Oreille',[w-N,h]]]);
   const tie=v.chin/2+15,total=2*(length(edge)+tie+1);

@@ -47,3 +47,31 @@ const guard=verify('gardecorps',travel);assert.equal(guard[3].marks.filter(m=>m.
 assert.throws(()=>drafts.gardecorps.solve({...travel,slit:52}),/ouverture/);
 assert.equal(Object.keys(drafts).length,12);
 console.log('Chaperon, cale, bonnet Sainte-Brigitte et garde-corps · essais géométriques OK');
+// Sweep the printed contours independently of the unrounded geometry.
+// The multipliers exercise limits and are not a grading system.
+const engine=require('../assets/medieval-collection.js');
+const example=require('./xiii-fixtures.cjs');
+function simple(points){
+ const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ for(let i=0;i<points.length;i++)for(let j=i+2;j<points.length;j++){
+  const a=points[i],b=points[i+1],c=points[j],d=points[(j+1)%points.length];
+  if(cross(a,b,c)*cross(a,b,d)<-1e-10&&cross(c,d,a)*cross(c,d,b)<-1e-10)return false;
+ }
+ return true;
+}
+let count=0;
+for(const m of engine.models.filter(m=>m.margin)){
+ for(const k of [.83,.9,1,1.08,1.22]){
+  const values=example(m);
+  for(const f of m.fields)if(!['stretch','ease','cape'].includes(f.key))values[f.key]=Number((values[f.key]*k).toFixed(1));
+  const parts=engine.calculate(m,values);
+  for(const p of parts)for(const path of [p.cut,p.seam]){
+   const coords=path.slice(1,-2).split(' L').map(pt=>pt.trim().split(' ').map(Number));
+   assert(coords.every(pt=>pt.length===2&&pt.every(Number.isFinite)));
+   assert(simple(coords),m.slug+' · '+p.name+' · '+k);
+  }
+  count++;
+ }
+}
+assert.equal(count,60);
+console.log('60 essais de dimensions, aucun croisement des contours imprimés.');
