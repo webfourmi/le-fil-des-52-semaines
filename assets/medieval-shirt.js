@@ -203,9 +203,13 @@
       <li>Essaie la cotte sur une chemise. Vérifie la marche, l’aisance et le passage des mains. Laisse pendre le vêtement, puis égalise le bas avant d’ourler.</li>`
         : '<li>Vérifie l’aisance en levant les bras et le passage des mains. Termine les poignets et le bas par un ourlet.</li>'}</ol>
       <p>Modèle pilote à essayer dans une toile avant de couper le tissu final. Le dessin s’inspire des constructions géométriques de la période.</p></section>
+      ${pattern.metricHtml?'<section class="sheet"><h1>Taille et métrage</h1><p>'+text(pattern.gradeLabel)+'</p>'+pattern.metricHtml+'</section>':''}
       ${tiles.join('')}</body></html>`;
   }
 
+  function metricParts(pattern){
+    return Object.values(pattern.positions).map(p=>({name:p.name,q:p.count,w:p.w/10,h:p.h/10,cut:p.cut,seam:p.sew,transform:'scale(.1)'}));
+  }
   async function mount(container, profile, garment = 'shirt') {
     const model = models[garment];
     const isCotte = garment === 'cotte';
@@ -216,6 +220,8 @@
     if (!people.length) { container.innerHTML = '<p role="status">Crée d’abord une fiche dans Mes mensurations, puis reviens calculer ton patron.</p><button type="button" class="secondary" data-page="measurements">Ouvrir Mes fiches</button>'; return; }
     container.innerHTML = `<form class="supply-form" novalidate>
       <label>Personne<select name="person">${people.map(row => `<option value="${text(row.id)}">${text(row.name)}</option>`).join('')}</select></label>
+      ${root.Fil52XiiiGrading.selector}
+      ${root.Fil52XiiiGrading.fabricInputs}
       <label>Aisance minimale du corps<select name="ease">${model.ease.map((value, index) => `<option value="${value}" ${index === 1 ? "selected" : ""}>${value} cm</option>`).join("")}</select></label>
       <label>Longueur finie souhaitée (cm)<input name="length" type="text" inputmode="decimal" autocomplete="off" placeholder="Valeur de la fiche" aria-describedby="shirt-length-hint"></label>
       <p class="small supply-wide" id="shirt-length-hint">Longueur de ${model.minLength} à 150 cm. Laisse vide pour utiliser la valeur de la fiche.</p>
@@ -238,8 +244,16 @@
       const person = people.find(row => String(row.id) === data.get('person'));
       lengthInput.placeholder = person?.values?.finishedLength ?? 'À renseigner';
       try {
-        const measures = resolveMeasures(person, data.get('length'));
-        pattern = calculate(measures, Object.fromEntries(['ease', 'margin', 'slit', 'fullness'].map(key => [key, Number(data.get(key))])), garment);
+        const baseMeasures = resolveMeasures(person, data.get('length'));
+        const grading=root.Fil52XiiiGrading;
+        const options=Object.fromEntries(['ease','margin','slit','fullness'].map(key=>[key,Number(data.get(key))]));
+        calculate(baseMeasures,options,garment);
+        const measures=grading.grade(baseMeasures,data.get('grade'));
+        pattern = calculate(measures,options,garment);
+        const settings=grading.settings(Object.fromEntries(data));
+        const cutPattern=pattern.margin===0?calculate(measures,{...options,margin:1},garment):pattern;
+        pattern.metricHtml=root.Fil52MedievalCollection.metrage(metricParts(cutPattern),{slug:garment},settings);
+        pattern.gradeLabel=grading.label(data.get('grade'))+(pattern.margin===0?' · métrage avec 1 cm de marge ajoutée pour estimation.':'');
       } catch (error) {
         status.textContent = error.message + ' Vérifie la longueur et les valeurs dans Mes mensurations.';
         return;
@@ -248,7 +262,7 @@
       result.innerHTML = `<section class="section"><h2>Aperçu avant impression</h2>
         <p>Tour fini ${cm(pattern.body * 2)} · manche depuis l’épaule tombante ${cm(pattern.sleeve)} · longueur ${cm(pattern.length)}${isCotte ? ` · tour au bas ${cm(pattern.body * 2 + pattern.fullness * 20)}` : ""}.</p>
         <div class="shirt-pieces">${Object.values(pattern.positions).map(piece => `<figure>${diagram(piece, -3, -3, piece.w+6, piece.h+6)}<figcaption>${piece.name} · ${cm(piece.w)} × ${cm(piece.h)} · couper ${piece.count}</figcaption></figure>`).join('')}</div>
-        <p>Patron pilote. Vérifie l’aisance, l’encolure et le passage des mains sur une toile avant la coupe finale.</p>
+        <p>${text(pattern.gradeLabel)}</p>${pattern.metricHtml}<p>Projet en cours d’écriture. Vérifie l’aisance, l’encolure et le passage des mains sur une toile avant la coupe finale.</p>
         <div class="actions"><button type="button" class="secondary" data-shirt-print="A4">Imprimer ou PDF A4</button><button type="button" class="secondary" data-shirt-print="A0">Imprimer ou PDF A0</button></div>
       </section>`;
     }
@@ -273,5 +287,5 @@
     update();
   }
 
-  root.Fil52MedievalShirt = { calculate, printable, mount, resolveMeasures };
+  root.Fil52MedievalShirt = { calculate, printable, mount, resolveMeasures, metricParts, diagram };
 })(globalThis);

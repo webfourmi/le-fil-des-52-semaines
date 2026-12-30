@@ -108,6 +108,13 @@ async function main() {
     await page.getByLabel('Longueur finie souhaitée (cm)', { exact: true }).fill(length);
     await page.getByRole('button', { name: 'Calculer le patron' }).click();
     await page.getByText(new RegExp('longueur ' + length + ' cm')).waitFor();
+    for(const size of ['M','L','XL']){
+      await page.locator('select[name=grade]').selectOption(size);
+      await page.getByText(size+' · référence L personnelle',{exact:true}).waitFor();
+      await page.getByRole('heading',{name:'Métrage estimatif'}).waitFor();
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+    }
+    await page.locator('select[name=grade]').selectOption('custom');
     for (const [format, width, height] of [['A4', 210, 297], ['A0', 841, 1189]]) {
       const pending = page.context().waitForEvent('page');
       await page.locator('[data-shirt-print="' + format + '"]').click();
@@ -118,7 +125,7 @@ async function main() {
         await print.getByText(/Épingle la pointe de chaque godet/).waitFor();
       }
       const pages = await print.locator('.sheet').count();
-      assert(format === 'A4' ? pages > 6 : pages === (cotteMode ? 6 : 5));
+      assert(format === 'A4' ? pages > 6 : pages === (cotteMode ? 7 : 6));
       assert(await print.locator('.sheet').evaluateAll(sheets => sheets.every(sheet => sheet.scrollHeight <= sheet.clientHeight + 1)));
       const square = await print.locator('.test').boundingBox();
       assert(Math.abs(square.width * 25.4 / 96 - 50) < 0.1);
