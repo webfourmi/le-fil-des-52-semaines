@@ -3,7 +3,7 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.7.4';
+const APP_BUILD='1.7.5';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
 let pendingRelease='';
@@ -23,7 +23,7 @@ const updateUI=()=>{
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={"version":"1.7.4","date":"2027-01-01","title":"Navigation et reprise des projets","changes":["Accueil : Mon atelier et Mes mensurations côte à côte, accès Histoires à coudre.","Histoires à coudre : derniers articles validés de voyage et d’histoire, titres mieux alignés.","Projets bonus : favoris, filtres Noël, Halloween, Pâques et Divers, dernier projet consulté prioritaire.","Reprise des consultations par rubrique et profil, mémorisée sur l’appareil. Données et contenus existants conservés."]};
+const FALLBACK_RELEASE={"version":"1.7.5","date":"2027-01-01","title":"Voyage Hawaï · Quilt appliqué et point invisible","changes":["Article Hawaï validé, planche historique illustrée et références des musées.","Les quatre coins du Pacifique : atelier en cours d’écriture, planche pas à pas et patron PDF A4 à taille réelle.","Couture → Techniques : nouvelle fiche Point d’appliqué invisible, illustrée et expliquée, accessible directement depuis le projet.","Nouveaux contenus accessibles hors connexion après installation ; favoris, données personnelles et suivi conservés."]};
 let latestNotes=FALLBACK_RELEASE;
 const freshUrl=path=>navigator.onLine?path+'?check='+Date.now():path;
 async function loadReleaseNotes(fresh=false){
