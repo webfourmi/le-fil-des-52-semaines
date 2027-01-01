@@ -3,7 +3,7 @@
 'use strict';
 let deferred=null, worker=null, waiting=null, updateAccepted=false;
 let previouslyControlled=false;
-const APP_BUILD='1.7.6';
+const APP_BUILD='1.7.7';
 const compareVersions=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const diff=(x[i]||0)-(y[i]||0);if(diff)return diff}return 0};
 const el=id=>document.getElementById(id);
 let pendingRelease='';
@@ -23,7 +23,7 @@ const updateUI=()=>{
  const version=el('pwa-version');if(version)version.textContent='Version de l’application : '+APP_BUILD;
 };
 /* Notes de version, consultables même sans nouvelle installation. */
-const FALLBACK_RELEASE={"version":"1.7.6","date":"2027-01-01","title":"Couture 06 · Pochon à coulisse","changes":["Cours 6 validé : réalisation du pochon à coulisse terminée.","Six photos réelles intégrées au tutoriel pas à pas, agrandissables en définition originale.","Variante avec rubans de récupération et tissu décoré, sans modification du patron d’origine.","Photos disponibles hors connexion après installation ; suivi personnel et favoris conservés."]};
+const FALLBACK_RELEASE={"version":"1.7.7","date":"2027-01-01","title":"Couture 06 · Les coulisses et les rubans","changes":["Deux planches aquarellées validées : confection des coulisses (étape 5) et passage des deux rubans (étape 7).","Correction des repères de montage : laisser 5 cm libres en haut des côtés, replier 1 cm puis 2 cm, piquer à 2 mm du bord inférieur du repli.","Trajet détaillé des deux cordons en sens opposés ; six photos réelles et patron conservés.","Planches agrandissables et accessibles hors connexion après installation."]};
 let latestNotes=FALLBACK_RELEASE;
 const freshUrl=path=>navigator.onLine?path+'?check='+Date.now():path;
 async function loadReleaseNotes(fresh=false){

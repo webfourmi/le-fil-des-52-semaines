@@ -1,6 +1,17 @@
 {
-  "current": "1.7.6",
+  "current": "1.7.7",
   "releases": [
+    {
+      "version": "1.7.7",
+      "date": "2027-01-01",
+      "title": "Couture 06 · Les coulisses et les rubans",
+      "changes": [
+        "Deux planches aquarellées validées : confection des coulisses (étape 5) et passage des deux rubans (étape 7).",
+        "Correction des repères de montage : laisser 5 cm libres en haut des côtés, replier 1 cm puis 2 cm, piquer à 2 mm du bord inférieur du repli.",
+        "Trajet détaillé des deux cordons en sens opposés ; six photos réelles et patron conservés.",
+        "Planches agrandissables et accessibles hors connexion après installation."
+      ]
+    },
     {
       "version": "1.7.6",
       "date": "2027-01-01",

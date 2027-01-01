@@ -122,6 +122,14 @@ photosCoursSix.forEach(([i,file,role,caption,alt])=>{
  const src='./assets/cours-06/'+file+'.webp';
  lessons[6][i]={id:'week-6-'+(i+1),role,caption,image:{src,full:src,alt,width:1152,height:1536}};
 });
+// Planches pédagogiques validées du cours 6 ; agrandissement identique aux photos.
+for(const [i,file,caption,alt] of [
+ [7,'coudre-les-coulisses','Planche aquarellée : préparer les côtés, effectuer les deux replis et coudre séparément les tunnels.','Quatre vignettes montrant les 5 cm libres, le repli de 1 cm, celui de 2 cm et la piqûre à 2 mm du bord inférieur.'],
+ [8,'trajet-des-rubans','Planche aquarellée : les deux rubans suivent des trajets opposés. Laisser le premier en place pendant le passage du second.','Quatre vignettes montrant les deux coulisses, le ruban rouge entrant à gauche et revenant à gauche, le ruban bleu entrant à droite et revenant à droite, et le pochon fermé.']
+]){
+ const src='./assets/cours-06/'+file+'.webp';
+ lessons[6][i]={id:'week-6-planche-'+i,role:'Schéma',caption,image:{src,full:src,alt,width:1024,height:1536}};
+}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Les chemins locaux garantissent la compatibilité GitHub Pages et le cache PWA.
 function source(src){return typeof src==='string' && /^\.\/assets\/[a-zA-Z0-9_./-]+\.(webp|avif|png|jpe?g)$/.test(src) && !src.includes('..')?src:'';}
@@ -169,7 +177,7 @@ function renderSewingStep4(stepIndex){
  return ([[0],[],[],[1],[2],[3],[6,4]][stepIndex]||[]).map(i=>renderInlinePhoto(4,i)).join('');
 }
 function renderSewingStep6(stepIndex){
- return ([[0],[],[1,2],[],[],[],[],[3],[4,6]][stepIndex]||[]).map(i=>renderInlinePhoto(6,i)).join('');
+ return ([[0],[],[1,2],[],[7],[],[8],[3],[4,6]][stepIndex]||[]).map(i=>renderInlinePhoto(6,i)).join('');
 }
 root.Fil52LessonPhotos={lessons,render,renderPatchwork:w=>render(w,true),renderInlinePhoto,renderSewingStep2,renderSewingStep3,renderSewingStep4,renderSewingStep6};
 })(globalThis);
