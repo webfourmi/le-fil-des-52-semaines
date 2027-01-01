@@ -1,6 +1,17 @@
 {
-  "current": "1.7.3",
+  "current": "1.7.4",
   "releases": [
+    {
+      "version": "1.7.4",
+      "date": "2027-01-01",
+      "title": "Navigation et reprise des projets",
+      "changes": [
+        "Accueil : Mon atelier et Mes mensurations côte à côte, accès Histoires à coudre.",
+        "Histoires à coudre : derniers articles validés de voyage et d’histoire, titres mieux alignés.",
+        "Projets bonus : favoris, filtres Noël, Halloween, Pâques et Divers, dernier projet consulté prioritaire.",
+        "Reprise des consultations par rubrique et profil, mémorisée sur l’appareil. Données et contenus existants conservés."
+      ]
+    },
     {
       "version": "1.7.3",
       "date": "2026-12-30",
