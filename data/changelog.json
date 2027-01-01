@@ -1,6 +1,17 @@
 {
-  "current": "1.7.5",
+  "current": "1.7.6",
   "releases": [
+    {
+      "version": "1.7.6",
+      "date": "2027-01-01",
+      "title": "Couture 06 · Pochon à coulisse",
+      "changes": [
+        "Cours 6 validé : réalisation du pochon à coulisse terminée.",
+        "Six photos réelles intégrées au tutoriel pas à pas, agrandissables en définition originale.",
+        "Variante avec rubans de récupération et tissu décoré, sans modification du patron d’origine.",
+        "Photos disponibles hors connexion après installation ; suivi personnel et favoris conservés."
+      ]
+    },
     {
       "version": "1.7.5",
       "date": "2027-01-01",

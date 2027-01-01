@@ -73,12 +73,61 @@ photosCoursQuatre.forEach(([i,file,role,caption,alt,width,height])=>{
  const src='./assets/cours-04/'+file+'.webp';
  lessons[4][i]={id:'week-4-'+(i+1),role,caption,image:{src,full:src,alt,width,height}};
 });
+// Cours 6 : photographies personnelles originales, non réencodées (1152 × 1536).
+const photosCoursSix=[
+  [
+    0,
+    23759,
+    "Découpe",
+    "Deux pièces de tissu bleu pétrole, l’une décorée d’un camée et de strass, l’autre unie.",
+    "Deux pièces découpées de tissu bleu pétrole, dont une ornée d’un camée"
+  ],
+  [
+    1,
+    23760,
+    "Assemblage",
+    "Superposer les deux pièces endroit contre endroit et maintenir les bords avec des pinces.",
+    "Deux morceaux superposés maintenus par des pinces de couture"
+  ],
+  [
+    2,
+    23761,
+    "Piqûre",
+    "Coutures visibles sur l’envers du pochon photographié ; prévoir les ouvertures de coulisse selon les indications du tutoriel.",
+    "Vue de l’envers du tissu et de la piqûre du contour"
+  ],
+  [
+    3,
+    23763,
+    "Rubans",
+    "Le pochon retourné : sur cette variante, les rubans passent dans la coulisse et ressortent sur les côtés.",
+    "Pochon décoré sur l’endroit avec ruban rose et coulisse visible"
+  ],
+  [
+    4,
+    23768,
+    "Fermeture",
+    "Tirer sur les rubans de chaque côté pour froncer le haut du pochon.",
+    "Pochon bleu froncé par deux rubans roses"
+  ],
+  [
+    6,
+    23769,
+    "Résultat final",
+    "Le pochon terminé, les rubans noués et le motif décoratif visible.",
+    "Pochon bleu au camée et aux strass, fermé par des rubans noués"
+  ]
+];
+photosCoursSix.forEach(([i,file,role,caption,alt])=>{
+ const src='./assets/cours-06/'+file+'.webp';
+ lessons[6][i]={id:'week-6-'+(i+1),role,caption,image:{src,full:src,alt,width:1152,height:1536}};
+});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Les chemins locaux garantissent la compatibilité GitHub Pages et le cache PWA.
 function source(src){return typeof src==='string' && /^\.\/assets\/[a-zA-Z0-9_./-]+\.(webp|avif|png|jpe?g)$/.test(src) && !src.includes('..')?src:'';}
 function render(w,patchwork=false){
  const all=lessons[w];if(!all)return '';
- const indices=patchwork?[5]:(w===2?[0,1,2,3,4,6]:w===4?[0,1,2,3,6,4]:[0,1,2,3,4]),slots=indices.map(i=>all[i]).filter(Boolean),title=patchwork?'Photos du patchwork':'Photos du cours couture';
+ const indices=patchwork?[5]:(w===2?[0,1,2,3,4,6]:w===4?[0,1,2,3,6,4]:w===6?[0,1,2,3,4,6]:[0,1,2,3,4]),slots=indices.map(i=>all[i]).filter(Boolean),title=patchwork?'Photos du patchwork':'Photos du cours couture';
  return '<section class="card section lesson-gallery '+(patchwork?'patchwork-photo-gallery':'sewing-photo-gallery')+'" aria-label="'+title+', projet n° '+w+'"><h3>'+title+'</h3><p class="small">'+(patchwork?'Le carré terminé, avant son assemblage dans la couverture.':'Le matériel, les étapes clés et le résultat du projet couture.')+(slots.some(slot=>slot.image)?' Voici les vraies photos de cet ouvrage, dans l’ordre des étapes.':' Les vraies photos seront ajoutées prochainement.')+'</p><div class="lesson-photo-grid">'+slots.map((slot,i)=>{
  const img=slot.image,src=source(img?.src);
  const media=src?'<button type="button" class="lesson-photo-open" data-lesson-photo="'+w+':'+indices[i]+'" aria-label="'+esc('Agrandir : '+slot.caption)+'"><img loading="lazy" decoding="async" src="'+esc(src)+'" alt="'+esc(img.alt||slot.caption)+'"'+(Number.isInteger(img.width)&&img.width>0?' width="'+img.width+'"':'')+(Number.isInteger(img.height)&&img.height>0?' height="'+img.height+'"':'')+'></button>':'<div class="lesson-photo-empty">Photo à venir</div>';
@@ -119,5 +168,8 @@ function renderSewingStep3(stepIndex){
 function renderSewingStep4(stepIndex){
  return ([[0],[],[],[1],[2],[3],[6,4]][stepIndex]||[]).map(i=>renderInlinePhoto(4,i)).join('');
 }
-root.Fil52LessonPhotos={lessons,render,renderPatchwork:w=>render(w,true),renderInlinePhoto,renderSewingStep2,renderSewingStep3,renderSewingStep4};
+function renderSewingStep6(stepIndex){
+ return ([[0],[],[1,2],[],[],[],[],[3],[4,6]][stepIndex]||[]).map(i=>renderInlinePhoto(6,i)).join('');
+}
+root.Fil52LessonPhotos={lessons,render,renderPatchwork:w=>render(w,true),renderInlinePhoto,renderSewingStep2,renderSewingStep3,renderSewingStep4,renderSewingStep6};
 })(globalThis);

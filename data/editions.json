@@ -11,7 +11,8 @@
       1,
       2,
       3,
-      4
+      4,
+      6
     ],
     "patchwork": [
       0,
@@ -487,7 +488,7 @@
     },
     "6": {
       "title": "Pochon à coulisse",
-      "intro": "Le premier petit sac : travailler les coutures latérales, une coulisse et deux cordons en coton.",
+      "intro": "Le premier petit sac : travailler les coutures latérales, une coulisse et deux cordons en coton. Les photos présentent une variante décorée, fermée par des rubans de récupération ; les cotes ci-dessous restent celles du modèle de base.",
       "duration": "1 h 30 à 2 h (couture + bloc)",
       "technique": "Coulisse, piqûre de montage, cordons opposés",
       "reuse": "Chutes suffisamment grandes de drap de coton ou vieille chemise",
@@ -518,7 +519,7 @@
         },
         {
           "title": "Assembler les côtés et le fond",
-          "detail": "Placez les pièces endroit contre endroit. Piquez à 1 cm sur les deux côtés en commençant 3 cm sous le bord supérieur, puis sur le fond. Consolidez le haut des coutures."
+          "detail": "Placez les pièces endroit contre endroit. Piquez à 1 cm sur les deux côtés en commençant 3 cm sous le bord supérieur, puis sur le fond. Consolidez le haut des coutures. Maintenez les pièces avec des pinces si nécessaire."
         },
         {
           "title": "Repasser les coutures",
@@ -538,14 +539,14 @@
         },
         {
           "title": "Passer le second cordon",
-          "detail": "Passez le deuxième cordon dans le sens opposé, en ressortant ses extrémités de l’autre côté du pochon. Nouez et vérifiez la symétrie."
+          "detail": "Passez le deuxième cordon dans le sens opposé, en ressortant ses extrémités de l’autre côté du pochon. Nouez et vérifiez la symétrie. Un ruban plat peut remplacer chaque cordon : vérifiez qu’il coulisse librement et ne se vrille pas."
         },
         {
           "title": "Tester la fermeture",
-          "detail": "Tirez doucement sur les deux paires d’extrémités : le haut doit se froncer sans blocage ni déchirure. Ajustez la longueur des cordons si nécessaire."
+          "detail": "Tirez doucement sur les deux paires d’extrémités : le haut doit se froncer sans blocage ni déchirure. Ajustez la longueur des cordons si nécessaire. Si vous employez des rubans, nouez les extrémités de chaque côté pour éviter qu’elles ne rentrent dans la coulisse."
         }
       ],
-      "bonus": "Créer une étiquette textile cousue sur une face avant le montage, avec des chutes de ton damier précédent.",
+      "bonus": "Créer une étiquette textile cousue sur une face avant le montage, avec des chutes de ton damier précédent. Variante : réutiliser un tissu décoré et deux rubans plats, en adaptant la largeur de la coulisse à celle des rubans. Pour un tissu extensible, choisir une aiguille et un point adaptés après un essai sur une chute.",
       "mistakes": [
         [
           "Cordon bloqué",
@@ -599,6 +600,6 @@
       ]
     }
   },
-  "appRelease": "1.7.3",
-  "appReleaseNotes": "Histoire nº 06 : Barthélemy Thimonnier et la machine à coudre, trois photographies documentaires, chronologie et exercice."
+  "appRelease": "1.7.6",
+  "appReleaseNotes": "Cours 6 validé : réalisation du pochon à coulisse terminée. Six photos réelles intégrées au tutoriel pas à pas, agrandissables en définition originale. Variante avec rubans de récupération et tissu décoré, sans modification du patron d’origine. Photos disponibles hors connexion après installation ; suivi personnel et favoris conservés."
 }
