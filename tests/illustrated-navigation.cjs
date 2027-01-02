@@ -1,13 +1,13 @@
 'use strict';
+const {mobilePages,desktopPages}=require('./current-ui.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const base='http://127.0.0.1:8765/';
-const six=['home','learn','quilt','world','journal','print'];
-const eight=[...six,'backup','personal'];
+
 const assets={
 home:'nav-home-simple.svg',learn:'nav-sewing-simple.svg',quilt:'nav-patch-simple.svg',
 world:'nav-world.svg',journal:'nav-journal.svg',print:'nav-print.svg',
-backup:'nav-backup.svg',personal:'nav-personal.svg'
+backup:'nav-backup.svg',embroidery:'nav-embroidery.svg',crochet:'nav-crochet.svg',supply:'nav-mercerie.svg'
 };
 async function verifyMenu(page,id,keys){
  const buttons=page.locator(id+' button');
@@ -31,13 +31,20 @@ async function main(){
    await page.goto(base,{waitUntil:'domcontentloaded'});
    await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();
    const isMobile=width<=850;
-   await verifyMenu(page,isMobile?'#bottomnav':'#nav',isMobile?six:eight);
+   await verifyMenu(page,isMobile?'#bottomnav':'#nav',isMobile?mobilePages:desktopPages);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow at '+width);
    if(isMobile){
     const buttons=page.locator('#bottomnav button');
     const positions=await buttons.evaluateAll(bs=>bs.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}}));
-    assert.equal(positions.length,6);
-    assert.ok(positions.every(p=>p.left>=-1&&p.right<=width+1&&p.width>=45),'icons should fit: '+JSON.stringify(positions));
+    assert.equal(positions.length,mobilePages.length);
+    assert.ok(positions.every(p=>p.width>=45),'Chaque cible reste assez large');
+    const bar=page.locator('#bottomnav');
+    assert.ok(await bar.evaluate(e=>e.scrollWidth>e.clientWidth&&getComputedStyle(e).overflowX==='auto'),'Barre défilante indépendante');
+    // Les huit accès doivent être réellement atteignables par défilement, sans agrandir la page.
+    for(const button of await buttons.all()){
+     await button.scrollIntoViewIfNeeded();
+     assert.ok(await button.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1}),'Accès hors de la zone visible après défilement');
+    }
     for(let i=1;i<positions.length;i++)assert.ok(positions[i].left>=positions[i-1].right-1);
    }
    const menu=isMobile?'#bottomnav':'#nav';
@@ -53,13 +60,13 @@ async function main(){
    await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,{timeout:15000});
    await ctx.setOffline(true);
    await page.reload({waitUntil:'domcontentloaded'});
-   await verifyMenu(page,menu,isMobile?six:eight);
+   await verifyMenu(page,menu,isMobile?mobilePages:desktopPages);
    await page.locator(menu+' [data-page="quilt"]').click();
    await page.getByRole('heading',{name:'Mes cours de patchwork'}).waitFor();
    await ctx.setOffline(false);
    assert.deepEqual(errors,[],errors.join('; '));
    await ctx.close();
-   console.log('OK : navigation illustrée, six accès mobile, huit ordinateur, hors connexion à '+width+' px');
+   console.log('OK : navigation illustrée, huit accès mobile, dix ordinateur, hors connexion à '+width+' px');
   }
  }finally{await browser.close()}
 }

@@ -1,4 +1,5 @@
 'use strict';
+const {mobilePages,desktopPages}=require('./current-ui.cjs');
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const fs=require('node:fs/promises');
@@ -16,20 +17,21 @@ async function main(){
    const theme=await page.evaluate(()=>({
      loaded:[...document.styleSheets].some(s=>s.href?.includes('romantic-theme.css')),
      paper:getComputedStyle(document.documentElement).getPropertyValue('--paper').trim(),
-     button:getComputedStyle(document.querySelector('.home-course')).borderRadius,
+     button:getComputedStyle(document.querySelector('.feature-sew')).borderRadius,
      stitch:getComputedStyle(document.querySelector('.pwa-panel')).borderTopStyle,
-     flowers:getComputedStyle(document.querySelector('.hero-copy'),'::before').backgroundImage
+     hero:getComputedStyle(document.querySelector('.fil-home .hero-visual')).backgroundImage
    }));
    must(theme.loaded,'La feuille de style V1.1 doit être chargée.');
    assert.equal(theme.paper.toLowerCase(),'#f7f0e7');
    must(theme.stitch==='dashed','Bordure cousue du volet installation');
-   must(theme.flowers.includes('romantic-botanical.svg'),'Fleurs dans le bandeau');
-   for(const path of ['romantic-theme.css','romantic-botanical.svg','nav-history.svg']){
+   must(theme.hero.includes('atelier.webp'),'Photo de couverture du nouvel accueil');
+   must(parseFloat(theme.button)>0,'Carte arrondie');
+   for(const path of ['romantic-theme.css','romantic-botanical.svg','nav-history.svg','atelier.webp']){
     const res=await page.request.get(url+'assets/'+path);assert.equal(res.status(),200,'Fichier manquant : '+path);
    }
    await page.screenshot({path:'tests/screenshots/v11-accueil-'+width+'.png',fullPage:width===390});
    const nav=width<=850?'#bottomnav':'#nav';
-   assert.equal(await page.locator(nav+' .nav-art').count(),width<=850?6:8);
+   assert.equal(await page.locator(nav+' .nav-art').count(),width<=850?mobilePages.length:desktopPages.length);
    await page.locator(nav+' [data-page="learn"]').click();
    await page.getByRole('heading',{name:'Mes cours'}).waitFor();
    must(await page.locator('.weektop').count()===1,'Entête du cours conservé');
@@ -39,9 +41,9 @@ async function main(){
    must(await page.locator('.quilt .block').count()===56,'56 cases de couverture préservées');
    if(width===390)await page.screenshot({path:'tests/screenshots/v11-patchwork-mobile.png',fullPage:false});
    await page.locator(nav+' [data-page="world"]').click();
-   await page.locator('.culture-tab img').first().waitFor();
-   assert.equal(await page.locator('.culture-tab img').count(),2);
-   for(const im of await page.locator('.culture-tab img').all()){
+   await page.locator('[data-culture-tab] img').first().waitFor();
+   assert.equal(await page.locator('[data-culture-tab] img').count(),2);
+   for(const im of await page.locator('[data-culture-tab] img').all()){
     must(await im.evaluate(e=>e.complete&&e.naturalWidth>0),'Bouton culturel illustré visible');
    }
    await page.locator('[data-culture-tab="history"]').click();
@@ -51,7 +53,7 @@ async function main(){
    await page.getByRole('heading',{name:'Mon journal d’atelier'}).waitFor();
    if(width===390)await page.screenshot({path:'tests/screenshots/v11-journal-mobile.png',fullPage:false});
    if(width>850){
-     await page.locator(nav+' [data-page="personal"]').click();
+     await page.locator('[data-journal-kind="personal"]').click();
      await page.getByRole('heading',{name:'Projets persos'}).waitFor();
      await page.screenshot({path:'tests/screenshots/v11-projets-desktop.png',fullPage:false});
    }
@@ -63,12 +65,12 @@ async function main(){
    await ctx.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
    const offline=await page.evaluate(()=>{
      const color=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
-     const flowers=getComputedStyle(document.querySelector('.hero-copy'),'::before').backgroundImage;
-     return {color,flowers,nav:document.querySelectorAll('#bottomnav img.nav-art').length};
+     const hero=getComputedStyle(document.querySelector('.fil-home .hero-visual')).backgroundImage;
+     return {color,hero,nav:document.querySelectorAll('#bottomnav img.nav-art').length};
    });
    assert.equal(offline.color.toLowerCase(),'#f7f0e7');
-   must(offline.flowers.includes('romantic-botanical.svg'),'Fleurs hors connexion');
-   assert.equal(offline.nav,6);
+   must(offline.hero.includes('atelier.webp'),'Photo de couverture hors connexion');
+   assert.equal(offline.nav,mobilePages.length);
    await ctx.setOffline(false);assert.deepEqual(errors,[],errors.join('; '));
    await ctx.close();console.log('OK : carnet romantique et PWA à '+width+' px');
   }
