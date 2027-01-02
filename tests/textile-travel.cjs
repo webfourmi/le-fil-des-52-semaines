@@ -1,4 +1,5 @@
 'use strict';
+const {chooseArticle}=require('./current-ui.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 async function main(){
@@ -17,11 +18,11 @@ async function main(){
   await page.locator('#bottomnav [data-page="world"]').click();
   await page.getByRole('heading',{name:'Histoires à coudre'}).waitFor();
   assert.equal(await page.locator('.travel-article').count(),1,'Un article visible à la fois');
-  assert.equal(await page.locator('#culture-article-select option').count(),4);
+  assert.equal(await page.locator('#culture-article-select option').count(),7);
   let totalPhotos=0,totalVideos=0;
   const countries=['japon','bengale','coree'];
   for(const country of countries){
-   await page.locator('#culture-article-select').selectOption('world:'+country);
+   await chooseArticle(page,'world:'+country);
    const item=page.locator('.travel-article[data-travel="'+country+'"]');
    assert.equal(await item.count(),1,'Chaque escale accessible dans le menu');
    assert.equal(await page.locator('.travel-article').count(),1);

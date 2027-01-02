@@ -26,18 +26,20 @@ async function main(){
    await page.waitForFunction(()=>!!upcomingEditions[2]&&state.published.includes(2),{timeout:12000});
    const stateRead=await page.evaluate(()=>({profile:state.profile,name:state.names.m,other:state.names.f,notes:state.notes.m['1'],done:state.projectsDone.m.slice(),blocks:state.blocks.m.slice(),persistedIdentity:localStorage.getItem('fil52.identity')}));
    assert.equal(stateRead.profile,'m');assert.equal(stateRead.persistedIdentity,'m');
-   assert.equal(stateRead.name,'Viera');assert.equal(stateRead.other,'Mathilde');
+   assert.equal(stateRead.name,'Moi');assert.equal(stateRead.other,'Mathilde');
    assert.equal(stateRead.notes,'Un souvenir de couture qui ne doit pas être effacé.');
    assert.deepEqual(stateRead.done,[1]);assert.deepEqual(stateRead.blocks,[1]);
-   await page.getByText("L'atelier de Mathilde & Viera",{exact:false}).waitFor();
-   const top=page.locator('.hero-actions');
+   await page.getByRole('heading',{name:'de Fil en Aiguille'}).waitFor();
+   const top=page.locator('.home-workshop-links');
    assert.equal(await top.locator('button').count(),2);
-   assert.equal(await top.locator('button').first().getAttribute('aria-label'),'Revoir mes cours');
-   assert.equal(await top.locator('button').nth(1).getAttribute('aria-label'),'Ouvrir le cours 0 de patchwork');
-   assert.equal((await top.locator('button').first().innerText()).trim(),'');
-   assert.equal((await top.locator('button').nth(1).innerText()).trim(),'');
-   const images=await top.locator('img').all();assert.equal(images.length,2);
+   assert.equal(await top.locator('button').first().innerText(),'Mon atelier');
+   assert.equal(await top.locator('button').nth(1).innerText(),'Mes mensurations');
+   const images=await page.locator('.feature-grid .brand-feature-icon img').all();assert.equal(images.length,2);
    for(const img of images)assert.ok(await img.evaluate(n=>n.complete&&n.naturalWidth>0));
+   // An existing custom nickname must be preserved until the user explicitly renames it.
+   page.once('dialog',d=>d.accept('Viera'));
+   await page.locator('#profile-name-button').click();
+   assert.equal(await page.evaluate(()=>state.names.m),'Viera');
    const pixels=await page.locator('.hero-editorial h1').evaluate(e=>parseFloat(getComputedStyle(e).fontSize));
    assert.ok(pixels<= (width>850?43:29),'Titre non réduit : '+pixels+'px');
    const nav=width<=850?'#bottomnav':'#nav';
@@ -48,11 +50,11 @@ async function main(){
     assert.ok(await im.evaluate(n=>n.complete&&n.naturalWidth>0));
    }
    await page.screenshot({path:'tests/screenshots/v11-ajustements-'+width+'.png',fullPage:false});
-   await top.locator('button').first().click();
-   assert.equal(await page.locator('#week-select').inputValue(),'1');
+   await page.locator('.feature-sew').click();
+   assert.equal(await page.locator('#week-select').inputValue(),'2');
    await page.locator(nav+' [data-page="home"]').click();
-   await page.locator('.hero-actions .home-patch').click();
-   await page.getByRole('heading',{name:'Mes cours de patchwork'}).waitFor();assert.equal(await page.evaluate(()=>state.patchWeek),0);
+   await page.locator('.feature-patch').click();
+   await page.getByRole('heading',{name:'Mes cours de patchwork'}).waitFor();assert.equal(await page.evaluate(()=>state.patchWeek),2);
    const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('fil52.progress.v1')));
    assert.equal(stored.notes.m['1'],'Un souvenir de couture qui ne doit pas être effacé.');
    assert.deepEqual(stored.projectsDone.m,[1]);assert.deepEqual(stored.blocks.m,[1]);

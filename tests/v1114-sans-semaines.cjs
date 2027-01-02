@@ -1,4 +1,5 @@
 'use strict';
+const {chooseCourse}=require('./current-ui.cjs');
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const fs=require('node:fs');
@@ -30,7 +31,7 @@ const forbidden=/(52\s+semaines|52\s+rendez[- ]vous|rendez[- ]vous de 15 jours|c
    assert.match(await page.locator('.topline').innerText(),/à votre rythme/i);
    await page.locator(nav+' [data-page="learn"]').click();
    await clean('Cours de couture');
-   await page.locator('[data-page="machine"]').first().click();
+   await chooseCourse(page,'sewing',0);
    await clean('Cours 0 machine');
    assert.match(await page.locator('.machine-intro').innerText(),/Premiers pas avec la machine/i);
    await page.locator(nav+' [data-page="quilt"]').click();
@@ -49,7 +50,9 @@ const forbidden=/(52\s+semaines|52\s+rendez[- ]vous|rendez[- ]vous de 15 jours|c
    await clean('Journal Patchwork');
    await page.locator('[data-journal-kind="voyage"]').click();
    await clean('Journal Voyage');
-   await page.locator(nav+' [data-page="print"]').click();
+   await page.locator(nav+' [data-page="learn"]').click();
+   await page.getByRole('button',{name:'Passer au cours 1',exact:false}).click();
+   await page.locator('[data-sewing-patterns]').click();
    await clean('Patrons');
    await page.getByRole('button',{name:/Sauvegarder mon journal|Sauvegardes/}).first().count();
    assert.deepEqual(errs,[],'Pas d’erreur JavaScript '+width);

@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
       assert.equal(await page.locator('.fil-home h1').textContent(),'de Fil en Aiguille');
       assert.equal(await page.locator('#app [data-page="bmAtelier"], #pwa-quick-check').count(),0);
       assert.equal(await nav.locator('[data-page="embroideryMachine"]').count(),0);
-      await page.locator('.pwa-panel + .fil-travel').click();
+      await page.locator('.fil-travel').click();
       await page.locator('[data-culture-tab="world"][aria-pressed="true"]').waitFor();
       await nav.locator('[data-page="embroidery"]').click();
       await page.locator('[data-needle-courses]').waitFor();

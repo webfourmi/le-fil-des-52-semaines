@@ -3,6 +3,7 @@
    Démarrer un serveur statique sur le port 8765, puis : node tests/browser-smoke.cjs
  */
 'use strict';
+const {mobilePages}=require('./current-ui.cjs');
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
@@ -48,8 +49,8 @@ async function main(){
     const moi=await start(browser,'Viera');contexts.push(moi.context);
     const p=moi.page;
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-    assert.equal(await p.locator('#bottomnav button').count(),6);
-    pass('Navigation mobile 390 px : cinq onglets et aucun débordement');
+    assert.equal(await p.locator('#bottomnav button').count(),mobilePages.length);
+    pass('Navigation mobile 390 px : huit onglets et aucun débordement');
     await journal(p);
     await p.locator('[data-journal-complete="1"]').check();
     await p.locator('[data-journal-kind="patchwork"]').click();
@@ -113,7 +114,8 @@ async function main(){
     await autre.page.locator('#journal-gallery img').first().waitFor({state:'visible',timeout:15000});
     assert.equal(await autre.page.locator('[data-note="1"]').inputValue(),'Une chute de coton fleuri.');
     pass('Restauration sur un nouvel appareil : photo et notes récupérées');
-    await autre.page.locator('#bottomnav [data-page="print"]').click();
+    await autre.page.locator('#bottomnav [data-page="learn"]').click();
+    await autre.page.locator('[data-sewing-patterns]').click();
     assert.ok(await autre.page.locator('.print-sheet').count()>=2);
     await autre.page.evaluate(()=>document.querySelector('#print-marker').classList.add('active'));
     const pdf=await autre.page.pdf({format:'A4',printBackground:true});

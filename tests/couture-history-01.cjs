@@ -11,6 +11,8 @@ async function main(){
    const ctx=await browser.newContext({viewport:{width,height:width>850?900:844}});
    const page=await ctx.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
+   // Isolate layout from external availability; verify the exact original photo URL and credit below.
+   await page.route('https://upload.wikimedia.org/**/Aiguille_os_246.1_Global.jpg/**',r=>r.fulfill({status:200,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="160" height="160"/></svg>'}));
    await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
    await page.getByLabel('Prénom ou pseudonyme').fill('Viera');await page.locator('[data-identity="'+'m'+'"]').click();
    const nav=width<=850?'#bottomnav':'#nav';
@@ -32,7 +34,12 @@ async function main(){
    assert.ok(links.some(x=>x.href.includes('doi.org/10.1126/sciadv.adp2887')));
    assert.ok(links.some(x=>x.href.includes('commons.wikimedia.org')));
    assert.ok(links.every(x=>x.target==='_blank'&&x.rel.includes('noopener')));
-   assert.equal(await article.locator('figure.history-object-photo img').count(),1);
+   const needle=article.locator('figure.history-object-photo img');
+   assert.equal(await needle.count(),1);
+   assert.match(await needle.getAttribute('src'),/Aiguille_os_246\.1_Global\.jpg/);
+   assert.match(await article.locator('figure.history-object-photo figcaption').innerText(),/Didier Descouens.*CC BY-SA 4\.0/);
+   await needle.scrollIntoViewIfNeeded();
+   assert.ok(await needle.evaluate(async img=>{await img.decode();return img.naturalWidth>0}));
    assert.equal(await page.locator('.culture-tab').count(),4);
    assert.equal(await page.locator('[data-culture-tab="history"]').getAttribute('aria-pressed'),'true');
    const dateColumns=await page.locator('.history-timeline').evaluate(n=>getComputedStyle(n).gridTemplateColumns.split(' ').length);
